@@ -1,11 +1,22 @@
 [
   {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "BridgeQG Vade Mecum",
+    "section": "",
+    "text": "BridgeQG Vade Mecum Webpage Map",
+    "crumbs": [
+      "Home"
+    ]
+  },
+  {
     "objectID": "doc/Examples/example5.html",
     "href": "doc/Examples/example5.html",
     "title": "How to make dynamic diagrams",
     "section": "",
     "text": "Mermaid diagrams, as shown in the Quarto Markdown Guide, work well for showing the steps of a procedure or outlining a few related ideas. For diagrams that readers need to zoom into or explore one connection at a time, this template provides the dynamic-diagrams filter. It can also draw a map of the articles in a folder from the links between them.",
     "crumbs": [
+      "Topics",
       "Examples",
       "How to make dynamic diagrams"
     ]
@@ -17,6 +28,7 @@
     "section": "Diagram Options",
     "text": "Diagram Options\nWrite options as key: value lines inside the block.\n\ndirection applies to flow. Use vertical for top to bottom (the default) or horizontal for left to right.\nhighlight controls which arrows light up when you hover over a node. Use incoming for arrows pointing to it, outgoing for arrows leaving it, or all for both (the default).\nsize controls how arrows affect node size. The default is uniform for diagrams you write and incoming for folder maps.\n\nsize: uniform uses the standard dimensions for each shape.\nsize: incoming counts arrows pointing to a node.\nsize: outgoing counts arrows leaving a node.\nsize: total adds the incoming and outgoing counts.\nsize: net subtracts the outgoing count from the incoming count. A node with three incoming and one outgoing arrow gets a score of 2. A node with equal counts gets a score of 0.\n\nRepeated links between the same two nodes in the same direction count once.\nwidth and height set the diagram frame in whole pixels (at least 200). By default, the frame uses the available width and is 400 pixels high. When you set a width, the frame is centered and shrinks to fit on narrower screens.\n\nGive a diagram an ID, as in ~~~ {#procedure .dynamic-diagram}, to link to it from elsewhere on the page.",
     "crumbs": [
+      "Topics",
       "Examples",
       "How to make dynamic diagrams"
     ]
@@ -28,6 +40,7 @@
     "section": "Node Options",
     "text": "Node Options\nWhen writing nodes yourself, put attributes in braces after a node name, on either end of an arrow or on a line of its own. Separate multiple attributes with spaces, as in {shape=\"ellipse\" color=\"#7aa6da\"}. For example, Measurements {shape=\"box\"} adds a node with no arrows. The same name refers to the same node throughout the block. When you set an attribute more than once, its last value is used and the other attributes keep their values.\n\nshape accepts box (a rounded rectangle), circle, ellipse, or diamond. Nodes you write use box by default, and folder maps use circle.\ncolor sets the fill. Automatic fills blend the site’s link color or the map’s depth color with the page background. An explicit fill, such as color=\"#7aa6da\", stays the same when the page theme changes. Use a three- or six-digit hex color in quotes.\nborder-color overrides the border shade derived from the fill. Use the same hex format as for color. The text also takes its color from the fill.\nborder-width sets the outline width in pixels (default 1.5). Use border-width=\"0\" to hide the outline.\nurl opens a link when the reader clicks the node. Use a page-relative URL, a fragment such as url=\"#procedure\", or a full web address.",
     "crumbs": [
+      "Topics",
       "Examples",
       "How to make dynamic diagrams"
     ]
@@ -39,6 +52,7 @@
     "section": "Mapping a Folder",
     "text": "Mapping a Folder\nWith layout: network, set source to a folder path relative to the Quarto project. For example, source: doc maps the .qmd articles under doc/. The map draws arrows from the links between articles in that folder. Each node shows the article’s title from its YAML header, or the file name without .qmd when the article has no title. Click a node to open its article.\nFor a crowded network, increase spacing above its default of 1. For example, spacing: 1.4 increases the preferred gaps between nodes. When the map opens, the layout compares its proportions with the canvas and spreads the nodes horizontally or vertically to make better use of the available space.\nNodes are colored by folder depth. Depth 1 contains the articles directly inside the selected folder, and depth 2 contains the articles one subfolder down.\nWhen nodes are sized by their links, each depth gets its own size range. Shallower nodes get the larger sizes. Within a depth, higher link counts make a node larger, with the first few links having the most effect. With size: net, a node with equal incoming and outgoing counts gets the middle of its depth’s area range. More incoming than outgoing links make it larger, and more outgoing than incoming links make it smaller. Use size: uniform to give nodes of the same shape the same size at every depth.\n\nStyling with Selection Rules\nUse selection rules to style groups of nodes. Start with depth N: followed by attributes in braces to set the base styling for all nodes at that depth. To mark an exception or highlight a group of articles, give those articles a style name with diagram in their YAML headers. Here is the full header of this page.\n---\ntitle: 'How to create dynamic diagrams'\ndiagram: mytag\n---\nAdd style NAME: to the map block, using the same name as in the article header and putting the attributes in braces. Both kinds of rule accept shape, color, border-color, and border-width. Names can contain letters, digits, underscores, and hyphens. Start the name with a letter, digit, or underscore.\nThe map applies the depth rule first, then replaces any properties set by the named style. If a map has no rule for the article’s style name, the node keeps its depth styling.\nAdd show-legend: true to show legend entries for rules that are used in a folder map and have a label=\"…\" attribute. For example, you can label the named styles and leave the depth rules unlabeled to show only those styles in the legend. Hover over a legend entry or focus it with the keyboard to highlight its nodes. By default, the map hides the legend.\nThe map below sizes nodes by incoming links and uses green circles for the articles directly inside doc/Examples. The mytag style changes this page’s node to amber while keeping its circle shape.\n~~~ {.dynamic-diagram}\nlayout: network\nsource: doc/Examples\nsize: incoming\nhighlight: incoming\nshow-legend: true\ndepth 1: {shape=\"circle\" color=\"#6eea9a\" label=\"Example pages\"}\nstyle mytag: {color=\"#ffb73b\" border-width=4 label=\"This guide\"}\n~~~\n\n\n\n\n\n\n\\(\\)",
     "crumbs": [
+      "Topics",
       "Examples",
       "How to make dynamic diagrams"
     ]
@@ -50,6 +64,7 @@
     "section": "",
     "text": "Standard Markdown tables, as shown in the Quarto Markdown Guide, work well for small static datasets. For larger scientific tables requiring live search, sorting, unit conversions, LaTeX math, or literature references, this template provides a custom dynamic-tables filter that renders interactive Tabulator tables directly from .csv files.",
     "crumbs": [
+      "Topics",
       "Examples",
       "How to make dynamic tables"
     ]
@@ -61,6 +76,7 @@
     "section": "Global Options",
     "text": "Global Options\nGlobal options are specified as key: value pairs at the top of the block:\n\nsrc: Path to the input .csv file (required).\nsearchable: Shows or hides the full-row search bar above the table (true or false, default true).\nsortable: Enables or disables sorting across all columns (true or false, default true).\nper-page: Sets the initial number of rows per page (default 15, with a selector for 10, 15, 25, and 50 rows). The pagination footer hides automatically whenever the active row count fits within one page.\nshow-biblio controls the Table references list for tables with an inspire column. Use hidden to keep only the citation previews (the default), collapsed to show a heading that readers can open, or expanded to open the list on page load.",
     "crumbs": [
+      "Topics",
       "Examples",
       "How to make dynamic tables"
     ]
@@ -72,6 +88,7 @@
     "section": "Column Options",
     "text": "Column Options\nIndividual columns are configured with col N:, using a 0-based index (col 0: is the first column, col 1: is the second, and so on). Multiple properties for the same column are separated by commas:\n\nheader=...: Replaces the CSV header title. Enclose the title in quotes (\"...\" or '...') if it contains commas; inline math expressions (such as header=$m$) are also supported when latex or latexnum is active (see below).\nnumber / string: Enforces numeric or alphabetical sorting instead of auto-detection (empty cells always sort to the bottom). Numeric columns automatically format extreme magnitudes (\\(\\vert{}x\\vert{} &lt; 10^{-3}\\) or \\(\\vert{}x\\vert{} \\ge 10^4\\)) in exponential notation.\nsortable / unsortable: Overrides the global sortable setting for that column.\nlatex: Renders any LaTeX math syntax ($ ... $, $$ ... $$, \\( ... \\), or \\[ ... \\]) in both the column header and cell text via MathJax or KaTeX.\ndropdown adds a filter menu to the column header. By default, it builds the menu from the distinct values in the column and matches each choice against the whole cell. To name your own choices, write dropdown(Label: value, Other label: first | second). Separate choices with commas and alternative matches with |. With named choices, the filter checks each comma-separated value in a cell and includes the row if any value matches the selected choice.\n\n~~~ {.dynamic-table}\nsrc: data/Examples/example-table.csv\nsearchable: true\nper-page: 4\ncol 0: header=\"Sector\", dropdown\ncol 1: header=\"Particle\", latex\ncol 2: header=\"Mass [GeV]\", number\ncol 3: header=\"Discovery\", unsortable\n~~~",
     "crumbs": [
+      "Topics",
       "Examples",
       "How to make dynamic tables"
     ]
@@ -83,6 +100,7 @@
     "section": "Scientific Units, LaTeX Math Numbers, and INSPIRE-HEP Citations",
     "text": "Scientific Units, LaTeX Math Numbers, and INSPIRE-HEP Citations\nUse these column options for units, scientific notation, and catalog links:\n\nunits(Unit1: factor1, Unit2: factor2, ...): Implies number and adds a unit selector to the column header. The first unit listed is active by default; selecting another unit multiplies every numeric cell in the column by its conversion factor.\nlatexnum: Implies both number and latex. It displays numeric cells as inline math using the same magnitude thresholds as number. For example, 1.057e-4 displays as \\(1.06 \\times 10^{-4}\\). The formatting updates when the user switches units.\ninspire implies string and takes bare INSPIRE-HEP citation keys such as ReyesHung:2023udr. Separate multiple keys with commas or semicolons. If you use commas, quote the entire CSV field. Hover over a resolved key for Quarto’s citation preview. Click it to jump to its entry in the table’s reference list. With show-biblio: hidden, clicking opens the preview. Each table’s references use the document’s citation style. Citations in the main text [Reye23] use the page bibliography.\nsimbad implies string and takes one astronomical object name or catalog identifier per cell. For example, use col 0: header=\"Source\", simbad for a first column containing names such as Crab Nebula or GRB 221009A. When SIMBAD finds an unambiguous match, hover over the name or click it to see the object details. The canonical name in the preview links to SIMBAD. Names that refer to the same object appear in each other’s previews when they occur in the same table. Unresolved names stay as plain text.\n\n~~~ {.dynamic-table}\nsrc: data/Examples/example-table.csv\nsearchable: true\nper-page: 4\nshow-biblio: expanded\ncol 0: header=\"Sector\", dropdown\ncol 1: header=\"Particle\", latex\ncol 2: header=$m$, latexnum, units(GeV: 1, MeV: 1e3, TeV: 1e-3)\ncol 3: header=\"Discovery\", inspire, unsortable\n~~~\n\n\nTable references\n\n\n[NeAn37] Neddermeyer S H and Anderson C D 1937\nNote on the Nature of Cosmic Ray\nParticles Phys. Rev. 51 884–886\n[doi:10.1103/PhysRev.51.884]\n\n\n[Pe75] Perl M L et al. 1975\nEvidence for Anomalous Lepton Production in e+\n- e- Annihilation Phys. Rev. Lett.\n35 1489–1492 [doi:10.1103/PhysRevLett.35.1489]\n\n\n[Ab95] Abe F et al. 1995\nObservation of top quark production in p̄p collisions\nPhys. Rev. Lett. 74 2626–2631 [doi:10.1103/PhysRevLett.74.2626]\n\n\n[Ar83] Arnison G et al.\n1983 Experimental Observation of Isolated Large\nTransverse Energy Electrons with Associated Missing Energy at $\\sqrt{s}= 540$ GeV Phys.\nLett. B 122 103–116 [doi:10.1016/0370-2693(83)91177-2]\n\n\n[Ar83] Arnison G et al.\n1983 Experimental Observation of Lepton Pairs\nof Invariant Mass Around 95-GeV/c2 at the CERN SPS\nCollider Phys. Lett. B 126 398–410\n[doi:10.1016/0370-2693(83)90188-0]\n\n\n[Aa12] Aad G et al. 2012\nObservation of a new particle in the search for\nthe Standard Model Higgs boson with the ATLAS detector at the\nLHC Phys. Lett. B 716 1–29 [doi:10.1016/j.physletb.2012.08.020]\n\n\n[Ch12] Chatrchyan S et al.\n2012 Observation of a New Boson at a Mass of\n125 GeV with the CMS Experiment at the LHC Phys. Lett.\nB 716 30–61 [doi:10.1016/j.physletb.2012.08.021]\n\n\n\n\nNeddermeyer:1937md\n\n\nPerl:1975bf\n\n\nHerb:1977ek\n\n\nCDF:1995wbb\n\n\nUA1:1983crd\n\n\nUA1:1983mne\n\n\nATLAS:2012yve,\nCMS:2012qbp\n\n\n\n\n\n\n\\(\\)",
     "crumbs": [
+      "Topics",
       "Examples",
       "How to make dynamic tables"
     ]
@@ -94,6 +112,7 @@
     "section": "",
     "text": "GitHub Pages transforms plain text files into HTML webpages. In this template, files use the .qmd extension and follow Quarto Markdown syntax. Below are examples of the most commonly used formatting structures.",
     "crumbs": [
+      "Topics",
       "Examples",
       "How to write in Quarto Markdown"
     ]
@@ -105,6 +124,7 @@
     "section": "This is a subsection",
     "text": "This is a subsection\n\nThis is a sub-subsection\nTo make a section cross-referenceable, append an identifier starting with #sec- to the header. For example, typing ## Mathematical Equations {#sec-maths} allows the section to be referenced anywhere in the document using @sec-maths.",
     "crumbs": [
+      "Topics",
       "Examples",
       "How to write in Quarto Markdown"
     ]
@@ -116,6 +136,7 @@
     "section": "Footnotes",
     "text": "Footnotes\n\n\nFor example, this is a footnote.↩︎",
     "crumbs": [
+      "Topics",
       "Examples",
       "How to write in Quarto Markdown"
     ]
@@ -3034,6 +3055,7 @@
     "section": "",
     "text": "In the scientific community, it is very common to have texts, equations, and full documents already written in LaTeX. This implies that one needs to translate such content to the Quarto Markdown syntax explained in the previous guide. However, this template allows for the use of some simple LaTeX syntax (in combination with native syntax), which is converted on the fly to the correct Quarto Markdown format. Start the page with the same YAML header you would use for any other Quarto page. This document serves as both a guide and a test file for the translation rules. It is written using the supported LaTeX commands to explain exactly how the transformation works.",
     "crumbs": [
+      "Topics",
       "Examples",
       "How to use LaTeX syntax"
     ]
@@ -3045,6 +3067,7 @@
     "section": "This is a subsection",
     "text": "This is a subsection\n\nThis is a sub-subsection\nBecause the script converts this directly into native Markdown, the system automatically generates a reference identifier for it based on the heading’s name (lowercase, using hyphens instead of spaces). This allows you to easily link back to the translated section using standard Markdown linking, such as typing [this section](#sections-and-subsections) to navigate back to this section.",
     "crumbs": [
+      "Topics",
       "Examples",
       "How to use LaTeX syntax"
     ]
@@ -3056,6 +3079,7 @@
     "section": "",
     "text": "Static plots, like the figures shown in the Quarto Markdown Guide, work well when a single view is enough. For plots that readers need to zoom into or explore by changing a parameter, this template provides the dynamic-plots filter. It uses Plotly to draw curves from formulas and data files, so you can also compare a model with measurements in the same plot.",
     "crumbs": [
+      "Topics",
       "Examples",
       "How to make dynamic plots"
     ]
@@ -3067,6 +3091,7 @@
     "section": "Formulas and Parameter Values",
     "text": "Formulas and Parameter Values\nUse +, -, *, and / for arithmetic. Write multiplication as 2 * x and powers as x ** 2. To negate a power, write -(x ** 2). You can write numbers in scientific notation, such as 2.5e-3.\nUse JavaScript math functions without the Math. prefix, as in sin(x) or sqrt(x). You can also use ln(x) for the natural logarithm, and pi and e for the constants. Bounds and lists can use those names too, as in t: [0, 2 * pi].\nA parameter can take values in three ways.\n\n[min, max] samples evenly spaced points between two bounds, with min &lt; max.\n[a..b] uses every integer from a through b, with a &lt; b.\n[v1, v2, v3, ...] uses the three or more values you list.",
     "crumbs": [
+      "Topics",
       "Examples",
       "How to make dynamic plots"
     ]
@@ -3078,6 +3103,7 @@
     "section": "Curve Options",
     "text": "Curve Options\n\npoints sets the number of samples for a [min, max] range (an integer of at least 2, default 100 for curves). When a function \\(y(x)\\) uses this kind of range, the plot samples the visible part of it again as you zoom or pan.\nlabel sets the legend entry and accepts inline LaTeX math. The default is the curve ID.\ncolor sets the curve color.\nmode sets how to draw the curve (lines, markers, or lines+markers, default lines).\nsmooth draws a smooth line through the sample points in 2D (true or false, default true for functions).",
     "crumbs": [
+      "Topics",
       "Examples",
       "How to make dynamic plots"
     ]
@@ -3089,6 +3115,7 @@
     "section": "Plot Options",
     "text": "Plot Options\n\ncurves lists the curve IDs separated by commas (required).\nxlabel and ylabel set the axis titles. In 2D, use $ ... $ or \\( ... \\) for inline math.\nxscale and yscale set the scale to linear (the default) or log.\nxrange and yrange set the initial axis limits as [min, max], with min &lt; max. Use positive limits on log axes. If a function’s domain includes zero, use a positive xrange to choose which part of the domain to show on a log x-axis.\nwidth and height set the plot size in whole pixels (at least 200). By default, the plot uses the available width and is 400 pixels high.\nlegend shows or hides the collapsible legend beside the plot (true or false, default true). Readers can use it to turn individual curves on and off.\n\n~~~ {#wave-sin .plot-function}\nx: [0, 8]\ny: sin(2 * x) * exp(-0.2 * x)\nlabel: $e^{-0.2x}\\sin(2x)$\n~~~\n\n~~~ {#circle-param .plot-function}\nt: [0, 2 * pi]\nx: 4 + 0.8 * cos(t)\ny: 0.8 * sin(t)\nlabel: $(x - 4)^2 + y^2 = 0.8^2$\ncolor: crimson\n~~~\n\n~~~ {.dynamic-plot}\ncurves: wave-sin, circle-param\nxlabel: $x$\nylabel: $y(x)$\n~~~",
     "crumbs": [
+      "Topics",
       "Examples",
       "How to make dynamic plots"
     ]
@@ -3100,6 +3127,7 @@
     "section": "Variables and Sliders",
     "text": "Variables and Sliders\nUse vars: to name parts of a formula. Write each definition as name = expression on an indented line. You can use or update an earlier variable on the next line, then use the result in the coordinate formulas. Use letters, digits, and underscores for variable and parameter names, starting with a letter or underscore. Give new variables names distinct from the inputs and math functions.\nUnder sliders:, write a line such as mu: [-1.5, 3.5] for each slider. A slider takes the same range or list syntax as a curve parameter. You can indent these options under its definition.\n\nsteps sets the number of slider values for a [min, max] range (an integer of at least 2, default 25).\nlabel sets the title above the slider and accepts inline LaTeX math. The default is the parameter name.\nplay adds a Play/Pause button (true or false, default false).\n\nTo share a slider across curves in the same plot, give it the same name and use the same range and steps or the same list of values. In a 2D plot, the y-axis can expand to fit new values as a slider moves. Set yrange if you want to keep those limits fixed.",
     "crumbs": [
+      "Topics",
       "Examples",
       "How to make dynamic plots"
     ]
@@ -3111,6 +3139,7 @@
     "section": "Shaded Regions",
     "text": "Shaded Regions\nTo shade a region in a 2D plot, add shade: to the .dynamic-plot block. Write each rule as lower -&gt; upper. At least one boundary must be a curve listed in curves. The other can also be a curve, a constant expression such as 0, or an edge of the plot. Use bottom -&gt; curve below a curve and curve -&gt; top above it.\nThe plot shades where the curves are defined and the lower boundary is at or below the upper one. To fill a closed parametric curve with no gaps, put its ID on both sides of the arrow. Indent the options under each rule.\n\nxrange limits the shading to [min, max] along the x-axis. Use it for rules with different boundaries.\ncolor sets the fill color.\nopacity sets how opaque the fill is (0 to 1, default 0.2).\nlabel adds a legend entry so readers can toggle the shading. It accepts inline LaTeX math.\n\nIn this example, the sliders change the mean and width of the second curve. Shading shows where it sits above the first.\n~~~ {#gauss-fixed .plot-function}\nx: [-4, 6]\nvars:\n  z = (x - 0.5) / 1.1\ny: exp(-0.5 * z**2)\nlabel: $f_1(x)$\ncolor: #1f77b4\n~~~\n\n~~~ {#gauss-moving .plot-function}\nx: [-4, 6]\nsliders:\n  mu: [-1.5, 3.5]\n    steps: 35\n    label: Mean $\\mu$\n    play: true\n  sigma: [0.6, 1.0, 1.4, 1.8]\n    label: Width $\\sigma$\nvars:\n  z = (x - mu) / sigma\ny: 0.85 * exp(-0.5 * z**2)\nlabel: $f_2(x)$\ncolor: #ff7f0e\n~~~\n\n~~~ {.dynamic-plot}\ncurves: gauss-fixed, gauss-moving\nxlabel: $x$\nylabel: Density\nshade:\n  gauss-fixed -&gt; gauss-moving\n    color: #2ca02c\n    opacity: 0.22\n    label: Excess $f_2(x) \\ge f_1(x)$\n~~~",
     "crumbs": [
+      "Topics",
       "Examples",
       "How to make dynamic plots"
     ]
@@ -3122,6 +3151,7 @@
     "section": "",
     "text": "1. Configure Your Wiki\nThe main configuration for the website is handled inside the _quarto.yml file. You can customize this file to change the site’s title, logo, navigation sidebar, and bibliography settings:\nwebsite:\n  title: \"Scientific Wiki Template\"\n  search: true\n  sidebar:\n    style: \"docked\"\n    logo: \"img/logo/logo.png\"\n    contents:\n      - href: index.qmd\n        text: \"Home\"\n      - auto: \"doc/1st-level-topics/\"\n      - href: [https://github.com/MKReyesH/ScientificWiki](https://github.com/MKReyesH/ScientificWiki)\n        text: \"GitHub Project\"\n      - href: about.qmd\n\nbibliography: bib/references.bib\ncsl: bib/journal-of-cosmology-and-astroparticle-physics.csl\nYou can manage references by adding .bib files to the bib/ folder. You can also change the citation style by updating the csl file path. Quarto supports many Zotero styles, which can be found at the Zotero Style Repository.\n\n\n\nBibliography files\n\n\n\n\n2. Add Content\nTo add new pages to the wiki, simply create new plain text files (with .qmd extension) inside the doc/1st-level-topics/ folder. The system will automatically recognize the files and add them to the sidebar. The sidebar reproduces the exact folder structure inside the doc/1st-level-topics/ folder, so you can create drop-down menus simply by placing files inside sub-folders:\n\n\n\nDocumentation folder structure\n\n\nAll content files must be plain text file using the .qmd extension and must be written using Quarto Markdown syntax. For a detailed guide on native formatting, please see the Quarto Markdown Guide.\nMoreover, anticipating that a lot of scientific content is already written in LaTeX, this template also includes (limited) compatibility for simple LaTeX structures. The commands that are safe to use in the .qmd files are explained in the Allowed LaTeX Syntax Guide. For more complex structures like figures or tables, native Markdown syntax must be used.\n\n\n3. Commit changes and Deploy\nEvery time you commit changes to your repository, GitHub Actions will automatically take care of the deployment phase. The updated webpage will be built and pushed to the gh-pages branch, going live online in just a few minutes.",
     "crumbs": [
+      "Topics",
       "Examples",
       "How to use this template"
     ]
