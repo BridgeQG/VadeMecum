@@ -1400,7 +1400,7 @@ window.Quarto = {
 <h3 class="anchored" data-anchor-id="styling-with-selection-rules">Styling with Selection Rules</h3>
 <p>Use selection rules to style groups of nodes. Start with <code>depth N:</code> followed by attributes in braces to set the base styling for all nodes at that depth. To mark an exception or highlight a group of articles, give those articles a style name with <code>diagram</code> in their <a href="../../doc/Examples/example1.html#sec-page-metadata">YAML headers</a>. Here is the full header of this page.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">title</span><span class="kw">:</span><span class="at"> </span><span class="st">'How to create dynamic diagrams'</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">title</span><span class="kw">:</span><span class="at"> </span><span class="st">'How to make dynamic diagrams'</span></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">diagram</span><span class="kw">:</span><span class="at"> mytag</span></span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Add <code>style NAME:</code> to the map block, using the same name as in the article header and putting the attributes in braces. Both kinds of rule accept <code>shape</code>, <code>color</code>, <code>border-color</code>, and <code>border-width</code>. Names can contain letters, digits, underscores, and hyphens. Start the name with a letter, digit, or underscore.</p>
@@ -1413,10 +1413,10 @@ window.Quarto = {
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="in">size: incoming</span></span>
 <span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="in">highlight: incoming</span></span>
 <span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="in">show-legend: true</span></span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="in">depth 1: {shape="circle" color="#6eea9a" label="Example pages"}</span></span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="in">style mytag: {color="#ffb73b" border-width=4 label="This guide"}</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="in">depth 1: {shape="circle" color="#6eea9a" label="Depth 1"}</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="in">style mytag: {color="#ffb73b" border-width=4 label="mytag"}</span></span>
 <span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="in">~~~</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="dynamic-diagram" style="height:400px" data-diagram="{&quot;depthStyles&quot;:{&quot;1&quot;:{&quot;color&quot;:&quot;#6eea9a&quot;,&quot;label&quot;:&quot;Example pages&quot;,&quot;shape&quot;:&quot;circle&quot;}},&quot;graph&quot;:2,&quot;highlight&quot;:&quot;incoming&quot;,&quot;layout&quot;:&quot;network&quot;,&quot;namedStyles&quot;:{&quot;mytag&quot;:{&quot;border-width&quot;:4,&quot;color&quot;:&quot;#ffb73b&quot;,&quot;label&quot;:&quot;This guide&quot;}},&quot;showLegend&quot;:true,&quot;size&quot;:&quot;incoming&quot;}">
+<div class="dynamic-diagram" style="height:400px" data-diagram="{&quot;depthStyles&quot;:{&quot;1&quot;:{&quot;color&quot;:&quot;#6eea9a&quot;,&quot;label&quot;:&quot;Depth 1&quot;,&quot;shape&quot;:&quot;circle&quot;}},&quot;graph&quot;:2,&quot;highlight&quot;:&quot;incoming&quot;,&quot;layout&quot;:&quot;network&quot;,&quot;namedStyles&quot;:{&quot;mytag&quot;:{&quot;border-width&quot;:4,&quot;color&quot;:&quot;#ffb73b&quot;,&quot;label&quot;:&quot;mytag&quot;}},&quot;showLegend&quot;:true,&quot;size&quot;:&quot;incoming&quot;}">
 
 </div>
 
@@ -2099,7 +2099,8 @@ window.Quarto = {
       initialTicks: 75,
       dragAlpha: 0.25,
       releaseAlpha: 0.2,
-      moveThresholdPx: 1
+      maxRenderRate: 30,
+      renderPause: 16
     },
     viewport: {
       wheelFactor: 1.06,
@@ -2434,20 +2435,23 @@ window.Quarto = {
         enableDrag(graph) {
           const cells = new Map(graph.getNodes().map(cell => [cell.id, cell]));
           let dragged;
-          update = solver => graph.batchUpdate("layout", () => {
-            const settled = solver.getAlpha() < network.alphaMin;
-            const threshold = settled ? 0 : network.moveThresholdPx / graph.zoom();
-            solver.forEachNode(({ id, x, y }) => {
-              if (id === dragged) return;
-              const cell = cells.get(id);
-              const { width, height } = cell.size();
-              const previous = cell.position();
-              const left = x * stretch.x - width / 2;
-              const top = y * stretch.y - height / 2;
-              const distance = Math.hypot(left - previous.x, top - previous.y);
-              if (distance > 0 && distance >= threshold) cell.position(left, top);
+          let nextRender = 0;
+          update = solver => {
+            const start = performance.now();
+            if (start < nextRender && solver.getAlpha() >= network.alphaMin) return;
+            graph.batchUpdate("layout", () => {
+              solver.forEachNode(({ id, x, y }) => {
+                if (id === dragged) return;
+                const cell = cells.get(id);
+                const { width, height } = cell.size();
+                const previous = cell.position();
+                const left = x * stretch.x - width / 2;
+                const top = y * stretch.y - height / 2;
+                if (left !== previous.x || top !== previous.y) cell.position(left, top);
+              });
             });
-          });
+            nextRender = Math.max(start + 1000 / network.maxRenderRate, performance.now() + network.renderPause);
+          };
           graph.on("node:moving", ({ node }) => {
             dragged = node.id;
             const { x, y } = node.getBBox().getCenter();

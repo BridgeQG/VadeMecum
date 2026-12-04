@@ -1291,7 +1291,7 @@ window.Quarto = {
 
 
 <p>Map of Quantum Gravity topics and interrelations:</p>
-<div class="dynamic-diagram" data-diagram="{&quot;depthStyles&quot;:{&quot;1&quot;:{&quot;color&quot;:&quot;#9fdfad&quot;,&quot;label&quot;:&quot;First level topic&quot;,&quot;shape&quot;:&quot;circle&quot;},&quot;2&quot;:{&quot;color&quot;:&quot;#a9d0ff&quot;,&quot;label&quot;:&quot;Second level topic&quot;,&quot;shape&quot;:&quot;circle&quot;}},&quot;graph&quot;:0,&quot;highlight&quot;:&quot;all&quot;,&quot;layout&quot;:&quot;network&quot;,&quot;namedStyles&quot;:{&quot;authors-unassigned&quot;:{&quot;border-color&quot;:&quot;#ff0036&quot;,&quot;border-width&quot;:10,&quot;label&quot;:&quot;Authors unassigned&quot;},&quot;work-in-progress&quot;:{&quot;border-color&quot;:&quot;#0075ff&quot;,&quot;border-width&quot;:10,&quot;label&quot;:&quot;Work in progress&quot;},&quot;written&quot;:{&quot;border-color&quot;:&quot;#00bf24&quot;,&quot;border-width&quot;:10,&quot;label&quot;:&quot;Written&quot;}},&quot;showLegend&quot;:true,&quot;size&quot;:&quot;outgoing&quot;,&quot;spacing&quot;:2.1}" style="height:640px">
+<div class="dynamic-diagram" style="height:640px" data-diagram="{&quot;depthStyles&quot;:{&quot;1&quot;:{&quot;color&quot;:&quot;#9fdfad&quot;,&quot;label&quot;:&quot;First level topic&quot;,&quot;shape&quot;:&quot;circle&quot;},&quot;2&quot;:{&quot;color&quot;:&quot;#a9d0ff&quot;,&quot;label&quot;:&quot;Second level topic&quot;,&quot;shape&quot;:&quot;circle&quot;}},&quot;graph&quot;:0,&quot;highlight&quot;:&quot;all&quot;,&quot;layout&quot;:&quot;network&quot;,&quot;namedStyles&quot;:{&quot;authors-unassigned&quot;:{&quot;border-color&quot;:&quot;#ff0036&quot;,&quot;border-width&quot;:10,&quot;label&quot;:&quot;Authors unassigned&quot;},&quot;work-in-progress&quot;:{&quot;border-color&quot;:&quot;#0075ff&quot;,&quot;border-width&quot;:10,&quot;label&quot;:&quot;Work in progress&quot;},&quot;written&quot;:{&quot;border-color&quot;:&quot;#00bf24&quot;,&quot;border-width&quot;:10,&quot;label&quot;:&quot;Written&quot;}},&quot;showLegend&quot;:true,&quot;size&quot;:&quot;outgoing&quot;,&quot;spacing&quot;:2.1}">
 
 </div>
 
@@ -1970,7 +1970,8 @@ window.Quarto = {
       initialTicks: 75,
       dragAlpha: 0.25,
       releaseAlpha: 0.2,
-      moveThresholdPx: 1
+      maxRenderRate: 30,
+      renderPause: 16
     },
     viewport: {
       wheelFactor: 1.06,
@@ -2305,20 +2306,23 @@ window.Quarto = {
         enableDrag(graph) {
           const cells = new Map(graph.getNodes().map(cell => [cell.id, cell]));
           let dragged;
-          update = solver => graph.batchUpdate("layout", () => {
-            const settled = solver.getAlpha() < network.alphaMin;
-            const threshold = settled ? 0 : network.moveThresholdPx / graph.zoom();
-            solver.forEachNode(({ id, x, y }) => {
-              if (id === dragged) return;
-              const cell = cells.get(id);
-              const { width, height } = cell.size();
-              const previous = cell.position();
-              const left = x * stretch.x - width / 2;
-              const top = y * stretch.y - height / 2;
-              const distance = Math.hypot(left - previous.x, top - previous.y);
-              if (distance > 0 && distance >= threshold) cell.position(left, top);
+          let nextRender = 0;
+          update = solver => {
+            const start = performance.now();
+            if (start < nextRender && solver.getAlpha() >= network.alphaMin) return;
+            graph.batchUpdate("layout", () => {
+              solver.forEachNode(({ id, x, y }) => {
+                if (id === dragged) return;
+                const cell = cells.get(id);
+                const { width, height } = cell.size();
+                const previous = cell.position();
+                const left = x * stretch.x - width / 2;
+                const top = y * stretch.y - height / 2;
+                if (left !== previous.x || top !== previous.y) cell.position(left, top);
+              });
             });
-          });
+            nextRender = Math.max(start + 1000 / network.maxRenderRate, performance.now() + network.renderPause);
+          };
           graph.on("node:moving", ({ node }) => {
             dragged = node.id;
             const { x, y } = node.getBBox().getCenter();
