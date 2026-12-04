@@ -9,9 +9,9 @@ size: outgoing
 spacing: 2.1
 height: 640
 show-legend: true
-depth 1: {shape="circle" color="#f5da9a" label="First level topic"}
-depth 2: {shape="circle" color="#a7dec9" label="Second level topic"}
+depth 1: {shape="circle" color="#f5a6b0" label="First level topic"}
+depth 2: {shape="circle" color="#a9d0ff" label="Second level topic"}
 style authors-unassigned: {border-color="#e00036" border-width=7 label="Authors unassigned"}
-style work-in-progress: {border-color="#0055f0" border-width=7 label="Work in progress"}
-style written: {border-color="#008910" border-width=7 label="Written"}
+style work-in-progress: {border-color="#2649cf" border-width=7 label="Work in progress"}
+style written: {border-color="#579500" border-width=7 label="Written"}
 ~~~
