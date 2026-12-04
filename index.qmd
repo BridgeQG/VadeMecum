@@ -9,7 +9,7 @@ size: outgoing
 spacing: 2.1
 height: 640
 show-legend: true
-depth 1: {shape="circle" color="#f5a6b0" label="First level topic"}
+depth 1: {shape="circle" color="#9fdfad" label="First level topic"}
 depth 2: {shape="circle" color="#a9d0ff" label="Second level topic"}
 style authors-unassigned: {border-color="#ff0036" border-width=10 label="Authors unassigned"}
 style work-in-progress: {border-color="#0075ff" border-width=10 label="Work in progress"}
