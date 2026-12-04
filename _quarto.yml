@@ -19,7 +19,19 @@ website:
             - auto: "doc/1st-level-topics/*.qmd"
           - section: "Second level topics"
             contents:
-            - auto: "doc/1st-level-topics/2nd-level-*/*.qmd"
+            - auto:
+              - "doc/1st-level-topics/2nd-level-Astrophysical_probes/*.qmd"
+              - "doc/1st-level-topics/2nd-level-Asymptotic_symmetries/*.qmd"
+              - "doc/1st-level-topics/2nd-level-Black_holes_and_QM/*.qmd"
+              - "doc/1st-level-topics/2nd-level-Emergent_nonclassical_and_fuzzy_spacetime/*.qmd"
+              - "doc/1st-level-topics/2nd-level-Equivalence_principle/*.qmd"
+              - "doc/1st-level-topics/2nd-level-Gravitationally-induced_quantum_effects/*.qmd"
+              - "doc/1st-level-topics/2nd-level-IR-UV_mixing/*.qmd"
+              - "doc/1st-level-topics/2nd-level-Invacuo_dispersion/*.qmd"
+              - "doc/1st-level-topics/2nd-level-LIV_DSR/*.qmd"
+              - "doc/1st-level-topics/2nd-level-Low-energy_table-top_experiments/*.qmd"
+              - "doc/1st-level-topics/2nd-level-Quantum_Reference_Frames/*.qmd"
+              - "doc/1st-level-topics/2nd-level-The_Quantum_Gravity_problem/*.qmd"
           - section: "Examples"
             contents:
             - auto: "doc/Examples/*.qmd" 

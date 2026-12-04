@@ -2,7 +2,7 @@
 title: 'BridgeQG Vade Mecum'
 ---
 
-# BridgeQG Vade Mecum Webpage Map
+Map of Quantum Gravity topics and interrelations:
 
 ~~~ {.dynamic-diagram}
 layout: network
