@@ -1,0 +1,2083 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>The Quantum Gravity problem – Vade Mecum</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-fa075996d0b1a5a6a31264810f41157e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-437da5e0a04c5d306a874c7fdb2d9750.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-fa075996d0b1a5a6a31264810f41157e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>
+/* Sidebar layout: inline beside search input when present */
+.sidebar-search.has-theme-toggle {
+  display: flex;
+  align-items: stretch;
+  gap: 0.4rem;
+}
+
+.sidebar-search.has-theme-toggle #quarto-search {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+}
+
+.sidebar-search.has-theme-toggle .sidebar-tools-main {
+  display: flex;
+  align-items: stretch;
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 0;
+}
+
+.sidebar-search.has-theme-toggle .sidebar-tools-main .quarto-color-scheme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--bs-border-color);
+  border-radius: var(--bs-border-radius, 0.375rem);
+  background-color: var(--bs-body-bg);
+  color: var(--bs-body-color) !important;
+  opacity: 0.85;
+  transition: opacity 0.15s ease, background-color 0.15s ease;
+}
+
+.sidebar-search.has-theme-toggle .sidebar-tools-main .quarto-color-scheme-toggle:hover {
+  opacity: 1;
+  background-color: var(--bs-tertiary-bg);
+}
+
+/* Fallback if sidebar search is disabled */
+.sidebar-header {
+  position: relative;
+}
+
+.sidebar-header > .sidebar-tools-main {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  margin: 0;
+  padding: 0;
+}
+
+.sidebar-header > .sidebar-tools-main .quarto-color-scheme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: var(--bs-border-radius, 0.375rem);
+  color: var(--bs-body-color) !important;
+  opacity: 0.85;
+}
+
+/* Navbar color adaptation */
+.navbar .quarto-color-scheme-toggle {
+  color: var(--bs-navbar-color, currentColor) !important;
+}
+
+/* 3-state theme icons (inherits Quarto's native .bi inline-block & baseline alignment) */
+.quarto-color-scheme-toggle[data-theme-mode] .bi::before {
+  background-image: none !important;
+  background-color: currentColor;
+  -webkit-mask: no-repeat center / 1rem 1rem;
+  mask: no-repeat center / 1rem 1rem;
+}
+
+/* Automatic (System) — half-circle */
+.quarto-color-scheme-toggle[data-theme-mode="auto"] .bi::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 15A7 7 0 1 0 8 1zm0 1A8 8 0 1 1 8 0a8 8 0 0 1 0 16'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 15A7 7 0 1 0 8 1zm0 1A8 8 0 1 1 8 0a8 8 0 0 1 0 16'/%3E%3C/svg%3E");
+}
+
+/* Light — sun */
+.quarto-color-scheme-toggle[data-theme-mode="light"] .bi::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0m0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13m8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5M3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8m10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0m-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0m9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707M4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0m0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13m8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5M3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8m10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0m-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0m9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707M4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708'/%3E%3C/svg%3E");
+}
+
+/* Dark — moon */
+.quarto-color-scheme-toggle[data-theme-mode="dark"] .bi::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278'/%3E%3Cpath d='M10.794 3.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387a1.73 1.73 0 0 0-1.097 1.097l-.387 1.162a.217.217 0 0 1-.412 0l-.387-1.162A1.73 1.73 0 0 0 9.31 6.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387a1.73 1.73 0 0 0 1.097-1.097zM13.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.16 1.16 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.16 1.16 0 0 0-.732-.732l-.774-.258a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278'/%3E%3Cpath d='M10.794 3.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387a1.73 1.73 0 0 0-1.097 1.097l-.387 1.162a.217.217 0 0 1-.412 0l-.387-1.162A1.73 1.73 0 0 0 9.31 6.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387a1.73 1.73 0 0 0 1.097-1.097zM13.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.16 1.16 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.16 1.16 0 0 0-.732-.732l-.774-.258a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732z'/%3E%3C/svg%3E");
+}
+</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../include/theme-config.css">
+</head>
+
+<body class="nav-sidebar docked fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const queryPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const darkModeDefault = queryPrefersDark.matches;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    queryPrefersDark.addEventListener("change", e => {
+      if(window.localStorage.getItem("quarto-color-scheme") !== null)
+        return;
+      const alternate = e.matches
+      toggleColorMode(alternate);
+      refreshSafariScrollbar();
+      localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
+      toggleGiscusIfUsed(alternate, darkModeDefault);
+    });
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item">Topics</li><li class="breadcrumb-item"><a href="../../doc/1st-level-topics/Astrophysical_probes.html">First level topics</a></li><li class="breadcrumb-item"><a href="../../doc/1st-level-topics/The_Quantum_Gravity_problem.html">The Quantum Gravity problem</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+      <a href="../../index.html" class="sidebar-logo-link">
+      <img src="../../img/logo/logo_black.png" alt="" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../../img/logo/logo_white.png" alt="" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+      <div class="sidebar-tools-main">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Home</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Topics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">First level topics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth2 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/Astrophysical_probes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Astrophysical probes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/Asymptotic_symmetries.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Asymptotic and global symmetries of spacetime</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/Black_holes_and_QM.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Black Holes and Quantum Mechanics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/Emergent_nonclassical_and_fuzzy_spacetime.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Emergent, Nonclassical and Fuzzy Spacetime</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/Equivalence_principle.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Equivalence Principle, locality and quantum gravity</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/Gravitationally-induced_quantum_effects.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Gravitationally-induced quantum effects</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/Invacuo_dispersion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">In-vacuo dispersion</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/IR-UV_mixing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">IR-UV mixing</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/LIV_DSR.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Violation and Deformation of Relativistic Symmetries</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/Low-energy_table-top_experiments.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Low-energy table-top experiments</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/Quantum_Reference_Frames.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Quantum Reference Frames</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/Relativistic_Quantum_Information.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Relativistic Quantum Information</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/The_Quantum_Gravity_problem.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">The Quantum Gravity problem</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Second level topics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Doc</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">1st Level Topics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth4 ">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">2nd Level Astrophysical Probes</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth5 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Astrophysical_probes/Acceleration_mechanisms.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Acceleration Mechanisms</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Astrophysical_probes/Astrophysical_detection_techniques.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Astrophysical Detection Techniques</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Astrophysical_probes/Astrophysical_sources.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Astrophysical Sources</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Astrophysical_probes/Magnetic_fields_in_astrophysical_sources.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Magnetic Fields in Astrophysical Sources</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Astrophysical_probes/Multimessenger_astrophysics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Multimessenger Astrophysics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Astrophysical_probes/Particle_processes_in_astrophysical_sources.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Particle Processes in Astrophysical Sources</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">2nd Level Asymptotic Symmetries</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth5 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Asymptotic_symmetries/Asymptotic_symmetries_in_AdS_and_dS.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Asymptotic Symmetries in AdS and dS</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Asymptotic_symmetries/BMS_algebra.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">BMS Algebra and Asymptotically Flat Spacetimes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Asymptotic_symmetries/Covariant_surface_charges.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Covariant Surface Charges and Boundary Terms</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Asymptotic_symmetries/Generalized_and_approximate_global_symmetries.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Higher-form, Discrete and Approximate Global Symmetries</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Asymptotic_symmetries/Global_spacetime_symmetries_and_isometries.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Global Spacetime Symmetries and Isometries</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Asymptotic_symmetries/Global_symmetries_in_holography.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Global Symmetries in Holography</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Asymptotic_symmetries/No_global_symmetries_in_quantum_gravity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Absence of Global Symmetries in Quantum Gravity</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Asymptotic_symmetries/Symmetries_in_string_theory.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Symmetries in String Theory</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">2nd Level Black Holes and QM</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth5 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Black_holes_and_QM/Black_hole_information_loss_problem.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Black Hole Information-Loss Problem</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Black_holes_and_QM/Black_hole_shadows_and_photon_spheres.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Black Hole Shadows and Photon Spheres</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Black_holes_and_QM/Black_hole_thermodynamics_corrections.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Corrections to Black Hole Thermodynamics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Black_holes_and_QM/Entanglement_entropy_and_area_law.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Entanglement Entropy and the Area Law</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Black_holes_and_QM/Greybody_factors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Greybody Factors</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Black_holes_and_QM/LQG_effective_metrics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Loop Quantum Gravity Dressed-metric and Rainbow Models of Black Holes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Black_holes_and_QM/Noncommutative_geometry_and_black_holes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Noncommutative Geometry and Black Holes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Black_holes_and_QM/Nonlocal_fractional_dynamics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Nonlocal and Fractional Non-Markovian Dynamics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Black_holes_and_QM/Quasinormal_modes_and_ringdown.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Quasinormal Modes, Ringdown and Echoes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Black_holes_and_QM/Singularity_resolution.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Singularity Resolution</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Black_holes_and_QM/Soft_hair_and_gravitational_memory.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Soft Hair and Gravitational Memory</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Black_holes_and_QM/Weak_gravity_and_cosmic_censorship.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Weak Gravity and Weak Cosmic Censorship Conjectures</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" aria-controls="quarto-sidebar-section-9" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-9-label">2nd Level Emergent Nonclassical and Fuzzy Spacetime</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-9" aria-labelledby="quarto-sidebar-section-9-label" class="collapse list-unstyled sidebar-section depth5 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Emergent_nonclassical_and_fuzzy_spacetime/Gravity_as_thermodynamics_hydrodynamics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Gravity as Thermodynamics/Hydrodynamics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Emergent_nonclassical_and_fuzzy_spacetime/Matrix_models.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Matrix Models</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Emergent_nonclassical_and_fuzzy_spacetime/Phases_of_geometry_and_phase_diagrams_of_quantum_gravity_theories.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Phases of Geometry and Phase Diagrams of Quantum Gravity Theories</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Emergent_nonclassical_and_fuzzy_spacetime/Quantum_causality.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Quantum Causality</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Emergent_nonclassical_and_fuzzy_spacetime/Quantum_cosmology.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Quantum Cosmology</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Emergent_nonclassical_and_fuzzy_spacetime/Quantum_spacetime.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Quantum Spacetime</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Emergent_nonclassical_and_fuzzy_spacetime/Quantum_superposition_of_geometries.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Quantum Superposition of Geometries</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" aria-controls="quarto-sidebar-section-10" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-10-label">2nd Level Equivalence Principle</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-10" aria-labelledby="quarto-sidebar-section-10-label" class="collapse list-unstyled sidebar-section depth5 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Equivalence_principle/Einstein_equivalence_principle.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Einstein’s Equivalence Principle</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Equivalence_principle/Galilean_equivalence_principle.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Galilean Equivalence Principle</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Equivalence_principle/Locality.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The Problem of Locality</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Equivalence_principle/Newtonian_equivalence_principle.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Newtonian Equivalence Principle</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Equivalence_principle/Strong_equivalence_principle.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Strong Equivalence Principle</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Equivalence_principle/Weak_equivalence_principle.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Weak Equivalence Principle</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" aria-controls="quarto-sidebar-section-11" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-11-label">2nd Level Gravitationally Induced Quantum Effects</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-11" aria-labelledby="quarto-sidebar-section-11-label" class="collapse list-unstyled sidebar-section depth5 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Gravitationally-induced_quantum_effects/COW_experiment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">COW experiment and gravitational phase shifts</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Gravitationally-induced_quantum_effects/Gravitationally-induced_decoherence.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Gravitationally-induced Decoherence</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Gravitationally-induced_quantum_effects/Gravitons_entanglement_and_general_covariance.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Gravitons Entanglement and General Covariance</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Gravitationally-induced_quantum_effects/Gravity-mediated_entanglement.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Gravity-mediated Entanglement</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Gravitationally-induced_quantum_effects/Hawking_radiation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Hawking Radiation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Gravitationally-induced_quantum_effects/Modified_Schroedinger_equation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Modified Schroedinger Equation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Gravitationally-induced_quantum_effects/Precision_measurements_of_short-range_gravity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Precision Measurements of Short-range Gravity</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Gravitationally-induced_quantum_effects/Quantum_superposition_of_massive_objects.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Quantum Superposition of Massive Objects</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Gravitationally-induced_quantum_effects/Quantum_tests_of_the_equivalence_principle.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Quantum Tests of the Equivalence Principle</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Gravitationally-induced_quantum_effects/Time_dilation-induced_dephasing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Time Dilation-induced Dephasing</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" aria-controls="quarto-sidebar-section-12" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-12-label">2nd Level Invacuo Dispersion</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-12" aria-labelledby="quarto-sidebar-section-12-label" class="collapse list-unstyled sidebar-section depth5 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Invacuo_dispersion/Time_delay.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Quantum Gravity Induced Time Delays</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-13" aria-controls="quarto-sidebar-section-13" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-13-label">2nd Level IR UV Mixing</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-13" aria-labelledby="quarto-sidebar-section-13-label" class="collapse list-unstyled sidebar-section depth5 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-IR-UV_mixing/Noncommutative_QFT.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Noncommutative quantum field theories</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-IR-UV_mixing/Nonlocalities.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Nonlocalities</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-IR-UV_mixing/Renormalizability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Renormalizability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-IR-UV_mixing/String_theory.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">String theory</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-14" aria-controls="quarto-sidebar-section-14" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-14-label">2nd Level LIV DSR</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-14" aria-labelledby="quarto-sidebar-section-14-label" class="collapse list-unstyled sidebar-section depth5 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-LIV_DSR/Curved_momentum_space.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Curved Momentum Space</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-LIV_DSR/Discrete_symmetries.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Discrete Symmetries Violation and Deformation motivated by Quantum Gravity</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-LIV_DSR/DSR.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Doubly (or Deformed) Special Relativity (DSR)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-LIV_DSR/DSR_FLRW.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">DSR in expanding spacetimes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-LIV_DSR/GUP.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Generalized Uncertainty Principle</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-LIV_DSR/Hopf_algebra.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Quantum groups and Hopf algebras</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-LIV_DSR/LIV_FLRW.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">LIV in expanding spacetimes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-LIV_DSR/Modified_dispersion_relations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Modified Dispersion Relations</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-LIV_DSR/QGscale.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Quantum Gravity Scale</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-LIV_DSR/Relative_locality.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Relative Locality</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-LIV_DSR/Standard_model_extensions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Standard Model Extensions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-LIV_DSR/Threshold_anomalies.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Threshold Anomalies</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-LIV_DSR/Vacuum_birefringence.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vacuum Birefringence</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-15" aria-controls="quarto-sidebar-section-15" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-15-label">2nd Level Low Energy Table Top Experiments</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-15" aria-labelledby="quarto-sidebar-section-15-label" class="collapse list-unstyled sidebar-section depth5 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Low-energy_table-top_experiments/Collapse_models.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Collapse Models</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Low-energy_table-top_experiments/Magnometry.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ultra-sensitive Magnetometry</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Low-energy_table-top_experiments/Matter_interferometry.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Matter-wave and Neutron Interferometry</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Low-energy_table-top_experiments/Modified_gravity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Modified Gravity theories that emerge from QG models</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Low-energy_table-top_experiments/Optomechanical_systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Quantum Optomechanical Systems</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Low-energy_table-top_experiments/Pauli_violation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Pauli Exclusion Principle violations</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Low-energy_table-top_experiments/QMfoundations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Fundamental principles of Quantum Mechanics that are amenable to testing</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-16" aria-controls="quarto-sidebar-section-16" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-16-label">2nd Level Quantum Reference Frames</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-16" aria-labelledby="quarto-sidebar-section-16-label" class="collapse list-unstyled sidebar-section depth5 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Quantum_Reference_Frames/Algebraic_QFT.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Algebraic Quantum Field Theory: relevant aspects for QG</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Quantum_Reference_Frames/Constraint_quantization.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Constraint Quantization in Gravity</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Quantum_Reference_Frames/Discrete_QG.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Discrete, Canonical and Covariant Quantum Gravity</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Quantum_Reference_Frames/Holography.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Holographic Principle</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Quantum_Reference_Frames/QRF_approaches.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Perspectival and Operational Approaches to QRFs</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Quantum_Reference_Frames/QRF_transformations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Quantum Reference Frame Transformations</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Quantum_Reference_Frames/Relational_observables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Relational Observables</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Quantum_Reference_Frames/Subsystems_relativity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Subsystem Relativity: the Paradox of the Third Particle</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-17" aria-controls="quarto-sidebar-section-17" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-17-label">2nd Level The Quantum Gravity Problem</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-17" aria-labelledby="quarto-sidebar-section-17-label" class="collapse list-unstyled sidebar-section depth5 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-The_Quantum_Gravity_problem/Asymptotic_safety.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Asymptotic Safety</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-The_Quantum_Gravity_problem/Effective_field_theory_of_gravity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Effective Field Theory of Gravity</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-The_Quantum_Gravity_problem/Emergence_and_coarse_graining.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Emergence, Coarse-graining and the Inverse Problem</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-The_Quantum_Gravity_problem/Problem_of_time.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Problem of Time</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-18" aria-controls="quarto-sidebar-section-18" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-18-label">Examples</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-18" aria-labelledby="quarto-sidebar-section-18-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/Examples/example0.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How to use this template</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/Examples/example1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How to write in Quarto Markdown</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/Examples/example2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How to use LaTeX syntax</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/Examples/example3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How to make dynamic tables</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="https://github.com/BridgeQG/VadeMecum" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">GitHub Project</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../about.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item">Topics</li><li class="breadcrumb-item"><a href="../../doc/1st-level-topics/Astrophysical_probes.html">First level topics</a></li><li class="breadcrumb-item"><a href="../../doc/1st-level-topics/The_Quantum_Gravity_problem.html">The Quantum Gravity problem</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">The Quantum Gravity problem</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>The quantum gravity (QG) problem is the task of understanding gravity at all scales. These range from the size of the observable Universe (<span class="math inline">\(\sim 10^{26}\)</span> m) down to the Planck length (<span class="math inline">\(\ell_P \sim 10^{-35}\)</span> m) and possibly beyond. Since gravity couples universally to matter, and matter is quantum, the gravitational field is expected to show quantum (or at least fundamentally stochastic) behaviour at some scale. Otherwise the superposition principle would be violated. Rather than a single problem, QG is a set of related challenges, reviewed in <span class="citation" data-cites="Ashtekar:2014ife Bambi:2023jiz">[<a href="#ref-Ashtekar:2014ife" role="doc-biblioref">AsPe14</a>, <a href="#ref-Bambi:2023jiz" role="doc-biblioref">BaMoSh24</a>]</span>.</p>
+<p><strong>Core tensions.</strong> Treated as a quantum field theory (QFT), general relativity (GR) is perturbatively <a href="../../doc/1st-level-topics/2nd-level-IR-UV_mixing/Renormalizability.html">non-renormalizable</a> <span class="citation" data-cites="tHooft:1974toh Goroff:1985th">[<a href="#ref-tHooft:1974toh" role="doc-biblioref">HoVe74</a>, <a href="#ref-Goroff:1985th" role="doc-biblioref">GoSa86</a>]</span>. This can be traced to the dimensionality of Newton’s constant, <span class="math inline">\([G]=\text{mass}^{-2}\)</span> in natural units. Adding higher-curvature terms restores renormalizability but spoils perturbative unitarity <span class="citation" data-cites="Stelle:1976gc">[<a href="#ref-Stelle:1976gc" role="doc-biblioref">Stel77</a>]</span>. At a more basic level, GR is written in the language of differential geometry, while quantum theory uses self-adjoint operators on a Hilbert space. A framework is needed that accommodates both, defining a background-independent algebra of observables, its representation and its transition amplitudes without presupposing a classical manifold. The <a href="../../doc/1st-level-topics/2nd-level-The_Quantum_Gravity_problem/Problem_of_time.html">problem of time</a> is a sharp instance of this tension. Time is dynamical in GR but an external parameter in quantum mechanics. In <a href="../../doc/1st-level-topics/2nd-level-Quantum_Reference_Frames/Constraint_quantization.html">canonical quantization</a> the Wheeler–DeWitt equation describes a “frozen” wavefunction of the Universe <span class="citation" data-cites="DeWitt:1967yk Isham:1992ms">[<a href="#ref-DeWitt:1967yk" role="doc-biblioref">DeWi67</a>, <a href="#ref-Isham:1992ms" role="doc-biblioref">Isha93</a>]</span>, and one must explain how experienced time evolution emerges. <a href="../../doc/1st-level-topics/2nd-level-Quantum_Reference_Frames/Relational_observables.html">Relational observables</a> <span class="citation" data-cites="Dittrich:2005kc">[<a href="#ref-Dittrich:2005kc" role="doc-biblioref">Ditt06</a>]</span> and <a href="../../doc/1st-level-topics/Quantum_Reference_Frames.html">quantum reference frames</a> <span class="citation" data-cites="Giacomini:2017zju">[<a href="#ref-Giacomini:2017zju" role="doc-biblioref">GiCaBr19</a>]</span> address this. Finally, diffeomorphism invariance makes physical observables intrinsically <a href="../../doc/1st-level-topics/2nd-level-Equivalence_principle/Locality.html">non-local</a> <span class="citation" data-cites="Giddings:2005id">[<a href="#ref-Giddings:2005id" role="doc-biblioref">GiMaHa06</a>]</span>. QG may thus be seen as the search for a suitable representation, possibly deformed, of the diffeomorphism group and of the algebra of <a href="../../doc/1st-level-topics/2nd-level-Asymptotic_symmetries/Covariant_surface_charges.html">gravitational charges</a>.</p>
+<p><strong>Effective field theory vs.&nbsp;UV completion.</strong> In the infrared (IR), perturbative QG is a well-defined <a href="../../doc/1st-level-topics/2nd-level-The_Quantum_Gravity_problem/Effective_field_theory_of_gravity.html">effective field theory (EFT)</a> <span class="citation" data-cites="Donoghue:1994dn">[<a href="#ref-Donoghue:1994dn" role="doc-biblioref">Dono94</a>]</span>. It systematically parametrizes deviations from Einstein gravity, possibly including additional geometric structures such as torsion and non-metricity <span class="citation" data-cites="Hehl:1994ue">[<a href="#ref-Hehl:1994ue" role="doc-biblioref">HMMN95</a>]</span> (see <a href="../../doc/1st-level-topics/2nd-level-Low-energy_table-top_experiments/Modified_gravity.html">modified gravity</a>). The central challenge is a UV completion that (i) yields finite, predictive observables, and (ii) reduces to GR at large distances, with the correct semiclassical limit. Since candidate completions rest on different principles and mathematical languages, they are increasingly compared at the level of the low-energy EFTs they produce <span class="citation" data-cites="Basile:2024oms Buoninfante:2024yth">[<a href="#ref-Basile:2024oms" role="doc-biblioref">BBDK25</a>, <a href="#ref-Buoninfante:2024yth" role="doc-biblioref">Bu24</a>]</span>.</p>
+<p><strong>Broad strategies.</strong> Three broad routes exist (see also <a href="../../doc/1st-level-topics/IR-UV_mixing.html">IR-UV mixing</a>).</p>
+<ul>
+<li><em>Fundamental reconstruction</em> proposes new frameworks. Within QFT, it gives up perturbativity, as in <a href="../../doc/1st-level-topics/2nd-level-The_Quantum_Gravity_problem/Asymptotic_safety.html">asymptotic safety</a> <span class="citation" data-cites="Weinberg:1980gg Reuter:1996cp">[<a href="#ref-Weinberg:1980gg" role="doc-biblioref">Wein80</a>, <a href="#ref-Reuter:1996cp" role="doc-biblioref">Reut98</a>]</span>, or locality, as in <a href="../../doc/1st-level-topics/2nd-level-IR-UV_mixing/Nonlocalities.html">non-local gravity</a> <span class="citation" data-cites="Biswas:2011ar Modesto:2011kw">[<a href="#ref-Biswas:2011ar" role="doc-biblioref">BGKM12</a>, <a href="#ref-Modesto:2011kw" role="doc-biblioref">Mode12</a>]</span>. Beyond QFT there is <a href="../../doc/1st-level-topics/2nd-level-IR-UV_mixing/String_theory.html">string theory</a>, with its extra dimensions, supergravity, dualities and M-theory <span class="citation" data-cites="Polchinski:1998rq Witten:1995ex">[<a href="#ref-Polchinski:1998rq" role="doc-biblioref">Polc98</a>, <a href="#ref-Witten:1995ex" role="doc-biblioref">Witt95</a>]</span>. There are also <a href="../../doc/1st-level-topics/2nd-level-Quantum_Reference_Frames/Discrete_QG.html">discrete and pre-geometric approaches</a> such as loop quantum gravity, causal sets and causal dynamical triangulations <span class="citation" data-cites="Ashtekar:2004eh Bombelli:1987aa Ambjorn:2004qm">[<a href="#ref-Ashtekar:2004eh" role="doc-biblioref">AsLe04</a>, <a href="#ref-Bombelli:1987aa" role="doc-biblioref">BLMS87</a>, <a href="#ref-Ambjorn:2004qm" role="doc-biblioref">AmJuLo04</a>]</span>. Experimental signatures of these models are usually hard to extract.</li>
+<li><em>Effective deformation</em> modifies GR and quantum-mechanical symmetries to produce testable low-energy models. Examples are deformed algebras (the <a href="../../doc/1st-level-topics/2nd-level-LIV_DSR/GUP.html">GUP</a>, <a href="../../doc/1st-level-topics/2nd-level-Emergent_nonclassical_and_fuzzy_spacetime/Quantum_spacetime.html"><span class="math inline">\(\kappa\)</span>-Minkowski and noncommutative geometry</a>) <span class="citation" data-cites="Kempf:1994su Majid:1994cy Doplicher:1994tu">[<a href="#ref-Kempf:1994su" role="doc-biblioref">KeMaMa95</a>, <a href="#ref-Majid:1994cy" role="doc-biblioref">MaRu94</a>, <a href="#ref-Doplicher:1994tu" role="doc-biblioref">DoFrRo95</a>]</span> and <a href="../../doc/1st-level-topics/2nd-level-LIV_DSR/Modified_dispersion_relations.html">modified dispersion relations</a> or <a href="../../doc/1st-level-topics/LIV_DSR.html">Lorentz-symmetry violation and deformation</a>. Here the difficulty is the converse: relating these effective models to fundamental principles.</li>
+<li><em>Emergence</em> takes spacetime and gravity as collective phenomena. This includes <a href="../../doc/1st-level-topics/2nd-level-Quantum_Reference_Frames/Holography.html">holography</a> and AdS/CFT, which define QG non-perturbatively through a dual QFT <span class="citation" data-cites="tHooft:1993dmi Susskind:1994vu Maldacena:1997re">[<a href="#ref-tHooft:1993dmi" role="doc-biblioref">Hoof93</a>, <a href="#ref-Susskind:1994vu" role="doc-biblioref">Suss95</a>, <a href="#ref-Maldacena:1997re" role="doc-biblioref">Mald98</a>]</span>. It also includes condensed-matter-like emergence (<a href="../../doc/1st-level-topics/2nd-level-Emergent_nonclassical_and_fuzzy_spacetime/Gravity_as_thermodynamics_hydrodynamics.html">gravity as thermodynamics</a>) <span class="citation" data-cites="Jacobson:1995ab Volovik:2003fe">[<a href="#ref-Jacobson:1995ab" role="doc-biblioref">Jaco95</a>, <a href="#ref-Volovik:2003fe" role="doc-biblioref">Volo06</a>]</span>, and “it from bit”, where geometry arises from <a href="../../doc/1st-level-topics/2nd-level-Black_holes_and_QM/Entanglement_entropy_and_area_law.html">entanglement</a> and correlations <span class="citation" data-cites="Wheeler:1989ftm VanRaamsdonk:2010pw">[<a href="#ref-Wheeler:1989ftm" role="doc-biblioref">Whee89</a>, <a href="#ref-VanRaamsdonk:2010pw" role="doc-biblioref">Van 10</a>]</span>. See also <a href="../../doc/1st-level-topics/Emergent_nonclassical_and_fuzzy_spacetime.html">emergent, nonclassical and fuzzy spacetime</a>.</li>
+</ul>
+<p><strong>Emergence and the inverse problem.</strong> Whether gravity should be quantized or emerges from other degrees of freedom is itself open. By analogy, quantizing thermodynamics yields phonons, not statistical mechanics, whereas thermodynamics emerges by coarse-graining the microscopic degrees of freedom. The <a href="../../doc/1st-level-topics/2nd-level-The_Quantum_Gravity_problem/Emergence_and_coarse_graining.html">inverse problem</a> is to recover classical, continuum geometry, time, causality and symmetries from an underlying structure through coarse-graining and the study of its <a href="../../doc/1st-level-topics/2nd-level-Emergent_nonclassical_and_fuzzy_spacetime/Phases_of_geometry_and_phase_diagrams_of_quantum_gravity_theories.html">phases</a>. Some proposals push further, treating the Universe as a many-body quantum system, or tracing quantum behaviour itself to complex, chaotic gravitational interactions.</p>
+<p><strong>Black holes as theoretical probes.</strong> <a href="../../doc/1st-level-topics/Black_holes_and_QM.html">Black holes</a> have a temperature and an entropy <span class="citation" data-cites="Bekenstein:1973ur">[<a href="#ref-Bekenstein:1973ur" role="doc-biblioref">Beke73</a>]</span>, emit <a href="../../doc/1st-level-topics/2nd-level-Gravitationally-induced_quantum_effects/Hawking_radiation.html">Hawking radiation</a> <span class="citation" data-cites="Hawking:1975vcx">[<a href="#ref-Hawking:1975vcx" role="doc-biblioref">Hawk75</a>]</span>, and raise the <a href="../../doc/1st-level-topics/2nd-level-Black_holes_and_QM/Black_hole_information_loss_problem.html">information paradox</a> <span class="citation" data-cites="Hawking:1976ra">[<a href="#ref-Hawking:1976ra" role="doc-biblioref">Hawk76</a>]</span>. Recent semiclassical computations with quantum extremal surfaces, islands and replica wormholes reproduce the Page curve in controlled models <span class="citation" data-cites="Almheiri:2020cfm">[<a href="#ref-Almheiri:2020cfm" role="doc-biblioref">AHMS21</a>]</span>. Consistency criteria such as the <a href="../../doc/1st-level-topics/2nd-level-Black_holes_and_QM/Weak_gravity_and_cosmic_censorship.html">weak gravity conjecture</a> <span class="citation" data-cites="Arkani-Hamed:2006emk">[<a href="#ref-Arkani-Hamed:2006emk" role="doc-biblioref">AMNV07</a>]</span> further constrain candidate theories.</p>
+<p><strong>Phenomenology and observations.</strong> QG is increasingly constrained by data <span class="citation" data-cites="Addazi:2021xuf">[<a href="#ref-Addazi:2021xuf" role="doc-biblioref">Ad22</a>]</span>. Probes include <a href="../../doc/1st-level-topics/2nd-level-Emergent_nonclassical_and_fuzzy_spacetime/Quantum_cosmology.html">early-universe cosmology</a> and primordial fluctuations <span class="citation" data-cites="Hartle:1983ai Ashtekar:2011ni">[<a href="#ref-Hartle:1983ai" role="doc-biblioref">HaHa83</a>, <a href="#ref-Ashtekar:2011ni" role="doc-biblioref">AsSi11</a>]</span>. Black-hole environments are probed through <a href="../../doc/1st-level-topics/2nd-level-Black_holes_and_QM/Quasinormal_modes_and_ringdown.html">quasinormal modes and ringdown</a> <span class="citation" data-cites="Berti:2009kk">[<a href="#ref-Berti:2009kk" role="doc-biblioref">BeCaSt09</a>]</span> and <a href="../../doc/1st-level-topics/2nd-level-Black_holes_and_QM/Black_hole_shadows_and_photon_spheres.html">shadows and photon rings</a> <span class="citation" data-cites="EventHorizonTelescope:2019dse EventHorizonTelescope:2022wkp">[<a href="#ref-EventHorizonTelescope:2019dse" role="doc-biblioref">Ak19</a>, <a href="#ref-EventHorizonTelescope:2022wkp" role="doc-biblioref">Ak22</a>]</span>. <a href="../../doc/1st-level-topics/Astrophysical_probes.html">High-energy astrophysics</a> tests modified dispersion relations <span class="citation" data-cites="Amelino-Camelia:1997ieq">[<a href="#ref-Amelino-Camelia:1997ieq" role="doc-biblioref">AEMN98</a>]</span>. The growing interface with <a href="../../doc/1st-level-topics/Relativistic_Quantum_Information.html">quantum information</a> also motivates <a href="../../doc/1st-level-topics/Low-energy_table-top_experiments.html">table-top experiments</a>.</p>
+<p>A QG theory is often hoped to also address <a href="../../doc/1st-level-topics/2nd-level-Black_holes_and_QM/Singularity_resolution.html">singularity resolution</a>, the cosmological constant problem <span class="citation" data-cites="Weinberg:1988cp">[<a href="#ref-Weinberg:1988cp" role="doc-biblioref">Wein89</a>]</span>, the parameters and structure of the Standard Model, or dark matter and dark energy. These are welcome bonuses rather than requirements: the defining criteria remain UV consistency and the correct semiclassical limit.</p>
+<section id="see-also" class="level3">
+<h3 class="anchored" data-anchor-id="see-also">See also:</h3>
+<ul>
+<li><a href="../../doc/1st-level-topics/2nd-level-IR-UV_mixing/Renormalizability.html">Renormalizability</a></li>
+<li><a href="../../doc/1st-level-topics/2nd-level-The_Quantum_Gravity_problem/Problem_of_time.html">Problem of time</a></li>
+<li><a href="../../doc/1st-level-topics/2nd-level-The_Quantum_Gravity_problem/Effective_field_theory_of_gravity.html">Effective field theory of gravity</a></li>
+<li><a href="../../doc/1st-level-topics/2nd-level-The_Quantum_Gravity_problem/Asymptotic_safety.html">Asymptotic safety</a></li>
+<li><a href="../../doc/1st-level-topics/2nd-level-IR-UV_mixing/Nonlocalities.html">Nonlocalities</a></li>
+<li><a href="../../doc/1st-level-topics/2nd-level-IR-UV_mixing/String_theory.html">String theory</a></li>
+<li><a href="../../doc/1st-level-topics/2nd-level-Quantum_Reference_Frames/Discrete_QG.html">Discrete, canonical and covariant quantum gravity</a></li>
+<li><a href="../../doc/1st-level-topics/2nd-level-The_Quantum_Gravity_problem/Emergence_and_coarse_graining.html">Emergence, coarse-graining and the inverse problem</a></li>
+<li><a href="../../doc/1st-level-topics/2nd-level-Emergent_nonclassical_and_fuzzy_spacetime/Quantum_cosmology.html">Quantum cosmology</a></li>
+<li><a href="../../doc/1st-level-topics/2nd-level-Quantum_Reference_Frames/Relational_observables.html">Relational observables</a></li>
+<li><a href="../../doc/1st-level-topics/2nd-level-Quantum_Reference_Frames/Constraint_quantization.html">Constraint quantization in gravity</a></li>
+<li><a href="../../doc/1st-level-topics/2nd-level-Equivalence_principle/Locality.html">The problem of locality</a></li>
+<li><a href="../../doc/1st-level-topics/2nd-level-Quantum_Reference_Frames/Holography.html">Holographic principle</a></li>
+</ul>
+</section>
+
+
+<div id="quarto-appendix" class="default"><section id="authors" class="level2 appendix"><h2 class="anchored quarto-appendix-heading">List of Authors</h2><div class="quarto-appendix-contents">
+
+<ul>
+<li>Bekir Baytaş</li>
+<li>Andrea Bevilacqua</li>
+<li>Saurya Das</li>
+<li>Hasan El Moumni</li>
+<li>Tajron Jurić</li>
+<li>Etera Livine</li>
+<li>Antonino Marcianò</li>
+<li>Paulo Moniz</li>
+<li>Vishal Nath</li>
+<li>Claudio Paganini</li>
+<li>Roman Pasechnik</li>
+<li>Alessia Platania</li>
+<li>Saeed Rastgoo</li>
+<li>Diego Rubiera-Garcia</li>
+<li>İzzet Sakallı</li>
+<li>Yaser Tavakoli</li>
+<li>Marko Vojinović</li>
+<li>Houri Ziaeepour</li>
+</ul>
+
+
+
+
+</div></section><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body" role="list">
+<div id="ref-Ashtekar:2014ife" class="csl-entry" role="listitem">
+[<strong>AsPe14</strong>] Ashtekar A and Petkov V eds. 2014 <em><span class="nocase">Springer Handbook of Spacetime</span></em> [doi:<a href="https://doi.org/10.1007/978-3-642-41992-8">10.1007/978-3-642-41992-8</a>]
+</div>
+<div id="ref-Bambi:2023jiz" class="csl-entry" role="listitem">
+[<strong>BaMoSh24</strong>] Bambi C, Modesto L, and Shapiro I eds. 2024 <em><span class="nocase">Handbook of Quantum Gravity</span></em> [doi:<a href="https://doi.org/10.1007/978-981-99-7681-2">10.1007/978-981-99-7681-2</a>]
+</div>
+<div id="ref-tHooft:1974toh" class="csl-entry" role="listitem">
+[<strong>HoVe74</strong>] Hooft G ’t and Veltman M J G 1974 <em><span class="nocase">One-loop divergencies in the theory of gravitation</span></em> <em>Ann. Inst. H. Poincare Phys. Theor. A</em> <strong>20</strong> 69–94 [doi:<a href="https://doi.org/10.1142/9789814539395_0001">10.1142/9789814539395_0001</a>]
+</div>
+<div id="ref-Goroff:1985th" class="csl-entry" role="listitem">
+[<strong>GoSa86</strong>] Goroff M H and Sagnotti A 1986 <em><span class="nocase">The Ultraviolet Behavior of Einstein Gravity</span></em> <em>Nucl. Phys. B</em> <strong>266</strong> 709–736 [doi:<a href="https://doi.org/10.1016/0550-3213(86)90193-8">10.1016/0550-3213(86)90193-8</a>]
+</div>
+<div id="ref-Stelle:1976gc" class="csl-entry" role="listitem">
+[<strong>Stel77</strong>] Stelle K S 1977 <em><span class="nocase">Renormalization of Higher Derivative Quantum Gravity</span></em> <em>Phys. Rev. D</em> <strong>16</strong> 953–969 [doi:<a href="https://doi.org/10.1103/PhysRevD.16.953">10.1103/PhysRevD.16.953</a>]
+</div>
+<div id="ref-DeWitt:1967yk" class="csl-entry" role="listitem">
+[<strong>DeWi67</strong>] DeWitt B S 1967 <em><span class="nocase">Quantum Theory of Gravity. 1. The Canonical Theory</span></em> <em>Phys. Rev.</em> <strong>160</strong> 1113–1148 [doi:<a href="https://doi.org/10.1103/PhysRev.160.1113">10.1103/PhysRev.160.1113</a>]
+</div>
+<div id="ref-Isham:1992ms" class="csl-entry" role="listitem">
+[<strong>Isha93</strong>] Isham C J 1993 <em><a href="https://arxiv.org/abs/gr-qc/9210011"><span class="nocase">Canonical quantum gravity and the problem of time</span></a></em> <em>NATO Sci. Ser. C</em> <strong>409</strong> 157–287
+</div>
+<div id="ref-Dittrich:2005kc" class="csl-entry" role="listitem">
+[<strong>Ditt06</strong>] Dittrich B 2006 <em><span class="nocase">Partial and complete observables for canonical general relativity</span></em> <em>Class. Quant. Grav.</em> <strong>23</strong> 6155–6184 [doi:<a href="https://doi.org/10.1088/0264-9381/23/22/006">10.1088/0264-9381/23/22/006</a>]
+</div>
+<div id="ref-Giacomini:2017zju" class="csl-entry" role="listitem">
+[<strong>GiCaBr19</strong>] Giacomini F, Castro-Ruiz E, and Brukner Č 2019 <em><span class="nocase">Quantum mechanics and the covariance of physical laws in quantum reference frames</span></em> <em>Nature Commun.</em> <strong>10</strong> 494 [doi:<a href="https://doi.org/10.1038/s41467-018-08155-0">10.1038/s41467-018-08155-0</a>]
+</div>
+<div id="ref-Giddings:2005id" class="csl-entry" role="listitem">
+[<strong>GiMaHa06</strong>] Giddings S B, Marolf D, and Hartle J B 2006 <em><span class="nocase">Observables in effective gravity</span></em> <em>Phys. Rev. D</em> <strong>74</strong> 064018 [doi:<a href="https://doi.org/10.1103/PhysRevD.74.064018">10.1103/PhysRevD.74.064018</a>]
+</div>
+<div id="ref-Donoghue:1994dn" class="csl-entry" role="listitem">
+[<strong>Dono94</strong>] Donoghue J F 1994 <em><span class="nocase">General relativity as an effective field theory: The leading quantum corrections</span></em> <em>Phys. Rev. D</em> <strong>50</strong> 3874–3888 [doi:<a href="https://doi.org/10.1103/PhysRevD.50.3874">10.1103/PhysRevD.50.3874</a>]
+</div>
+<div id="ref-Hehl:1994ue" class="csl-entry" role="listitem">
+[<strong>HMMN95</strong>] Hehl F W, McCrea J D, Mielke E W, and Ne’eman Y 1995 <em><span class="nocase">Metric affine gauge theory of gravity: Field equations, Noether identities, world spinors, and breaking of dilation invariance</span></em> <em>Phys. Rept.</em> <strong>258</strong> 1–171 [doi:<a href="https://doi.org/10.1016/0370-1573(94)00111-F">10.1016/0370-1573(94)00111-F</a>]
+</div>
+<div id="ref-Basile:2024oms" class="csl-entry" role="listitem">
+[<strong>BBDK25</strong>] Basile I, Buoninfante L, Di Filippo F, Knorr B, Platania A, and Tokareva A 2025 <em><span class="nocase">Lectures in quantum gravity</span></em> <em>SciPost Phys. Lect. Notes</em> <strong>98</strong> 1 [doi:<a href="https://doi.org/10.21468/SciPostPhysLectNotes.98">10.21468/SciPostPhysLectNotes.98</a>]
+</div>
+<div id="ref-Buoninfante:2024yth" class="csl-entry" role="listitem">
+[<strong>Bu24</strong>] <span class="nocase">Buoninfante L et al.</span> 2024 <em><span class="nocase">Visions in quantum gravity</span></em> [doi:<a href="https://doi.org/10.21468/SciPostPhysCommRep.11">10.21468/SciPostPhysCommRep.11</a>]
+</div>
+<div id="ref-Weinberg:1980gg" class="csl-entry" role="listitem">
+[<strong>Wein80</strong>] Weinberg S 1980 <em><span>ULTRAVIOLET DIVERGENCES IN QUANTUM THEORIES OF GRAVITATION</span></em> <em><span>General Relativity</span>: <span>An Einstein Centenary Survey</span></em> 790–831
+</div>
+<div id="ref-Reuter:1996cp" class="csl-entry" role="listitem">
+[<strong>Reut98</strong>] Reuter M 1998 <em><span class="nocase">Nonperturbative evolution equation for quantum gravity</span></em> <em>Phys. Rev. D</em> <strong>57</strong> 971–985 [doi:<a href="https://doi.org/10.1103/PhysRevD.57.971">10.1103/PhysRevD.57.971</a>]
+</div>
+<div id="ref-Biswas:2011ar" class="csl-entry" role="listitem">
+[<strong>BGKM12</strong>] Biswas T, Gerwick E, Koivisto T, and Mazumdar A 2012 <em><span class="nocase">Towards singularity and ghost free theories of gravity</span></em> <em>Phys. Rev. Lett.</em> <strong>108</strong> 031101 [doi:<a href="https://doi.org/10.1103/PhysRevLett.108.031101">10.1103/PhysRevLett.108.031101</a>]
+</div>
+<div id="ref-Modesto:2011kw" class="csl-entry" role="listitem">
+[<strong>Mode12</strong>] Modesto L 2012 <em><span class="nocase">Super-renormalizable Quantum Gravity</span></em> <em>Phys. Rev. D</em> <strong>86</strong> 044005 [doi:<a href="https://doi.org/10.1103/PhysRevD.86.044005">10.1103/PhysRevD.86.044005</a>]
+</div>
+<div id="ref-Polchinski:1998rq" class="csl-entry" role="listitem">
+[<strong>Polc98</strong>] Polchinski J 1998 <em>String theory. Volume 1: An introduction to the bosonic string</em>
+</div>
+<div id="ref-Witten:1995ex" class="csl-entry" role="listitem">
+[<strong>Witt95</strong>] Witten E 1995 <em><span class="nocase">String theory dynamics in various dimensions</span></em> <em>Nucl. Phys. B</em> <strong>443</strong> 85–126 [doi:<a href="https://doi.org/10.1016/0550-3213(95)00158-O">10.1016/0550-3213(95)00158-O</a>]
+</div>
+<div id="ref-Ashtekar:2004eh" class="csl-entry" role="listitem">
+[<strong>AsLe04</strong>] Ashtekar A and Lewandowski J 2004 <em><span class="nocase">Background independent quantum gravity: A Status report</span></em> <em>Class. Quant. Grav.</em> <strong>21</strong> R53 [doi:<a href="https://doi.org/10.1088/0264-9381/21/15/R01">10.1088/0264-9381/21/15/R01</a>]
+</div>
+<div id="ref-Bombelli:1987aa" class="csl-entry" role="listitem">
+[<strong>BLMS87</strong>] Bombelli L, Lee J, Meyer D, and Sorkin R 1987 <em><span class="nocase">Space-Time as a Causal Set</span></em> <em>Phys. Rev. Lett.</em> <strong>59</strong> 521–524 [doi:<a href="https://doi.org/10.1103/PhysRevLett.59.521">10.1103/PhysRevLett.59.521</a>]
+</div>
+<div id="ref-Ambjorn:2004qm" class="csl-entry" role="listitem">
+[<strong>AmJuLo04</strong>] Ambjorn J, Jurkiewicz J, and Loll R 2004 <em><span class="nocase">Emergence of a 4-D world from causal quantum gravity</span></em> <em>Phys. Rev. Lett.</em> <strong>93</strong> 131301 [doi:<a href="https://doi.org/10.1103/PhysRevLett.93.131301">10.1103/PhysRevLett.93.131301</a>]
+</div>
+<div id="ref-Kempf:1994su" class="csl-entry" role="listitem">
+[<strong>KeMaMa95</strong>] Kempf A, Mangano G, and Mann R B 1995 <em><span class="nocase">Hilbert space representation of the minimal length uncertainty relation</span></em> <em>Phys. Rev. D</em> <strong>52</strong> 1108–1118 [doi:<a href="https://doi.org/10.1103/PhysRevD.52.1108">10.1103/PhysRevD.52.1108</a>]
+</div>
+<div id="ref-Majid:1994cy" class="csl-entry" role="listitem">
+[<strong>MaRu94</strong>] Majid S and Ruegg H 1994 <em><span class="nocase">Bicrossproduct structure of kappa Poincare group and noncommutative geometry</span></em> <em>Phys. Lett. B</em> <strong>334</strong> 348–354 [doi:<a href="https://doi.org/10.1016/0370-2693(94)90699-8">10.1016/0370-2693(94)90699-8</a>]
+</div>
+<div id="ref-Doplicher:1994tu" class="csl-entry" role="listitem">
+[<strong>DoFrRo95</strong>] Doplicher S, Fredenhagen K, and Roberts J E 1995 <em><span class="nocase">The Quantum structure of space-time at the Planck scale and quantum fields</span></em> <em>Commun. Math. Phys.</em> <strong>172</strong> 187–220 [doi:<a href="https://doi.org/10.1007/BF02104515">10.1007/BF02104515</a>]
+</div>
+<div id="ref-tHooft:1993dmi" class="csl-entry" role="listitem">
+[<strong>Hoof93</strong>] Hooft G ’t 1993 <em><a href="https://arxiv.org/abs/gr-qc/9310026"><span class="nocase">Dimensional reduction in quantum gravity</span></a></em> <em>Conf. Proc. C</em> <strong>930308</strong> 284–296
+</div>
+<div id="ref-Susskind:1994vu" class="csl-entry" role="listitem">
+[<strong>Suss95</strong>] Susskind L 1995 <em><span class="nocase">The World as a hologram</span></em> <em>J. Math. Phys.</em> <strong>36</strong> 6377–6396 [doi:<a href="https://doi.org/10.1063/1.531249">10.1063/1.531249</a>]
+</div>
+<div id="ref-Maldacena:1997re" class="csl-entry" role="listitem">
+[<strong>Mald98</strong>] Maldacena J M 1998 <em><span class="nocase">The Large <span class="math inline">\(N\)</span> limit of superconformal field theories and supergravity</span></em> <em>Adv. Theor. Math. Phys.</em> <strong>2</strong> 231–252 [doi:<a href="https://doi.org/10.4310/ATMP.1998.v2.n2.a1">10.4310/ATMP.1998.v2.n2.a1</a>]
+</div>
+<div id="ref-Jacobson:1995ab" class="csl-entry" role="listitem">
+[<strong>Jaco95</strong>] Jacobson T 1995 <em><span class="nocase">Thermodynamics of space-time: The Einstein equation of state</span></em> <em>Phys. Rev. Lett.</em> <strong>75</strong> 1260–1263 [doi:<a href="https://doi.org/10.1103/PhysRevLett.75.1260">10.1103/PhysRevLett.75.1260</a>]
+</div>
+<div id="ref-Volovik:2003fe" class="csl-entry" role="listitem">
+[<strong>Volo06</strong>] Volovik G E 2006 <em><span class="nocase">The Universe in a helium droplet</span></em> <strong>117</strong>
+</div>
+<div id="ref-Wheeler:1989ftm" class="csl-entry" role="listitem">
+[<strong>Whee89</strong>] Wheeler J A 1989 <em><span class="nocase">Information, physics, quantum: The search for links</span></em> <em><span class="nocase">3rd International Symposium on Foundations of Quantum Mechanics in the Light of New Technology</span></em>
+</div>
+<div id="ref-VanRaamsdonk:2010pw" class="csl-entry" role="listitem">
+[<strong>Van 10</strong>] Van Raamsdonk M 2010 <em><span class="nocase">Building up spacetime with quantum entanglement</span></em> <em>Gen. Rel. Grav.</em> <strong>42</strong> 2323–2329 [doi:<a href="https://doi.org/10.1142/S0218271810018529">10.1142/S0218271810018529</a>]
+</div>
+<div id="ref-Bekenstein:1973ur" class="csl-entry" role="listitem">
+[<strong>Beke73</strong>] Bekenstein J D 1973 <em><span class="nocase">Black holes and entropy</span></em> <em>Phys. Rev. D</em> <strong>7</strong> 2333–2346 [doi:<a href="https://doi.org/10.1103/PhysRevD.7.2333">10.1103/PhysRevD.7.2333</a>]
+</div>
+<div id="ref-Hawking:1975vcx" class="csl-entry" role="listitem">
+[<strong>Hawk75</strong>] Hawking S W 1975 <em><span class="nocase">Particle Creation by Black Holes</span></em> <em>Commun. Math. Phys.</em> <strong>43</strong> 199–220 [doi:<a href="https://doi.org/10.1007/BF02345020">10.1007/BF02345020</a>]
+</div>
+<div id="ref-Hawking:1976ra" class="csl-entry" role="listitem">
+[<strong>Hawk76</strong>] Hawking S W 1976 <em><span class="nocase">Breakdown of Predictability in Gravitational Collapse</span></em> <em>Phys. Rev. D</em> <strong>14</strong> 2460–2473 [doi:<a href="https://doi.org/10.1103/PhysRevD.14.2460">10.1103/PhysRevD.14.2460</a>]
+</div>
+<div id="ref-Almheiri:2020cfm" class="csl-entry" role="listitem">
+[<strong>AHMS21</strong>] Almheiri A, Hartman T, Maldacena J, Shaghoulian E, and Tajdini A 2021 <em><span class="nocase">The entropy of Hawking radiation</span></em> <em>Rev. Mod. Phys.</em> <strong>93</strong> 035002 [doi:<a href="https://doi.org/10.1103/RevModPhys.93.035002">10.1103/RevModPhys.93.035002</a>]
+</div>
+<div id="ref-Arkani-Hamed:2006emk" class="csl-entry" role="listitem">
+[<strong>AMNV07</strong>] Arkani-Hamed N, Motl L, Nicolis A, and Vafa C 2007 <em><span class="nocase">The String landscape, black holes and gravity as the weakest force</span></em> <em>JHEP</em> <strong>06</strong> 060 [doi:<a href="https://doi.org/10.1088/1126-6708/2007/06/060">10.1088/1126-6708/2007/06/060</a>]
+</div>
+<div id="ref-Addazi:2021xuf" class="csl-entry" role="listitem">
+[<strong>Ad22</strong>] <span class="nocase">Addazi A et al.</span> 2022 <em><span class="nocase">Quantum gravity phenomenology at the dawn of the multi-messenger era<span></span>A review</span></em> <em>Prog. Part. Nucl. Phys.</em> <strong>125</strong> 103948 [doi:<a href="https://doi.org/10.1016/j.ppnp.2022.103948">10.1016/j.ppnp.2022.103948</a>]
+</div>
+<div id="ref-Hartle:1983ai" class="csl-entry" role="listitem">
+[<strong>HaHa83</strong>] Hartle J B and Hawking S W 1983 <em><span class="nocase">Wave Function of the Universe</span></em> <em>Phys. Rev. D</em> <strong>28</strong> 2960–2975 [doi:<a href="https://doi.org/10.1103/PhysRevD.28.2960">10.1103/PhysRevD.28.2960</a>]
+</div>
+<div id="ref-Ashtekar:2011ni" class="csl-entry" role="listitem">
+[<strong>AsSi11</strong>] Ashtekar A and Singh P 2011 <em><span>Loop Quantum Cosmology: A Status Report</span></em> <em>Class. Quant. Grav.</em> <strong>28</strong> 213001 [doi:<a href="https://doi.org/10.1088/0264-9381/28/21/213001">10.1088/0264-9381/28/21/213001</a>]
+</div>
+<div id="ref-Berti:2009kk" class="csl-entry" role="listitem">
+[<strong>BeCaSt09</strong>] Berti E, Cardoso V, and Starinets A O 2009 <em><span class="nocase">Quasinormal modes of black holes and black branes</span></em> <em>Class. Quant. Grav.</em> <strong>26</strong> 163001 [doi:<a href="https://doi.org/10.1088/0264-9381/26/16/163001">10.1088/0264-9381/26/16/163001</a>]
+</div>
+<div id="ref-EventHorizonTelescope:2019dse" class="csl-entry" role="listitem">
+[<strong>Ak19</strong>] <span class="nocase">Akiyama K et al.</span> 2019 <em><span class="nocase">First M87 Event Horizon Telescope Results. I. The Shadow of the Supermassive Black Hole</span></em> <em>Astrophys. J. Lett.</em> <strong>875</strong> L1 [doi:<a href="https://doi.org/10.3847/2041-8213/ab0ec7">10.3847/2041-8213/ab0ec7</a>]
+</div>
+<div id="ref-EventHorizonTelescope:2022wkp" class="csl-entry" role="listitem">
+[<strong>Ak22</strong>] <span class="nocase">Akiyama K et al.</span> 2022 <em><span class="nocase">First Sagittarius A* Event Horizon Telescope Results. I. The Shadow of the Supermassive Black Hole in the Center of the Milky Way</span></em> <em>Astrophys. J. Lett.</em> <strong>930</strong> L12 [doi:<a href="https://doi.org/10.3847/2041-8213/ac6674">10.3847/2041-8213/ac6674</a>]
+</div>
+<div id="ref-Amelino-Camelia:1997ieq" class="csl-entry" role="listitem">
+[<strong>AEMN98</strong>] Amelino-Camelia G, Ellis J R, Mavromatos N E, Nanopoulos D V, and Sarkar S 1998 <em><span class="nocase">Tests of quantum gravity from observations of gamma-ray bursts</span></em> <em>Nature</em> <strong>393</strong> 763–765 [doi:<a href="https://doi.org/10.1038/31647">10.1038/31647</a>]
+</div>
+<div id="ref-Weinberg:1988cp" class="csl-entry" role="listitem">
+[<strong>Wein89</strong>] Weinberg S 1989 <em><span>The Cosmological Constant Problem</span></em> <em>Rev. Mod. Phys.</em> <strong>61</strong> 1–23 [doi:<a href="https://doi.org/10.1103/RevModPhys.61.1">10.1103/RevModPhys.61.1</a>]
+</div>
+</div></section></div></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<script>
+(() => {
+  if (window.__quartoThemeToggleInit) return;
+  window.__quartoThemeToggleInit = true;
+
+  const QUARTO_KEY = "quarto-color-scheme";
+  const LABELS = {
+    auto: "Theme: Automatic (System)",
+    light: "Theme: Light",
+    dark: "Theme: Dark"
+  };
+
+  const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+  const nativeToggle = window.quartoToggleColorScheme;
+
+  const storage = {
+    get() { try { return localStorage.getItem(QUARTO_KEY); } catch { return null; } },
+    set(val) { try { localStorage.setItem(QUARTO_KEY, val); } catch {} },
+    remove() { try { localStorage.removeItem(QUARTO_KEY); } catch {} }
+  };
+
+  const isPageDark = () => document.body.classList.contains("quarto-dark");
+
+  const getMode = () => {
+    const val = storage.get();
+    return val === "alternate" ? "dark" : val === "default" ? "light" : "auto";
+  };
+
+  const syncVisual = (wantDark) => {
+    if (typeof nativeToggle === "function") {
+      if (isPageDark() !== wantDark) nativeToggle();
+    } else {
+      document.documentElement.setAttribute("data-bs-theme", wantDark ? "dark" : "light");
+    }
+  };
+
+  const syncButton = (mode) => {
+    document.querySelectorAll(".quarto-color-scheme-toggle").forEach((el) => {
+      el.dataset.themeMode = mode;
+      el.setAttribute("title", LABELS[mode]);
+      el.setAttribute("aria-label", LABELS[mode]);
+    });
+  };
+
+  const applyMode = (mode) => {
+    if (mode === "dark") {
+      syncVisual(true);
+      storage.set("alternate");
+    } else if (mode === "light") {
+      syncVisual(false);
+      storage.set("default");
+    } else {
+      syncVisual(mediaQuery.matches);
+      storage.remove();
+    }
+    syncButton(mode);
+  };
+
+  window.quartoToggleColorScheme = () => {
+    const current = getMode();
+    const next = current === "auto"
+      ? (isPageDark() ? "light" : "dark")
+      : current === "dark"
+        ? (mediaQuery.matches ? "auto" : "light")
+        : (!mediaQuery.matches ? "auto" : "dark");
+    applyMode(next);
+  };
+
+  mediaQuery.addEventListener("change", () => {
+    if (getMode() === "auto") applyMode("auto");
+  });
+
+  window.addEventListener("storage", (e) => {
+    if (e.key === QUARTO_KEY) applyMode(getMode());
+  });
+
+  const mountSidebarToggle = () => {
+    const tools = document.querySelector("#quarto-sidebar .sidebar-header .sidebar-tools-main");
+    const searchWrap = document.querySelector("#quarto-sidebar .sidebar-search");
+    if (tools && searchWrap && !searchWrap.contains(tools)) {
+      searchWrap.classList.add("has-theme-toggle");
+      searchWrap.appendChild(tools);
+    }
+  };
+
+  const init = () => {
+    mountSidebarToggle();
+    applyMode(getMode());
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+
+
+
+
+</body></html>

@@ -1,0 +1,2638 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>How to make dynamic diagrams – Vade Mecum</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-fa075996d0b1a5a6a31264810f41157e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-437da5e0a04c5d306a874c7fdb2d9750.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-fa075996d0b1a5a6a31264810f41157e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script src="../../site_libs/quarto-contrib/scientificwiki-shared-utils-1.0.0/shared-utils.js"></script>
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>
+/* Sidebar layout: inline beside search input when present */
+.sidebar-search.has-theme-toggle {
+  display: flex;
+  align-items: stretch;
+  gap: 0.4rem;
+}
+
+.sidebar-search.has-theme-toggle #quarto-search {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+}
+
+.sidebar-search.has-theme-toggle .sidebar-tools-main {
+  display: flex;
+  align-items: stretch;
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 0;
+}
+
+.sidebar-search.has-theme-toggle .sidebar-tools-main .quarto-color-scheme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--bs-border-color);
+  border-radius: var(--bs-border-radius, 0.375rem);
+  background-color: var(--bs-body-bg);
+  color: var(--bs-body-color) !important;
+  opacity: 0.85;
+  transition: opacity 0.15s ease, background-color 0.15s ease;
+}
+
+.sidebar-search.has-theme-toggle .sidebar-tools-main .quarto-color-scheme-toggle:hover {
+  opacity: 1;
+  background-color: var(--bs-tertiary-bg);
+}
+
+/* Fallback if sidebar search is disabled */
+.sidebar-header {
+  position: relative;
+}
+
+.sidebar-header > .sidebar-tools-main {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  margin: 0;
+  padding: 0;
+}
+
+.sidebar-header > .sidebar-tools-main .quarto-color-scheme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: var(--bs-border-radius, 0.375rem);
+  color: var(--bs-body-color) !important;
+  opacity: 0.85;
+}
+
+/* Navbar color adaptation */
+.navbar .quarto-color-scheme-toggle {
+  color: var(--bs-navbar-color, currentColor) !important;
+}
+
+/* 3-state theme icons (inherits Quarto's native .bi inline-block & baseline alignment) */
+.quarto-color-scheme-toggle[data-theme-mode] .bi::before {
+  background-image: none !important;
+  background-color: currentColor;
+  -webkit-mask: no-repeat center / 1rem 1rem;
+  mask: no-repeat center / 1rem 1rem;
+}
+
+/* Automatic (System) — half-circle */
+.quarto-color-scheme-toggle[data-theme-mode="auto"] .bi::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 15A7 7 0 1 0 8 1zm0 1A8 8 0 1 1 8 0a8 8 0 0 1 0 16'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 15A7 7 0 1 0 8 1zm0 1A8 8 0 1 1 8 0a8 8 0 0 1 0 16'/%3E%3C/svg%3E");
+}
+
+/* Light — sun */
+.quarto-color-scheme-toggle[data-theme-mode="light"] .bi::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0m0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13m8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5M3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8m10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0m-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0m9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707M4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0m0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13m8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5M3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8m10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0m-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0m9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707M4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708'/%3E%3C/svg%3E");
+}
+
+/* Dark — moon */
+.quarto-color-scheme-toggle[data-theme-mode="dark"] .bi::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278'/%3E%3Cpath d='M10.794 3.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387a1.73 1.73 0 0 0-1.097 1.097l-.387 1.162a.217.217 0 0 1-.412 0l-.387-1.162A1.73 1.73 0 0 0 9.31 6.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387a1.73 1.73 0 0 0 1.097-1.097zM13.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.16 1.16 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.16 1.16 0 0 0-.732-.732l-.774-.258a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278'/%3E%3Cpath d='M10.794 3.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387a1.73 1.73 0 0 0-1.097 1.097l-.387 1.162a.217.217 0 0 1-.412 0l-.387-1.162A1.73 1.73 0 0 0 9.31 6.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387a1.73 1.73 0 0 0 1.097-1.097zM13.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.16 1.16 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.16 1.16 0 0 0-.732-.732l-.774-.258a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732z'/%3E%3C/svg%3E");
+}
+</style>
+<style>
+.dynamic-diagram {
+  position: relative;
+  margin: 1rem auto;
+  max-width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--bs-border-color);
+  border-radius: var(--bs-border-radius);
+  background: var(--bs-body-bg);
+}
+
+.dynamic-diagram-controls {
+  position: absolute;
+  inset-block-start: 0.4rem;
+  inset-inline-end: 0.4rem;
+  z-index: 1;
+  display: flex;
+  gap: 0.25rem;
+}
+
+.dynamic-diagram-controls button {
+  min-width: 1.8rem;
+  min-height: 1.8rem;
+  padding: 0 0.35rem;
+  font-size: 0.85rem;
+  color: var(--bs-body-color);
+  background: var(--bs-body-bg);
+  border: 1px solid var(--bs-border-color);
+  border-radius: var(--bs-border-radius-sm);
+}
+
+.dynamic-diagram-controls button:hover {
+  background: var(--bs-tertiary-bg);
+}
+
+.dynamic-diagram-link {
+  cursor: pointer;
+}
+
+.dynamic-diagram-viewport {
+  width: 100%;
+  height: 100%;
+}
+
+.dynamic-diagram foreignObject {
+  pointer-events: none;
+}
+
+.dynamic-diagram foreignObject > div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  overflow: hidden;
+}
+
+.dynamic-diagram-label {
+  text-align: center;
+  overflow-wrap: anywhere;
+  line-height: 1.2;
+}
+
+.dynamic-diagram .x6-node .dynamic-diagram-label {
+  width: 100%;
+  max-height: 100%;
+  overflow: hidden;
+  line-height: 1.1;
+}
+
+.dynamic-diagram-label-clamped {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+}
+
+.dynamic-diagram-edge-label {
+  width: max-content;
+  max-width: 240px;
+  font-size: 0.875rem;
+}
+
+.dynamic-diagram .x6-edge foreignObject > div {
+  border-radius: var(--bs-border-radius-sm);
+  background: var(--bs-body-bg);
+}
+
+.dynamic-diagram-measure {
+  position: absolute;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.dynamic-diagram-focused .x6-node:not(.dynamic-diagram-related),
+.dynamic-diagram-focused .x6-edge:not(.dynamic-diagram-related) {
+  opacity: 0.25;
+}
+
+.dynamic-diagram-related.x6-edge path[marker-end] {
+  stroke: var(--bs-link-color);
+  stroke-width: 2.5;
+}
+
+</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../include/theme-config.css">
+</head>
+
+<body class="nav-sidebar docked fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const queryPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const darkModeDefault = queryPrefersDark.matches;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    queryPrefersDark.addEventListener("change", e => {
+      if(window.localStorage.getItem("quarto-color-scheme") !== null)
+        return;
+      const alternate = e.matches
+      toggleColorMode(alternate);
+      refreshSafariScrollbar();
+      localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
+      toggleGiscusIfUsed(alternate, darkModeDefault);
+    });
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item">How to make dynamic diagrams</li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+      <a href="../../index.html" class="sidebar-logo-link">
+      <img src="../../img/logo/logo_black.png" alt="" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../../img/logo/logo_white.png" alt="" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+      <div class="sidebar-tools-main">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Home</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Topics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">First level topics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/Astrophysical_probes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Astrophysical probes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/Asymptotic_symmetries.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Asymptotic and global symmetries of spacetime</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/Black_holes_and_QM.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Black Holes and Quantum Mechanics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/Emergent_nonclassical_and_fuzzy_spacetime.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Emergent, Nonclassical and Fuzzy Spacetime</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/Equivalence_principle.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Equivalence Principle, locality and quantum gravity</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/Gravitationally-induced_quantum_effects.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Gravitationally-induced quantum effects</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/Invacuo_dispersion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">In-vacuo dispersion</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/IR-UV_mixing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">IR-UV mixing</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/LIV_DSR.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Violation and Deformation of Relativistic Symmetries</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/Low-energy_table-top_experiments.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Low-energy table-top experiments</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/Quantum_Reference_Frames.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Quantum Reference Frames</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/Relativistic_Quantum_Information.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Relativistic Quantum Information</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/The_Quantum_Gravity_problem.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The Quantum Gravity problem</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Second level topics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Doc</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">1st Level Topics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth4 ">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">2nd Level Astrophysical Probes</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth5 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Astrophysical_probes/Acceleration_mechanisms.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Acceleration Mechanisms</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Astrophysical_probes/Astrophysical_detection_techniques.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Astrophysical Detection Techniques</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Astrophysical_probes/Astrophysical_sources.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Astrophysical Sources</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Astrophysical_probes/Magnetic_fields_in_astrophysical_sources.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Magnetic Fields in Astrophysical Sources</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Astrophysical_probes/Multimessenger_astrophysics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Multimessenger Astrophysics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Astrophysical_probes/Particle_processes_in_astrophysical_sources.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Particle Processes in Astrophysical Sources</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">2nd Level Asymptotic Symmetries</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth5 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Asymptotic_symmetries/Asymptotic_symmetries_in_AdS_and_dS.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Asymptotic Symmetries in AdS and dS</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Asymptotic_symmetries/BMS_algebra.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">BMS Algebra and Asymptotically Flat Spacetimes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Asymptotic_symmetries/Covariant_surface_charges.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Covariant Surface Charges and Boundary Terms</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Asymptotic_symmetries/Generalized_and_approximate_global_symmetries.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Higher-form, Discrete and Approximate Global Symmetries</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Asymptotic_symmetries/Global_spacetime_symmetries_and_isometries.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Global Spacetime Symmetries and Isometries</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Asymptotic_symmetries/Global_symmetries_in_holography.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Global Symmetries in Holography</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Asymptotic_symmetries/No_global_symmetries_in_quantum_gravity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Absence of Global Symmetries in Quantum Gravity</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Asymptotic_symmetries/Symmetries_in_string_theory.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Symmetries in String Theory</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">2nd Level Black Holes and QM</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth5 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Black_holes_and_QM/Black_hole_information_loss_problem.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Black Hole Information-Loss Problem</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Black_holes_and_QM/Black_hole_shadows_and_photon_spheres.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Black Hole Shadows and Photon Spheres</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Black_holes_and_QM/Black_hole_thermodynamics_corrections.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Corrections to Black Hole Thermodynamics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Black_holes_and_QM/Entanglement_entropy_and_area_law.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Entanglement Entropy and the Area Law</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Black_holes_and_QM/Greybody_factors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Greybody Factors</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Black_holes_and_QM/LQG_effective_metrics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Loop Quantum Gravity Dressed-metric and Rainbow Models of Black Holes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Black_holes_and_QM/Noncommutative_geometry_and_black_holes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Noncommutative Geometry and Black Holes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Black_holes_and_QM/Nonlocal_fractional_dynamics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Nonlocal and Fractional Non-Markovian Dynamics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Black_holes_and_QM/Quasinormal_modes_and_ringdown.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Quasinormal Modes, Ringdown and Echoes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Black_holes_and_QM/Singularity_resolution.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Singularity Resolution</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Black_holes_and_QM/Soft_hair_and_gravitational_memory.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Soft Hair and Gravitational Memory</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Black_holes_and_QM/Weak_gravity_and_cosmic_censorship.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Weak Gravity and Weak Cosmic Censorship Conjectures</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" aria-controls="quarto-sidebar-section-9" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-9-label">2nd Level Emergent Nonclassical and Fuzzy Spacetime</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-9" aria-labelledby="quarto-sidebar-section-9-label" class="collapse list-unstyled sidebar-section depth5 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Emergent_nonclassical_and_fuzzy_spacetime/Gravity_as_thermodynamics_hydrodynamics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Gravity as Thermodynamics/Hydrodynamics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Emergent_nonclassical_and_fuzzy_spacetime/Matrix_models.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Matrix Models</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Emergent_nonclassical_and_fuzzy_spacetime/Phases_of_geometry_and_phase_diagrams_of_quantum_gravity_theories.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Phases of Geometry and Phase Diagrams of Quantum Gravity Theories</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Emergent_nonclassical_and_fuzzy_spacetime/Quantum_causality.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Quantum Causality</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Emergent_nonclassical_and_fuzzy_spacetime/Quantum_cosmology.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Quantum Cosmology</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Emergent_nonclassical_and_fuzzy_spacetime/Quantum_spacetime.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Quantum Spacetime</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Emergent_nonclassical_and_fuzzy_spacetime/Quantum_superposition_of_geometries.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Quantum Superposition of Geometries</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" aria-controls="quarto-sidebar-section-10" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-10-label">2nd Level Equivalence Principle</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-10" aria-labelledby="quarto-sidebar-section-10-label" class="collapse list-unstyled sidebar-section depth5 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Equivalence_principle/Einstein_equivalence_principle.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Einstein’s Equivalence Principle</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Equivalence_principle/Galilean_equivalence_principle.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Galilean Equivalence Principle</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Equivalence_principle/Locality.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The Problem of Locality</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Equivalence_principle/Newtonian_equivalence_principle.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Newtonian Equivalence Principle</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Equivalence_principle/Strong_equivalence_principle.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Strong Equivalence Principle</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Equivalence_principle/Weak_equivalence_principle.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Weak Equivalence Principle</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" aria-controls="quarto-sidebar-section-11" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-11-label">2nd Level Gravitationally Induced Quantum Effects</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-11" aria-labelledby="quarto-sidebar-section-11-label" class="collapse list-unstyled sidebar-section depth5 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Gravitationally-induced_quantum_effects/COW_experiment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">COW experiment and gravitational phase shifts</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Gravitationally-induced_quantum_effects/Gravitationally-induced_decoherence.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Gravitationally-induced Decoherence</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Gravitationally-induced_quantum_effects/Gravitons_entanglement_and_general_covariance.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Gravitons Entanglement and General Covariance</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Gravitationally-induced_quantum_effects/Gravity-mediated_entanglement.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Gravity-mediated Entanglement</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Gravitationally-induced_quantum_effects/Hawking_radiation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Hawking Radiation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Gravitationally-induced_quantum_effects/Modified_Schroedinger_equation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Modified Schroedinger Equation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Gravitationally-induced_quantum_effects/Precision_measurements_of_short-range_gravity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Precision Measurements of Short-range Gravity</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Gravitationally-induced_quantum_effects/Quantum_superposition_of_massive_objects.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Quantum Superposition of Massive Objects</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Gravitationally-induced_quantum_effects/Quantum_tests_of_the_equivalence_principle.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Quantum Tests of the Equivalence Principle</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Gravitationally-induced_quantum_effects/Time_dilation-induced_dephasing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Time Dilation-induced Dephasing</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" aria-controls="quarto-sidebar-section-12" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-12-label">2nd Level Invacuo Dispersion</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-12" aria-labelledby="quarto-sidebar-section-12-label" class="collapse list-unstyled sidebar-section depth5 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Invacuo_dispersion/Time_delay.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Quantum Gravity Induced Time Delays</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-13" aria-controls="quarto-sidebar-section-13" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-13-label">2nd Level IR UV Mixing</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-13" aria-labelledby="quarto-sidebar-section-13-label" class="collapse list-unstyled sidebar-section depth5 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-IR-UV_mixing/Noncommutative_QFT.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Noncommutative quantum field theories</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-IR-UV_mixing/Nonlocalities.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Nonlocalities</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-IR-UV_mixing/Renormalizability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Renormalizability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-IR-UV_mixing/String_theory.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">String theory</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-14" aria-controls="quarto-sidebar-section-14" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-14-label">2nd Level LIV DSR</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-14" aria-labelledby="quarto-sidebar-section-14-label" class="collapse list-unstyled sidebar-section depth5 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-LIV_DSR/Curved_momentum_space.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Curved Momentum Space</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-LIV_DSR/Discrete_symmetries.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Discrete Symmetries Violation and Deformation motivated by Quantum Gravity</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-LIV_DSR/DSR.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Doubly (or Deformed) Special Relativity (DSR)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-LIV_DSR/DSR_FLRW.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">DSR in expanding spacetimes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-LIV_DSR/GUP.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Generalized Uncertainty Principle</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-LIV_DSR/Hopf_algebra.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Quantum groups and Hopf algebras</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-LIV_DSR/LIV_FLRW.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">LIV in expanding spacetimes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-LIV_DSR/Modified_dispersion_relations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Modified Dispersion Relations</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-LIV_DSR/QGscale.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Quantum Gravity Scale</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-LIV_DSR/Relative_locality.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Relative Locality</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-LIV_DSR/Standard_model_extensions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Standard Model Extensions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-LIV_DSR/Threshold_anomalies.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Threshold Anomalies</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-LIV_DSR/Vacuum_birefringence.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vacuum Birefringence</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-15" aria-controls="quarto-sidebar-section-15" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-15-label">2nd Level Low Energy Table Top Experiments</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-15" aria-labelledby="quarto-sidebar-section-15-label" class="collapse list-unstyled sidebar-section depth5 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Low-energy_table-top_experiments/Collapse_models.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Collapse Models</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Low-energy_table-top_experiments/Magnometry.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ultra-sensitive Magnetometry</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Low-energy_table-top_experiments/Matter_interferometry.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Matter-wave and Neutron Interferometry</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Low-energy_table-top_experiments/Modified_gravity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Modified Gravity theories that emerge from QG models</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Low-energy_table-top_experiments/Optomechanical_systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Quantum Optomechanical Systems</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Low-energy_table-top_experiments/Pauli_violation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Pauli Exclusion Principle violations</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Low-energy_table-top_experiments/QMfoundations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Fundamental principles of Quantum Mechanics that are amenable to testing</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-16" aria-controls="quarto-sidebar-section-16" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-16-label">2nd Level Quantum Reference Frames</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-16" aria-labelledby="quarto-sidebar-section-16-label" class="collapse list-unstyled sidebar-section depth5 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Quantum_Reference_Frames/Algebraic_QFT.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Algebraic Quantum Field Theory: relevant aspects for QG</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Quantum_Reference_Frames/Constraint_quantization.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Constraint Quantization in Gravity</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Quantum_Reference_Frames/Discrete_QG.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Discrete, Canonical and Covariant Quantum Gravity</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Quantum_Reference_Frames/Holography.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Holographic Principle</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Quantum_Reference_Frames/QRF_approaches.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Perspectival and Operational Approaches to QRFs</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Quantum_Reference_Frames/QRF_transformations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Quantum Reference Frame Transformations</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Quantum_Reference_Frames/Relational_observables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Relational Observables</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-Quantum_Reference_Frames/Subsystems_relativity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Subsystem Relativity: the Paradox of the Third Particle</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-17" aria-controls="quarto-sidebar-section-17" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-17-label">2nd Level The Quantum Gravity Problem</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-17" aria-labelledby="quarto-sidebar-section-17-label" class="collapse list-unstyled sidebar-section depth5 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-The_Quantum_Gravity_problem/Asymptotic_safety.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Asymptotic Safety</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-The_Quantum_Gravity_problem/Effective_field_theory_of_gravity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Effective Field Theory of Gravity</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-The_Quantum_Gravity_problem/Emergence_and_coarse_graining.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Emergence, Coarse-graining and the Inverse Problem</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/1st-level-topics/2nd-level-The_Quantum_Gravity_problem/Problem_of_time.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Problem of Time</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-18" aria-controls="quarto-sidebar-section-18" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-18-label">Examples</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-18" aria-labelledby="quarto-sidebar-section-18-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/Examples/example0.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How to use this template</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/Examples/example1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How to write in Quarto Markdown</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/Examples/example2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How to use LaTeX syntax</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/Examples/example3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How to make dynamic tables</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="https://github.com/BridgeQG/VadeMecum" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">GitHub Project</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../about.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">How to make dynamic diagrams</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Mermaid diagrams, as shown in the <a href="../../doc/Examples/example1.html#sec-mermaid-diagrams">Quarto Markdown Guide</a>, work well for showing the steps of a procedure or outlining a few related ideas. For diagrams that readers need to zoom into or explore one connection at a time, this template provides the <code>dynamic-diagrams</code> filter. It can also draw a map of the articles in a folder from the links between them.</p>
+<section id="configuring-a-diagram" class="level1">
+<h1>Configuring a Diagram</h1>
+<p>Start with a <code>~~~ {.dynamic-diagram}</code> block and set its required <code>layout</code> option.</p>
+<ul>
+<li>Use <code>layout: flow</code> for a procedure. You write the steps and arrows, and the diagram arranges them in order.</li>
+<li>Use <code>layout: network</code> to show relationships between nodes readers can drag. You can write the arrows yourself or set <code>source</code> to a folder path. When you set <code>source</code>, the diagram becomes a folder map. Each article in the folder becomes a node, and links between articles become arrows.</li>
+</ul>
+<section id="diagram-options" class="level2">
+<h2 class="anchored" data-anchor-id="diagram-options">Diagram Options</h2>
+<p>Write options as <code>key: value</code> lines inside the block.</p>
+<ul>
+<li><p><code>direction</code> applies to <code>flow</code>. Use <code>vertical</code> for top to bottom (the default) or <code>horizontal</code> for left to right.</p></li>
+<li><p><code>highlight</code> controls which arrows light up when you hover over a node. Use <code>incoming</code> for arrows pointing to it, <code>outgoing</code> for arrows leaving it, or <code>all</code> for both (the default).</p></li>
+<li><p><code>size</code> controls how arrows affect node size. The default is <code>uniform</code> for diagrams you write and <code>incoming</code> for folder maps.</p>
+<ul>
+<li><code>size: uniform</code> uses the standard dimensions for each shape.</li>
+<li><code>size: incoming</code> counts arrows pointing to a node.</li>
+<li><code>size: outgoing</code> counts arrows leaving a node.</li>
+<li><code>size: total</code> adds the incoming and outgoing counts.</li>
+<li><code>size: net</code> subtracts the outgoing count from the incoming count. A node with three incoming and one outgoing arrow gets a score of 2. A node with equal counts gets a score of 0.</li>
+</ul>
+<p>Repeated links between the same two nodes in the same direction count once.</p></li>
+<li><p><code>width</code> and <code>height</code> set the diagram frame in whole pixels (at least 200). By default, the frame uses the available width and is 400 pixels high. When you set a width, the frame is centered and shrinks to fit on narrower screens.</p></li>
+</ul>
+<p>Give a diagram an ID, as in <code>~~~ {#procedure .dynamic-diagram}</code>, to link to it from elsewhere on the page.</p>
+</section>
+<section id="node-options" class="level2">
+<h2 class="anchored" data-anchor-id="node-options">Node Options</h2>
+<p>When writing nodes yourself, put attributes in braces after a node name, on either end of an arrow or on a line of its own. Separate multiple attributes with spaces, as in <code>{shape="ellipse" color="#7aa6da"}</code>. For example, <code>Measurements {shape="box"}</code> adds a node with no arrows. The same name refers to the same node throughout the block. When you set an attribute more than once, its last value is used and the other attributes keep their values.</p>
+<ul>
+<li><code>shape</code> accepts <code>box</code> (a rounded rectangle), <code>circle</code>, <code>ellipse</code>, or <code>diamond</code>. Nodes you write use <code>box</code> by default, and folder maps use <code>circle</code>.</li>
+<li><code>color</code> sets the fill. Automatic fills blend the site’s link color or the map’s depth color with the page background. An explicit fill, such as <code>color="#7aa6da"</code>, stays the same when the page theme changes. Use a three- or six-digit hex color in quotes.</li>
+<li><code>border-color</code> overrides the border shade derived from the fill. Use the same hex format as for <code>color</code>. The text also takes its color from the fill.</li>
+<li><code>border-width</code> sets the outline width in pixels (default <code>1.5</code>). Use <code>border-width="0"</code> to hide the outline.</li>
+<li><code>url</code> opens a link when the reader clicks the node. Use a page-relative URL, a fragment such as <code>url="#procedure"</code>, or a full web address.</li>
+</ul>
+</section>
+</section>
+<section id="drawing-a-procedure" class="level1">
+<h1>Drawing a Procedure</h1>
+<p>Write <code>A --&gt; B</code> to connect two steps or <code>A -- label --&gt; B</code> to put text on the arrow. Step names and arrow labels accept inline LaTeX math. Ordinary hyphens and minus signs are fine. Keep the spaced <code>--</code> and <code>--&gt;</code> tokens for writing arrows. In this example, the result of the <span class="math inline">\(\chi^2\)</span> check determines which step to follow.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="in">~~~ {#procedure .dynamic-diagram}</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="in">layout: flow</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="in">Collect data --&gt; Check $\chi^2$ {shape="ellipse" color="#69adff"}</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="in">Check $\chi^2$ -- $\chi^2 &lt; 1$ --&gt; Analyze results</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="in">Check $\chi^2$ -- $\chi^2 \ge 1$ --&gt; Review measurements</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="in">~~~</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="procedure" class="dynamic-diagram" style="height:400px" data-diagram="{&quot;direction&quot;:&quot;vertical&quot;,&quot;graph&quot;:0,&quot;highlight&quot;:&quot;all&quot;,&quot;layout&quot;:&quot;flow&quot;,&quot;size&quot;:&quot;uniform&quot;}">
+
+</div>
+<p>Hover over a step to highlight its connections. Click a node without a URL to keep its connections highlighted, or click the background to clear them. Drag the background to pan. Use the buttons to zoom, reset the view, or open the diagram in fullscreen. You can also hold Ctrl or Command while scrolling to zoom.</p>
+</section>
+<section id="drawing-a-network" class="level1">
+<h1>Drawing a Network</h1>
+<p>Use <code>layout: network</code> to show relationships between nodes. Write the connections as you would for a procedure. When you drag a node, its neighbors move with it and settle when you let go. In the example below, clicking Procedure takes you to the diagram above.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="in">~~~ {.dynamic-diagram}</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="in">layout: network</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="in">Measurements --&gt; Procedure {url="#procedure"}</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="in">Measurements --&gt; Results</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="in">Procedure --&gt; Results</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="in">~~~</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="dynamic-diagram" style="height:400px" data-diagram="{&quot;graph&quot;:1,&quot;highlight&quot;:&quot;all&quot;,&quot;layout&quot;:&quot;network&quot;,&quot;size&quot;:&quot;uniform&quot;}">
+
+</div>
+<section id="mapping-a-folder" class="level2">
+<h2 class="anchored" data-anchor-id="mapping-a-folder">Mapping a Folder</h2>
+<p>With <code>layout: network</code>, set <code>source</code> to a folder path relative to the Quarto project. For example, <code>source: doc</code> maps the <code>.qmd</code> articles under <code>doc/</code>. The map draws arrows from the links between articles in that folder. Each node shows the article’s title from its YAML header, or the file name without <code>.qmd</code> when the article has no title. Click a node to open its article.</p>
+<p>Nodes are colored by folder depth. Depth 1 contains the articles directly inside the selected folder, and depth 2 contains the articles one subfolder down.</p>
+<p>When nodes are sized by their links, each depth gets its own size range. Shallower nodes get the larger sizes. Within a depth, higher link counts make a node larger, with the first few links having the most effect. With <code>size: net</code>, a node with equal incoming and outgoing counts gets the middle of its depth’s area range. More incoming than outgoing links make it larger, and more outgoing than incoming links make it smaller. Use <code>size: uniform</code> to give nodes of the same shape the same size at every depth.</p>
+<section id="styling-with-selection-rules" class="level3">
+<h3 class="anchored" data-anchor-id="styling-with-selection-rules">Styling with Selection Rules</h3>
+<p>Use selection rules to style groups of nodes. Start with <code>depth N:</code> followed by attributes in braces to set the base styling for all nodes at that depth. To mark an exception or highlight a group of articles, give those articles a style name with <code>diagram</code> in their <a href="../../doc/Examples/example1.html#sec-page-metadata">YAML headers</a>. Here is the full header of this page.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">title</span><span class="kw">:</span><span class="at"> </span><span class="st">'How to create dynamic diagrams'</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">diagram</span><span class="kw">:</span><span class="at"> mytag</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Add <code>style NAME:</code> to the map block, using the same name as in the article header and putting the attributes in braces. Both kinds of rule accept <code>shape</code>, <code>color</code>, <code>border-color</code>, and <code>border-width</code>. Names can contain letters, digits, underscores, and hyphens. Start the name with a letter, digit, or underscore.</p>
+<p>The map applies the depth rule first, then replaces any properties set by the named style. If a map has no rule for the article’s style name, the node keeps its depth styling.</p>
+<p>The map below sizes nodes by incoming links and uses green circles for the articles directly inside <code>doc/Examples</code>. The <code>mytag</code> style changes this page’s node to amber while keeping its circle shape.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="in">~~~ {.dynamic-diagram}</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="in">layout: network</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="in">source: doc/Examples</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="in">size: incoming</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="in">highlight: incoming</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="in">depth 1: {shape="circle" color="#6eea9a"}</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="in">style mytag: {color="#ffb73b" border-width=4}</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="in">~~~</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="dynamic-diagram" style="height:400px" data-diagram="{&quot;depthStyles&quot;:{&quot;1&quot;:{&quot;color&quot;:&quot;#6eea9a&quot;,&quot;shape&quot;:&quot;circle&quot;}},&quot;graph&quot;:2,&quot;highlight&quot;:&quot;incoming&quot;,&quot;layout&quot;:&quot;network&quot;,&quot;namedStyles&quot;:{&quot;mytag&quot;:{&quot;border-width&quot;:4,&quot;color&quot;:&quot;#ffb73b&quot;}},&quot;size&quot;:&quot;incoming&quot;}">
+
+</div>
+
+
+
+<span style="display:none;"><span class="math inline">\(\)</span></span>
+</section>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<script>
+(() => {
+  if (window.__quartoThemeToggleInit) return;
+  window.__quartoThemeToggleInit = true;
+
+  const QUARTO_KEY = "quarto-color-scheme";
+  const LABELS = {
+    auto: "Theme: Automatic (System)",
+    light: "Theme: Light",
+    dark: "Theme: Dark"
+  };
+
+  const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+  const nativeToggle = window.quartoToggleColorScheme;
+
+  const storage = {
+    get() { try { return localStorage.getItem(QUARTO_KEY); } catch { return null; } },
+    set(val) { try { localStorage.setItem(QUARTO_KEY, val); } catch {} },
+    remove() { try { localStorage.removeItem(QUARTO_KEY); } catch {} }
+  };
+
+  const isPageDark = () => document.body.classList.contains("quarto-dark");
+
+  const getMode = () => {
+    const val = storage.get();
+    return val === "alternate" ? "dark" : val === "default" ? "light" : "auto";
+  };
+
+  const syncVisual = (wantDark) => {
+    if (typeof nativeToggle === "function") {
+      if (isPageDark() !== wantDark) nativeToggle();
+    } else {
+      document.documentElement.setAttribute("data-bs-theme", wantDark ? "dark" : "light");
+    }
+  };
+
+  const syncButton = (mode) => {
+    document.querySelectorAll(".quarto-color-scheme-toggle").forEach((el) => {
+      el.dataset.themeMode = mode;
+      el.setAttribute("title", LABELS[mode]);
+      el.setAttribute("aria-label", LABELS[mode]);
+    });
+  };
+
+  const applyMode = (mode) => {
+    if (mode === "dark") {
+      syncVisual(true);
+      storage.set("alternate");
+    } else if (mode === "light") {
+      syncVisual(false);
+      storage.set("default");
+    } else {
+      syncVisual(mediaQuery.matches);
+      storage.remove();
+    }
+    syncButton(mode);
+  };
+
+  window.quartoToggleColorScheme = () => {
+    const current = getMode();
+    const next = current === "auto"
+      ? (isPageDark() ? "light" : "dark")
+      : current === "dark"
+        ? (mediaQuery.matches ? "auto" : "light")
+        : (!mediaQuery.matches ? "auto" : "dark");
+    applyMode(next);
+  };
+
+  mediaQuery.addEventListener("change", () => {
+    if (getMode() === "auto") applyMode("auto");
+  });
+
+  window.addEventListener("storage", (e) => {
+    if (e.key === QUARTO_KEY) applyMode(getMode());
+  });
+
+  const mountSidebarToggle = () => {
+    const tools = document.querySelector("#quarto-sidebar .sidebar-header .sidebar-tools-main");
+    const searchWrap = document.querySelector("#quarto-sidebar .sidebar-search");
+    if (tools && searchWrap && !searchWrap.contains(tools)) {
+      searchWrap.classList.add("has-theme-toggle");
+      searchWrap.appendChild(tools);
+    }
+  };
+
+  const init = () => {
+    mountSidebarToggle();
+    applyMode(getMode());
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+<script type="application/json" id="dynamic-diagram-data">[{"edges":[{"from":"1","to":"2"},{"from":"2","label":"$\\chi^2 \u003c 1$","math":true,"to":"3"},{"from":"2","label":"$\\chi^2 \\ge 1$","math":true,"to":"4"}],"nodes":[{"id":"1","label":"Collect data"},{"color":"#69adff","id":"2","label":"Check $\\chi^2$","math":true,"shape":"ellipse"},{"id":"3","label":"Analyze results"},{"id":"4","label":"Review measurements"}]},{"edges":[{"from":"1","to":"2"},{"from":"1","to":"3"},{"from":"2","to":"3"}],"nodes":[{"id":"1","label":"Measurements"},{"id":"2","label":"Procedure","url":"#procedure"},{"id":"3","label":"Results"}]},{"edges":[{"from":"doc/Examples/example0.html","to":"doc/Examples/example1.html"},{"from":"doc/Examples/example0.html","to":"doc/Examples/example2.html"},{"from":"doc/Examples/example1.html","to":"doc/Examples/example2.html"},{"from":"doc/Examples/example2.html","to":"doc/Examples/example1.html"},{"from":"doc/Examples/example3.html","to":"doc/Examples/example1.html"},{"from":"doc/Examples/example4.html","to":"doc/Examples/example1.html"},{"from":"doc/Examples/example5.html","to":"doc/Examples/example1.html"}],"nodes":[{"depth":1,"id":"doc/Examples/example0.html","label":"How to use this template","url":"../../doc/Examples/example0.html"},{"depth":1,"id":"doc/Examples/example1.html","label":"How to write in Quarto Markdown","url":"../../doc/Examples/example1.html"},{"depth":1,"id":"doc/Examples/example2.html","label":"How to use LaTeX syntax","url":"../../doc/Examples/example2.html"},{"depth":1,"id":"doc/Examples/example3.html","label":"How to make dynamic tables","url":"../../doc/Examples/example3.html"},{"depth":1,"id":"doc/Examples/example4.html","label":"How to make dynamic plots","url":"../../doc/Examples/example4.html"},{"depth":1,"id":"doc/Examples/example5.html","label":"How to make dynamic diagrams","style":"mytag","url":"../../doc/Examples/example5.html"}]}]</script>
+<script src="https://cdn.jsdelivr.net/npm/@antv/x6@3.1.5/dist/x6.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@antv/layout@2.0.0/dist/index.min.js"></script>
+<script>
+(() => {
+  const DEFAULTS = {
+    node: {
+      manualShape: "box",
+      mapShape: "circle",
+      accentFill: "var(--wiki-accent-surface)",
+      canvas: "var(--bs-body-bg)",
+      automaticFillTint: 28,
+      mapHueStep: 137.5,
+      mapSaturation: 60,
+      mapLightness: 60,
+      borderContrastTint: 25,
+      textContrastTint: 92,
+      borderWidth: 1.5,
+      minScale: 0.9,
+      maxScale: 1.65,
+      wideSize: [156, 72],
+      squareSize: [112, 112],
+      halfRangeCount: 3,
+      fontSize: 18,
+      minFontSize: 14,
+      fontReduction: 0.85,
+      tooltipLimit: 160
+    },
+    edge: {
+      labelPadding: 7,
+      maxBend: 24,
+      bendRatio: 0.15,
+      line: {
+        stroke: "var(--bs-secondary-color)",
+        strokeWidth: 1.5,
+        targetMarker: { name: "block", width: 9, height: 7 }
+      }
+    },
+    flow: { nodesep: 70, ranksep: 66 },
+    network: {
+      nodeSpacing: 16,
+      linkGap: 56,
+      repulsion: -340,
+      alphaDecay: 0.06,
+      alphaMin: 0.015,
+      initialTicks: 75,
+      dragAlpha: 0.25,
+      releaseAlpha: 0.2,
+      moveThreshold: 0.1
+    },
+    viewport: {
+      wheelFactor: 1.06,
+      zoomStep: 1.15,
+      fit: { padding: { top: 44, right: 24, bottom: 24, left: 24 }, maxScale: 1 }
+    }
+  };
+  const SHAPES = {
+    box: { tag: "rect", size: DEFAULTS.node.wideSize, labelArea: 0.85, body: { rx: 8, ry: 8 } },
+    circle: { tag: "circle", size: DEFAULTS.node.squareSize, labelArea: 0.7 },
+    ellipse: { tag: "ellipse", size: DEFAULTS.node.wideSize, labelArea: 0.7 },
+    diamond: { tag: "polygon", size: DEFAULTS.node.squareSize, labelArea: 0.48, body: { refPoints: "0,10 10,0 20,10 10,20" } }
+  };
+  const XHTML = "http://www.w3.org/1999/xhtml";
+  const LABEL_MARKUP = {
+    tagName: "foreignObject",
+    selector: "labelBox",
+    children: [{ tagName: "div", ns: XHTML, selector: "labelContent" }]
+  };
+  const TOOLTIP_OVERFLOW = new RegExp(`^(.{${DEFAULTS.node.tooltipLimit - 1}}).{2,}$`, "su");
+
+  // Routes reciprocal arrows on opposite sides of the line between their nodes
+  function reciprocalRoute(_vertices, _options, edge) {
+    const source = edge.sourceBBox.getCenter();
+    const target = edge.targetBBox.getCenter();
+    const dx = target.x - source.x;
+    const dy = target.y - source.y;
+    const length = Math.hypot(dx, dy);
+    if (!length) return [];
+    const bend = Math.min(DEFAULTS.edge.maxBend, length * DEFAULTS.edge.bendRatio) / length;
+    return [{ x: (source.x + target.x) / 2 - dy * bend, y: (source.y + target.y) / 2 + dx * bend }];
+  }
+
+  // Computes node scales from folder depth and the selected link count
+  function nodeScales(nodes, edges, mode) {
+    if (mode === "uniform") return nodes.map(() => 1);
+
+    const counts = new Map(nodes.map(({ id }) => [id, { incoming: new Set(), outgoing: new Set() }]));
+    for (const { from, to } of edges) {
+      counts.get(from).outgoing.add(to);
+      counts.get(to).incoming.add(from);
+    }
+    const depths = [...new Set(nodes.map(({ depth }) => depth))].sort((a, b) => b - a);
+    const bandIndex = new Map(depths.map((depth, index) => [depth, index]));
+    const { minScale, maxScale, halfRangeCount } = DEFAULTS.node;
+    const minArea = minScale ** 2;
+    const maxArea = maxScale ** 2;
+    const bandArea = (maxArea - minArea) / depths.length;
+    return nodes.map(({ id, depth }) => {
+      const links = counts.get(id);
+      let fraction;
+      if (mode === "net") {
+        const net = links.incoming.size - links.outgoing.size;
+        fraction = 0.5 + 0.5 * net / (Math.abs(net) + halfRangeCount);
+      } else {
+        const count = mode === "total" ? links.incoming.size + links.outgoing.size : links[mode].size;
+        fraction = count / (count + halfRangeCount);
+      }
+      return Math.sqrt(minArea + (bandIndex.get(depth) + fraction) * bandArea);
+    });
+  }
+
+  // Applies node styles and computes dimensions and font size
+  function sizeNodes(nodes, edges, config) {
+    const scales = nodeScales(nodes, edges, config.size);
+    return nodes.map((node, i) => {
+      const styled = { ...node, ...config.depthStyles?.[node.depth], ...config.namedStyles?.[node.style] };
+      const shape = styled.shape || (node.depth === undefined ? DEFAULTS.node.manualShape : DEFAULTS.node.mapShape);
+      const scale = scales[i];
+      const [width, height] = SHAPES[shape].size.map(size => Math.round(size * scale));
+      const fontSize = Math.round(DEFAULTS.node.fontSize * scale);
+      return { ...styled, shape, width, height, fontSize };
+    });
+  }
+
+  // Renders diagram math labels as MathML for use inside SVG, including WebKit
+  async function prepareMath(labels) {
+    const rendered = new Map();
+    if (!labels.size) return rendered;
+
+    const engine = await MathRenderer.waitForEngine();
+    if (engine === "none") throw new Error("Could not load the page's math renderer.");
+    for (const label of labels) {
+      const element = document.createElement("span");
+      const parts = MathRenderer.normalize(label).split(/(\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\])/g);
+      for (const [index, part] of parts.entries()) {
+        if (index % 2 === 0) {
+          element.append(part);
+        } else {
+          const tex = part.slice(2, -2);
+          const display = part.startsWith("\\[");
+          const markup = engine === "mathjax"
+            ? await MathJax.tex2mmlPromise(tex, { display })
+            : katex.renderToString(tex, { displayMode: display, output: "mathml", throwOnError: false });
+          element.insertAdjacentHTML("beforeend", markup);
+        }
+      }
+      rendered.set(label, element.innerHTML);
+    }
+    return rendered;
+  }
+
+  // Creates an HTML label from plain text or previously rendered MathML
+  function labelElement(item, math) {
+    const label = document.createElement("div");
+    label.className = "dynamic-diagram-label";
+    if (item.math) label.innerHTML = math.get(item.label);
+    else label.textContent = item.label;
+    return label;
+  }
+
+  // Fits overflowing node labels with one font reduction and a line limit
+  function fitNodeLabels(labels) {
+    const { minFontSize, fontReduction } = DEFAULTS.node;
+    const overflows = label => label.scrollHeight > label.parentElement.clientHeight;
+    const smaller = labels.filter(overflows).map(label => ({
+      label,
+      size: Math.max(minFontSize, Math.round(parseFloat(getComputedStyle(label).fontSize) * fontReduction))
+    }));
+    for (const { label, size } of smaller) label.style.fontSize = `${size}px`;
+
+    const clipped = smaller.filter(({ label }) => overflows(label)).map(({ label }) => ({
+      label,
+      lines: Math.floor(label.parentElement.clientHeight / parseFloat(getComputedStyle(label).lineHeight))
+    }));
+    for (const { label, lines } of clipped) {
+      label.style.webkitLineClamp = Math.max(1, lines);
+      label.classList.add("dynamic-diagram-label-clamped");
+    }
+  }
+
+  // Measures the padded label boxes used by the layout and the renderer
+  function prepareEdgeLabels(edges, container, math) {
+    const labeledEdges = edges.filter(edge => edge.label);
+    if (!labeledEdges.length) return;
+    const measure = document.createElement("div");
+    measure.className = "dynamic-diagram-measure";
+    container.append(measure);
+    const padding = 2 * DEFAULTS.edge.labelPadding;
+    for (const edge of labeledEdges) {
+      const label = labelElement(edge, math);
+      label.classList.add("dynamic-diagram-edge-label");
+      if (label.childNodes.length === 1 && label.firstChild.localName === "math") {
+        label.style.display = "grid";
+      }
+      measure.replaceChildren(label);
+      const { width, height } = label.getBoundingClientRect();
+      edge.labelView = { label, width: Math.ceil(width) + padding, height: Math.ceil(height) + padding };
+    }
+    measure.remove();
+  }
+
+  // Resolves the final fill, border, and text colors from the node style and page theme
+  function nodeColors(node) {
+    const defaults = DEFAULTS.node;
+    let fill = node.color || defaults.accentFill;
+    if (!node.color && node.depth !== undefined) {
+      const hue = (node.depth - 1) * defaults.mapHueStep;
+      const depthColor = `hsl(${hue} ${defaults.mapSaturation}% ${defaults.mapLightness}%)`;
+      fill = `color-mix(in srgb, ${depthColor} ${defaults.automaticFillTint}%, ${defaults.canvas})`;
+    }
+    const contrast = `contrast-color(${fill})`;
+    return {
+      fill,
+      border: node["border-color"] || `color-mix(in srgb, ${contrast} ${defaults.borderContrastTint}%, ${fill})`,
+      text: `color-mix(in srgb, ${contrast} ${defaults.textContrastTint}%, ${fill})`
+    };
+  }
+
+  // Builds an X6 node using the resolved style and shape geometry
+  function nodeCell(node, position) {
+    const { tag, labelArea, body } = SHAPES[node.shape];
+    const { width, height, fontSize } = node;
+    const labelWidth = Math.floor(width * labelArea);
+    const labelHeight = Math.floor(height * labelArea);
+    const { fill, border, text } = nodeColors(node);
+
+    return {
+      id: node.id,
+      shape: tag,
+      width,
+      height,
+      x: position.x - width / 2,
+      y: position.y - height / 2,
+      zIndex: 1,
+      markup: [{ tagName: tag, selector: "body" }, { tagName: "title", selector: "title" }, LABEL_MARKUP],
+      attrs: {
+        body: {
+          ...body,
+          fill,
+          stroke: border,
+          strokeWidth: node["border-width"] ?? DEFAULTS.node.borderWidth
+        },
+        labelBox: { x: (width - labelWidth) / 2, y: (height - labelHeight) / 2, width: labelWidth, height: labelHeight },
+        labelContent: { style: { fontSize: `${fontSize}px`, color: text } }
+      }
+    };
+  }
+
+  // Builds an X6 arrow using flow routes or the network's live connectors
+  function edgeCell(edge, routes, directions) {
+    const { id, from, to, labelView } = edge;
+    const cell = {
+      id,
+      source: { cell: from, selector: "body" },
+      target: { cell: to, selector: "body" },
+      zIndex: 0,
+      attrs: { line: DEFAULTS.edge.line }
+    };
+    if (routes.has(id)) {
+      cell.vertices = routes.get(id).slice(1, -1).map(([x, y]) => ({ x, y }));
+      cell.connector = "rounded";
+    } else if (from === to) {
+      cell.router = "oneSide";
+      cell.connector = "rounded";
+    } else if (directions.has(JSON.stringify([to, from]))) {
+      cell.router = "dynamic-diagram-arc";
+      cell.connector = "smooth";
+    }
+    if (labelView) {
+      const { width, height } = labelView;
+      cell.labels = [{
+        markup: [LABEL_MARKUP],
+        attrs: { labelBox: { x: -width / 2, y: -height / 2, width, height } },
+        position: { distance: 0.5, options: { keepGradient: false } }
+      }];
+    }
+    return cell;
+  }
+
+  // Computes initial positions and binds live dragging for force layouts
+  async function calculateLayout(nodes, edges, { layout: mode, direction }) {
+    const flow = mode === "flow";
+    const network = DEFAULTS.network;
+    const nodeSize = ({ data }) => data.size;
+    const radius = flow ? null : new Map(nodes.map(({ id, width, height }) => [id, Math.max(width, height) / 2]));
+    const springs = flow ? edges : [...new Map(edges.map(edge =>
+      [JSON.stringify([edge.from, edge.to].sort()), edge])).values()];
+    let update;
+    const layout = flow
+      ? new Layout.DagreLayout({ ...DEFAULTS.flow, rankdir: direction === "horizontal" ? "LR" : "TB", nodeSize,
+        edgeLabelSize: ({ data }) => data.labelSize })
+      : new Layout.D3ForceLayout({
+        nodeSize, nodeSpacing: network.nodeSpacing, preventOverlap: true,
+        link: { distance: ({ source, target }) => radius.get(source.id) + radius.get(target.id) + network.linkGap },
+        manyBody: { strength: network.repulsion },
+        alphaDecay: network.alphaDecay, alphaMin: network.alphaMin,
+        onTick: solver => update?.(solver)
+      });
+
+    try {
+      const initialLayout = layout.execute({
+        nodes: nodes.map(({ id, width, height }) => ({ id, data: { size: [width, height] } })),
+        edges: springs.map(({ id, from, to, labelView }) => ({
+          id, source: from, target: to,
+          data: { labelSize: labelView ? [labelView.width, labelView.height] : [0, 0] }
+        }))
+      });
+      if (!flow) layout.tick(network.initialTicks);
+      await initialLayout;
+      const positions = new Map();
+      const routes = new Map();
+      layout.forEachNode(({ id, x, y }) => positions.set(id, { x, y }));
+      if (flow) {
+        layout.forEachEdge(({ id, points }) => routes.set(id, points));
+        layout.destroy();
+        return { positions, routes };
+      }
+      return {
+        positions,
+        routes,
+        enableDrag(graph) {
+          const cells = new Map(graph.getNodes().map(cell => [cell.id, cell]));
+          let dragged;
+          update = solver => graph.batchUpdate("layout", () => {
+            solver.forEachNode(({ id, x, y }) => {
+              if (id === dragged) return;
+              const cell = cells.get(id);
+              const { width, height } = cell.size();
+              const previous = cell.position();
+              const left = x - width / 2;
+              const top = y - height / 2;
+              if (Math.abs(left - previous.x) + Math.abs(top - previous.y) >= network.moveThreshold) {
+                cell.position(left, top);
+              }
+            });
+          });
+          graph.on("node:moving", ({ node }) => {
+            dragged = node.id;
+            const { x, y } = node.getBBox().getCenter();
+            layout.setFixedPosition(dragged, [x, y]);
+            if (layout.getAlpha() < network.dragAlpha) layout.restart(network.dragAlpha);
+          });
+          graph.on("node:moved", ({ node }) => {
+            if (node.id !== dragged) return;
+            layout.setFixedPosition(dragged, null);
+            dragged = undefined;
+            layout.restart(network.releaseAlpha);
+          });
+        }
+      };
+    } catch (error) {
+      if (!flow) layout.stop();
+      layout.destroy();
+      throw error;
+    }
+  }
+
+  // Highlights related nodes and arrows and opens links on click
+  function focusConnections(graph, viewport, links, mode) {
+    let pinned;
+    let highlighted = [];
+    function focus(node) {
+      highlighted.forEach(view => view.classList.remove("dynamic-diagram-related"));
+      viewport.classList.toggle("dynamic-diagram-focused", Boolean(node));
+      highlighted = [];
+      if (!node) return;
+      const edges = graph.getConnectedEdges(node, { incoming: mode !== "outgoing", outgoing: mode !== "incoming" });
+      const cells = new Set([node]);
+      for (const edge of edges) {
+        cells.add(edge);
+        cells.add(edge.getSourceCell());
+        cells.add(edge.getTargetCell());
+      }
+      for (const cell of cells) {
+        const view = graph.findViewByCell(cell).container;
+        view.classList.add("dynamic-diagram-related");
+        highlighted.push(view);
+      }
+    }
+
+    for (const node of graph.getNodes()) {
+      const element = graph.findViewByCell(node).container;
+      element.addEventListener("pointerenter", () => focus(node));
+      element.addEventListener("pointerleave", () => focus(pinned));
+    }
+    graph.on("node:click", ({ node }) => {
+      const url = links.get(node.id);
+      if (url) window.location.assign(url.href);
+      else {
+        pinned = node;
+        focus(node);
+      }
+    });
+    graph.on("blank:click", () => {
+      pinned = undefined;
+      focus();
+    });
+  }
+
+  // Adds zoom, reset, and fullscreen controls to the shared viewport
+  function addViewportControls(container, graph) {
+    const controls = document.createElement("div");
+    controls.className = "dynamic-diagram-controls";
+    controls.setAttribute("role", "group");
+    controls.setAttribute("aria-label", "Diagram view");
+    const { fit, zoomStep } = DEFAULTS.viewport;
+    const reset = () => graph.zoomToFit(fit);
+    function button(symbol, name, action) {
+      const element = document.createElement("button");
+      element.type = "button";
+      element.textContent = symbol;
+      element.title = name;
+      element.setAttribute("aria-label", name);
+      element.addEventListener("click", action);
+      controls.append(element);
+      return element;
+    }
+
+    button("−", "Zoom out", () => graph.zoomTo(graph.zoom() / zoomStep));
+    button("+", "Zoom in", () => graph.zoomTo(graph.zoom() * zoomStep));
+    button("Reset", "Reset view", reset);
+    if (document.fullscreenEnabled) {
+      const fullscreen = button("⛶", "Fullscreen", async () => {
+        try {
+          if (document.fullscreenElement === container) await document.exitFullscreen();
+          else await container.requestFullscreen();
+        } catch (error) {
+          console.warn("Could not change diagram fullscreen mode.", error);
+        }
+      });
+      container.addEventListener("fullscreenchange", () => {
+        const active = document.fullscreenElement === container;
+        const name = active ? "Exit fullscreen" : "Fullscreen";
+        fullscreen.title = name;
+        fullscreen.setAttribute("aria-label", name);
+        requestAnimationFrame(() => {
+          graph.resize(container.clientWidth, container.clientHeight);
+          reset();
+        });
+      });
+    }
+    container.append(controls);
+    reset();
+  }
+
+  // Renders a diagram and binds its interactions
+  async function mount(container, config, data, math) {
+    if (!data.nodes.length) throw new Error("No articles were found in the selected folder.");
+    const nodes = sizeNodes(data.nodes, data.edges, config);
+    const links = new Map();
+    for (const node of nodes) {
+      if (!node.url) continue;
+      const url = new URL(node.url, document.baseURI);
+      if (url.protocol !== "http:" && url.protocol !== "https:" && url.protocol !== "file:") {
+        throw new Error(`Invalid URL scheme for node "${node.label}".`);
+      }
+      links.set(node.id, url);
+    }
+    const edges = data.edges.map((edge, i) => ({ ...edge, id: `edge-${i}` }));
+    const edgeData = new Map(edges.map(edge => [edge.id, edge]));
+    const directions = new Set(edges.map(({ from, to }) => JSON.stringify([from, to])));
+    prepareEdgeLabels(edges, container, math);
+    const { positions, routes, enableDrag } = await calculateLayout(nodes, edges, config);
+    const viewport = document.createElement("div");
+    viewport.className = "dynamic-diagram-viewport";
+    container.append(viewport);
+    const graph = new X6.Graph({
+      container: viewport,
+      autoResize: true,
+      async: false,
+      grid: { size: 1, visible: false },
+      panning: true,
+      mousewheel: { enabled: true, modifiers: ["ctrl", "meta"], factor: DEFAULTS.viewport.wheelFactor },
+      interacting: { nodeMovable: config.layout === "network", edgeMovable: false, edgeLabelMovable: false },
+      onEdgeLabelRendered({ edge, selectors }) {
+        selectors.labelContent.append(edgeData.get(edge.id).labelView.label.cloneNode(true));
+      }
+    });
+    graph.fromJSON({
+      nodes: nodes.map(node => nodeCell(node, positions.get(node.id))),
+      edges: edges.map(edge => edgeCell(edge, routes, directions))
+    });
+
+    const nodeLabels = nodes.map(node => {
+      const view = graph.findViewByCell(node.id);
+      const label = labelElement(node, math);
+      view.findOne("labelContent").append(label);
+      view.findOne("title").textContent = node.label.replace(TOOLTIP_OVERFLOW, "$1…");
+      if (links.has(node.id)) view.container.classList.add("dynamic-diagram-link");
+      return label;
+    });
+    fitNodeLabels(nodeLabels);
+    focusConnections(graph, viewport, links, config.highlight);
+    if (enableDrag) enableDrag(graph);
+    addViewportControls(container, graph);
+  }
+
+  // Prepares shared math labels and mounts the diagrams on the page
+  async function init() {
+    X6.Graph.registerRouter("dynamic-diagram-arc", reciprocalRoute);
+    const graphData = document.getElementById("dynamic-diagram-data");
+    const graphs = JSON.parse(graphData.textContent);
+    const labels = new Set();
+    const diagrams = Array.from(document.querySelectorAll(".dynamic-diagram[data-diagram]"), container => {
+      const config = JSON.parse(container.dataset.diagram);
+      const data = graphs[config.graph];
+      const mathLabels = [...data.nodes, ...data.edges].filter(item => item.math);
+      for (const item of mathLabels) labels.add(item.label);
+      return { container, config, data, hasMath: mathLabels.length > 0 };
+    });
+    const math = prepareMath(labels);
+    await Promise.all(diagrams.map(async ({ container, config, data, hasMath }) => {
+      try {
+        await mount(container, config, data, hasMath ? await math : undefined);
+      } catch (error) {
+        showError(container, error);
+      }
+    }));
+  }
+
+  function showError(container, error) {
+    const message = document.createElement("p");
+    message.className = "text-danger";
+    message.textContent = error.message;
+    container.replaceWith(message);
+  }
+
+  init().catch(error => {
+    for (const container of document.querySelectorAll(".dynamic-diagram[data-diagram]")) {
+      showError(container, error);
+    }
+  });
+})();
+
+</script>
+
+
+
+
+</body></html>
