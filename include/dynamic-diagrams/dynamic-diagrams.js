@@ -397,7 +397,13 @@
               view.translate();
               for (const edge of edges) changedEdges.add(edge);
             });
-            for (const edge of changedEdges) edge.update();
+            for (const edge of changedEdges) {
+              edge.updateConnection();
+              const path = edge.getConnectionPathData();
+              edge.findOne("line").setAttribute("d", path);
+              edge.findOne("wrap").setAttribute("d", path);
+              edge.updateLabelPositions();
+            }
           };
           graph.on("node:moving", ({ node }) => {
             dragged = node.id;
