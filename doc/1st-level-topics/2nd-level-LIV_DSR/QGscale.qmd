@@ -1,0 +1,16 @@
+---
+title: 'Quantum Gravity Scale'
+diagram: 'work-in-progress'
+---
+
+## List of Authors {id="authors" .appendix}
+- Author 1
+- Author 2
+- ...
+
+```{=comment}
+Volunteer authors (not shown on the page):
+- Catalina Curceanu catalina.curceanu@lnf.infn.it
+- Saurya Das saurya.das@uleth.ca
+- Giulia Gubitosi giulia.gubitosi@gmail.com
+```

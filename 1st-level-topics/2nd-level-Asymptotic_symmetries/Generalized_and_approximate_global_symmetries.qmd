@@ -1,9 +1,0 @@
----
-title: 'Higher-form, Discrete and Approximate Global Symmetries'
-mindmap-status: 'authors-unassigned'
----
-
-## List of Authors {id="authors" .appendix}
-- Author 1
-- Author 2
-- ...

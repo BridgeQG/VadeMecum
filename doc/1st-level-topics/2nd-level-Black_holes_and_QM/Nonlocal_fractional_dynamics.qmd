@@ -1,0 +1,9 @@
+---
+title: 'Nonlocal and Fractional Non-Markovian Dynamics'
+diagram: 'authors-unassigned'
+---
+
+## List of Authors {id="authors" .appendix}
+- Author 1
+- Author 2
+- ...

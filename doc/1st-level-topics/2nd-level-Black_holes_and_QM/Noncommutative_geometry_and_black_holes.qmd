@@ -1,0 +1,9 @@
+---
+title: 'Noncommutative Geometry and Black Holes'
+diagram: 'authors-unassigned'
+---
+
+## List of Authors {id="authors" .appendix}
+- Author 1
+- Author 2
+- ...

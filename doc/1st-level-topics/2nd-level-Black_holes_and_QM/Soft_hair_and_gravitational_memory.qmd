@@ -1,0 +1,9 @@
+---
+title: 'Soft Hair and Gravitational Memory'
+diagram: 'authors-unassigned'
+---
+
+## List of Authors {id="authors" .appendix}
+- Author 1
+- Author 2
+- ...

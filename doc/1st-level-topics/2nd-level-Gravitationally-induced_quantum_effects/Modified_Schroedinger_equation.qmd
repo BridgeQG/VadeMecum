@@ -1,0 +1,16 @@
+---
+title: 'Modified Schroedinger Equation'
+diagram: 'work-in-progress'
+---
+
+## List of Authors {id="authors" .appendix}
+- Author 1
+- Author 2
+- ...
+
+```{=comment}
+Volunteer authors (not shown on the page):
+- Fabian Wagner f.wagner@thphys.uni-heidelberg.de
+- Vladimir Dobrev vkdobrev@gmail.com
+- Iarley Lobo lobofisica@gmail.com
+```

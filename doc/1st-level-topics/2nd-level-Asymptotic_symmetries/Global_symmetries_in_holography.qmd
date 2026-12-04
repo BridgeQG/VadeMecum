@@ -1,0 +1,9 @@
+---
+title: 'Global Symmetries in Holography'
+diagram: 'authors-unassigned'
+---
+
+## List of Authors {id="authors" .appendix}
+- Author 1
+- Author 2
+- ...

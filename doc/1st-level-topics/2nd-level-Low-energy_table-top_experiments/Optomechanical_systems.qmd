@@ -1,0 +1,14 @@
+---
+title: 'Quantum Optomechanical Systems'
+diagram: 'work-in-progress'
+---
+
+## List of Authors {id="authors" .appendix}
+- Author 1
+- Author 2
+- ...
+
+```{=comment}
+Volunteer authors (not shown on the page):
+- Piotr T. Grochowski piotr.grochowski@upol.cz
+```

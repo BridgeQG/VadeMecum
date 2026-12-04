@@ -1,6 +1,6 @@
 on:
   push:
-    branches: main
+    branches: alternative
 
 name: Render and Publish
 

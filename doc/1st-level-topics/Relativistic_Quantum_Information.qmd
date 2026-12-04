@@ -1,0 +1,4 @@
+---
+title: 'Relativistic Quantum Information'
+diagram: 'authors-unassigned'
+---

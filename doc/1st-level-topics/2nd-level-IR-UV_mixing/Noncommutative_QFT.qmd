@@ -1,0 +1,9 @@
+---
+title: 'Noncommutative quantum field theories'
+diagram: 'authors-unassigned'
+---
+
+## List of Authors {id="authors" .appendix}
+- Author 1
+- Author 2
+- ...

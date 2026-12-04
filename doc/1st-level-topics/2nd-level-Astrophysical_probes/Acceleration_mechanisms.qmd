@@ -1,0 +1,16 @@
+---
+title: 'Acceleration Mechanisms'
+diagram: 'work-in-progress'
+---
+
+## List of Authors {id="authors" .appendix}
+- Author 1
+- Author 2
+- ...
+
+```{=comment}
+Volunteer authors (not shown on the page):
+- Kostas Dialektopoulos kdialekt@gmail.com
+- Iarley Lobo lobofisica@gmail.com
+- Denise Boncioli denise.boncioli@univaq.it
+```

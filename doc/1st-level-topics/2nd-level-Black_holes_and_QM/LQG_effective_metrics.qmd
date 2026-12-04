@@ -1,0 +1,9 @@
+---
+title: 'Loop Quantum Gravity Dressed-metric and Rainbow Models of Black Holes'
+diagram: 'authors-unassigned'
+---
+
+## List of Authors {id="authors" .appendix}
+- Author 1
+- Author 2
+- ...

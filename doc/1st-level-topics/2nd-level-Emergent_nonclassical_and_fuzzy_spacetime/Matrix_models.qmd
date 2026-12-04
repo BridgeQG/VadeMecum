@@ -1,0 +1,9 @@
+---
+title: 'Matrix Models'
+diagram: 'authors-unassigned'
+---
+
+## List of Authors {id="authors" .appendix}
+- Author 1
+- Author 2
+- ...

@@ -1,9 +1,0 @@
----
-title: 'Corrections to Black Hole Thermodynamics'
-mindmap-status: 'authors-unassigned'
----
-
-## List of Authors {id="authors" .appendix}
-- Author 1
-- Author 2
-- ...

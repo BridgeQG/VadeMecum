@@ -1,0 +1,18 @@
+---
+title: 'Gravity as Thermodynamics/Hydrodynamics'
+diagram: 'work-in-progress'
+---
+
+## List of Authors {id="authors" .appendix}
+- Author 1
+- Author 2
+- ...
+
+```{=comment}
+Volunteer authors (not shown on the page):
+- Stefano Liberati liberati@sissa.it
+- Ayush Hazarika ayush.hazarika4work@gmail.com
+- Papadopoulos Stylianos stypapad@physics.auth.gr
+- Aneta Wojnar aneta.wojnar@uwr.edu.pl
+- Emmanuel Saridakis msaridak@noa.gr
+```

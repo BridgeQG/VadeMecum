@@ -1,9 +1,0 @@
----
-title: 'BMS Algebra and Asymptotically Flat Spacetimes'
-mindmap-status: 'authors-unassigned'
----
-
-## List of Authors {id="authors" .appendix}
-- Author 1
-- Author 2
-- ...

@@ -1,0 +1,9 @@
+---
+title: 'Global Spacetime Symmetries and Isometries'
+diagram: 'authors-unassigned'
+---
+
+## List of Authors {id="authors" .appendix}
+- Author 1
+- Author 2
+- ...
