@@ -43,7 +43,7 @@
       initialTicks: 75,
       dragAlpha: 0.25,
       releaseAlpha: 0.2,
-      moveThreshold: 0.1
+      moveThresholdPx: 1
     },
     viewport: {
       wheelFactor: 1.06,
@@ -379,6 +379,8 @@
           const cells = new Map(graph.getNodes().map(cell => [cell.id, cell]));
           let dragged;
           update = solver => graph.batchUpdate("layout", () => {
+            const settled = solver.getAlpha() < network.alphaMin;
+            const threshold = settled ? 0 : network.moveThresholdPx / graph.zoom();
             solver.forEachNode(({ id, x, y }) => {
               if (id === dragged) return;
               const cell = cells.get(id);
@@ -386,9 +388,8 @@
               const previous = cell.position();
               const left = x * stretch.x - width / 2;
               const top = y * stretch.y - height / 2;
-              if (Math.abs(left - previous.x) + Math.abs(top - previous.y) >= network.moveThreshold) {
-                cell.position(left, top);
-              }
+              const distance = Math.hypot(left - previous.x, top - previous.y);
+              if (distance > 0 && distance >= threshold) cell.position(left, top);
             });
           });
           graph.on("node:moving", ({ node }) => {
