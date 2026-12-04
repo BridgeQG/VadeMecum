@@ -249,11 +249,13 @@
 
   // Builds an X6 node using the resolved style and shape geometry
   function nodeCell(node, position) {
-    const { tag, labelArea, body } = SHAPES[node.shape];
-    const { width, height, fontSize } = node;
-    const labelWidth = Math.floor(width * labelArea);
-    const labelHeight = Math.floor(height * labelArea);
-    const { fill, border, text } = nodeColors(node);
+    const { tag, body } = SHAPES[node.shape];
+    const { width, height } = node;
+    // const { labelArea } = SHAPES[node.shape];
+    // const { fontSize } = node;
+    // const labelWidth = Math.floor(width * labelArea);
+    // const labelHeight = Math.floor(height * labelArea);
+    const { fill, border } = nodeColors(node);
 
     return {
       id: node.id,
@@ -263,16 +265,16 @@
       x: position.x - width / 2,
       y: position.y - height / 2,
       zIndex: 1,
-      markup: [{ tagName: tag, selector: "body" }, { tagName: "title", selector: "title" }, LABEL_MARKUP],
+      markup: [{ tagName: tag, selector: "body" }, { tagName: "title", selector: "title" } /* , LABEL_MARKUP */],
       attrs: {
         body: {
           ...body,
           fill,
           stroke: border,
           strokeWidth: node["border-width"] ?? DEFAULTS.node.borderWidth
-        },
-        labelBox: { x: (width - labelWidth) / 2, y: (height - labelHeight) / 2, width: labelWidth, height: labelHeight },
-        labelContent: { style: { fontSize: `${fontSize}px`, color: text } }
+        }
+        // , labelBox: { x: (width - labelWidth) / 2, y: (height - labelHeight) / 2, width: labelWidth, height: labelHeight }
+        // , labelContent: { style: { fontSize: `${fontSize}px`, color: text } }
       }
     };
   }
@@ -568,15 +570,14 @@
       edges: edges.map(edge => edgeCell(edge, routes, directions))
     });
 
-    const nodeLabels = nodes.map(node => {
+    for (const node of nodes) {
       const view = graph.findViewByCell(node.id);
-      const label = labelElement(node, math);
-      view.findOne("labelContent").append(label);
+      // const label = labelElement(node, math);
+      // view.findOne("labelContent").append(label);
       view.findOne("title").textContent = node.label.replace(TOOLTIP_OVERFLOW, "$1…");
       if (links.has(node.id)) view.container.classList.add("dynamic-diagram-link");
-      return label;
-    });
-    fitNodeLabels(nodeLabels);
+    }
+    // fitNodeLabels(nodeLabels);
     focusConnections(graph, viewport, links, config.highlight, legend?.groups);
     if (enableDrag) enableDrag(graph);
     addViewportControls(container, viewport, graph);
