@@ -284,20 +284,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-style: solid;
 }
 
-.dynamic-diagram-swatch.box {
+.dynamic-diagram-swatch.rectangle,
+.dynamic-diagram-swatch.ellipse {
   width: 1.4rem;
   height: 0.95rem;
-  border-radius: 0.2rem;
 }
 
 .dynamic-diagram-swatch.circle,
 .dynamic-diagram-swatch.ellipse {
   border-radius: 50%;
-}
-
-.dynamic-diagram-swatch.ellipse {
-  width: 1.4rem;
-  height: 0.95rem;
 }
 
 .dynamic-diagram-swatch.diamond {
@@ -1354,9 +1349,10 @@ window.Quarto = {
 </section>
 <section id="node-options" class="level2">
 <h2 class="anchored" data-anchor-id="node-options">Node Options</h2>
-<p>When writing nodes yourself, put attributes in braces after a node name, on either end of an arrow or on a line of its own. Separate multiple attributes with spaces, as in <code>{shape="ellipse" color="#7aa6da"}</code>. For example, <code>Measurements {shape="box"}</code> adds a node with no arrows. The same name refers to the same node throughout the block. When you set an attribute more than once, its last value is used and the other attributes keep their values.</p>
+<p>When writing nodes yourself, put attributes in braces after a node name, on either end of an arrow or on a line of its own. Separate multiple attributes with spaces, as in <code>{shape="ellipse" color="#7aa6da"}</code>. For example, <code>Measurements {shape="rectangle"}</code> adds a node with no arrows. The same name refers to the same node throughout the block. When you set an attribute more than once, its last value is used and the other attributes keep their values.</p>
 <ul>
-<li><code>shape</code> accepts <code>box</code> (a rounded rectangle), <code>circle</code>, <code>ellipse</code>, or <code>diamond</code>. Nodes you write use <code>box</code> by default, and folder maps use <code>circle</code>.</li>
+<li><code>shape</code> accepts <code>circle</code>, <code>rectangle</code>, <code>square</code>, <code>ellipse</code>, or <code>diamond</code>. Rectangles and squares have rounded corners by default. Nodes you write use <code>rectangle</code> by default, and folder maps use <code>circle</code>.</li>
+<li><code>corner-radius</code> controls how rounded rectangles and squares are. Use a number from <code>0</code> to <code>5</code>. Each unit adds 10% of the shorter side to the radius, so <code>0</code> gives sharp corners and <code>5</code> gives maximum rounding. The default is <code>1</code>. For example, <code>{shape="square" corner-radius=2.5}</code> gives a radius of one quarter of the side.</li>
 <li><code>color</code> sets the fill. Automatic fills blend the site’s link color or the map’s depth color with the page background. An explicit fill, such as <code>color="#7aa6da"</code>, stays the same when the page theme changes. Use a three- or six-digit hex color in quotes.</li>
 <li><code>border-color</code> overrides the border shade derived from the fill. Use the same hex format as for <code>color</code>. The text also takes its color from the fill.</li>
 <li><code>border-width</code> sets the outline width in pixels (default <code>1.5</code>). Use <code>border-width="0"</code> to hide the outline.</li>
@@ -1373,7 +1369,7 @@ window.Quarto = {
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="in">Check $\chi^2$ -- $\chi^2 &lt; 1$ --&gt; Analyze results</span></span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="in">Check $\chi^2$ -- $\chi^2 \ge 1$ --&gt; Review measurements</span></span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="in">~~~</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div id="procedure" class="dynamic-diagram" style="height:400px" data-diagram="{&quot;direction&quot;:&quot;vertical&quot;,&quot;graph&quot;:0,&quot;highlight&quot;:&quot;all&quot;,&quot;layout&quot;:&quot;flow&quot;,&quot;showLegend&quot;:false,&quot;size&quot;:&quot;uniform&quot;}">
+<div id="procedure" class="dynamic-diagram" data-diagram="{&quot;direction&quot;:&quot;vertical&quot;,&quot;graph&quot;:0,&quot;highlight&quot;:&quot;all&quot;,&quot;layout&quot;:&quot;flow&quot;,&quot;showLegend&quot;:false,&quot;size&quot;:&quot;uniform&quot;}" style="height:400px">
 
 </div>
 <p>Hover over a step to highlight its connections. Click a node without a URL to keep its connections highlighted, or click the background to clear them. Drag the background to pan. Use the buttons to zoom, reset the view, or open the diagram in fullscreen. You can also hold Ctrl or Command while scrolling to zoom.</p>
@@ -1387,13 +1383,13 @@ window.Quarto = {
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="in">Measurements --&gt; Results</span></span>
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="in">Procedure --&gt; Results</span></span>
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="in">~~~</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="dynamic-diagram" style="height:400px" data-diagram="{&quot;graph&quot;:1,&quot;highlight&quot;:&quot;all&quot;,&quot;layout&quot;:&quot;network&quot;,&quot;showLegend&quot;:false,&quot;size&quot;:&quot;uniform&quot;}">
+<div class="dynamic-diagram" data-diagram="{&quot;graph&quot;:1,&quot;highlight&quot;:&quot;all&quot;,&quot;layout&quot;:&quot;network&quot;,&quot;showLegend&quot;:false,&quot;size&quot;:&quot;uniform&quot;}" style="height:400px">
 
 </div>
 <section id="mapping-a-folder" class="level2">
 <h2 class="anchored" data-anchor-id="mapping-a-folder">Mapping a Folder</h2>
 <p>With <code>layout: network</code>, set <code>source</code> to a folder path relative to the Quarto project. For example, <code>source: doc</code> maps the <code>.qmd</code> articles under <code>doc/</code>. The map draws arrows from the links between articles in that folder. Each node shows the article’s title from its YAML header, or the file name without <code>.qmd</code> when the article has no title. Click a node to open its article.</p>
-<p>For a crowded network, increase <code>spacing</code> above its default of <code>1</code>. For example, <code>spacing: 1.4</code> increases the preferred gaps between nodes. When the map opens, the layout compares its proportions with the canvas and spreads the nodes horizontally or vertically to make better use of the available space.</p>
+<p>For a crowded network, increase <code>spacing</code> above its default of <code>1</code>. For example, <code>spacing: 1.4</code> increases the collision spacing and the gap the layout aims for between linked nodes by 40%. The final gaps depend on how the forces balance. When the map opens, the layout compares its proportions with the canvas and spreads the nodes horizontally or vertically to make better use of the available space.</p>
 <p>Nodes are colored by folder depth. Depth 1 contains the articles directly inside the selected folder, and depth 2 contains the articles one subfolder down.</p>
 <p>When nodes are sized by their links, each depth gets its own size range. Shallower nodes get the larger sizes. Within a depth, higher link counts make a node larger, with the first few links having the most effect. With <code>size: net</code>, a node with equal incoming and outgoing counts gets the middle of its depth’s area range. More incoming than outgoing links make it larger, and more outgoing than incoming links make it smaller. Use <code>size: uniform</code> to give nodes of the same shape the same size at every depth.</p>
 <section id="styling-with-selection-rules" class="level3">
@@ -1403,7 +1399,7 @@ window.Quarto = {
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">title</span><span class="kw">:</span><span class="at"> </span><span class="st">'How to make dynamic diagrams'</span></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">diagram</span><span class="kw">:</span><span class="at"> mytag</span></span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Add <code>style NAME:</code> to the map block, using the same name as in the article header and putting the attributes in braces. Both kinds of rule accept <code>shape</code>, <code>color</code>, <code>border-color</code>, and <code>border-width</code>. Names can contain letters, digits, underscores, and hyphens. Start the name with a letter, digit, or underscore.</p>
+<p>Add <code>style NAME:</code> to the map block, using the same name as in the article header and putting the attributes in braces. Both kinds of rule accept <code>shape</code>, <code>corner-radius</code>, <code>color</code>, <code>border-color</code>, and <code>border-width</code>. Names can contain letters, digits, underscores, and hyphens. Start the name with a letter, digit, or underscore.</p>
 <p>The map applies the depth rule first, then replaces any properties set by the named style. If a map has no rule for the article’s style name, the node keeps its depth styling.</p>
 <p>Add <code>show-legend: true</code> to show legend entries for rules that are used in a folder map and have a <code>label="…"</code> attribute. For example, you can label the named styles and leave the depth rules unlabeled to show only those styles in the legend. Hover over a legend entry or focus it with the keyboard to highlight its nodes. By default, the map hides the legend.</p>
 <p>The map below sizes nodes by incoming links and uses green circles for the articles directly inside <code>doc/Examples</code>. The <code>mytag</code> style changes this page’s node to amber while keeping its circle shape.</p>
@@ -1416,7 +1412,7 @@ window.Quarto = {
 <span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="in">depth 1: {shape="circle" color="#6eea9a" label="Depth 1"}</span></span>
 <span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="in">style mytag: {color="#ffb73b" border-width=4 label="mytag"}</span></span>
 <span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="in">~~~</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="dynamic-diagram" style="height:400px" data-diagram="{&quot;depthStyles&quot;:{&quot;1&quot;:{&quot;color&quot;:&quot;#6eea9a&quot;,&quot;label&quot;:&quot;Depth 1&quot;,&quot;shape&quot;:&quot;circle&quot;}},&quot;graph&quot;:2,&quot;highlight&quot;:&quot;incoming&quot;,&quot;layout&quot;:&quot;network&quot;,&quot;namedStyles&quot;:{&quot;mytag&quot;:{&quot;border-width&quot;:4,&quot;color&quot;:&quot;#ffb73b&quot;,&quot;label&quot;:&quot;mytag&quot;}},&quot;showLegend&quot;:true,&quot;size&quot;:&quot;incoming&quot;}">
+<div class="dynamic-diagram" data-diagram="{&quot;depthStyles&quot;:{&quot;1&quot;:{&quot;color&quot;:&quot;#6eea9a&quot;,&quot;label&quot;:&quot;Depth 1&quot;,&quot;shape&quot;:&quot;circle&quot;}},&quot;graph&quot;:2,&quot;highlight&quot;:&quot;incoming&quot;,&quot;layout&quot;:&quot;network&quot;,&quot;namedStyles&quot;:{&quot;mytag&quot;:{&quot;border-width&quot;:4,&quot;color&quot;:&quot;#ffb73b&quot;,&quot;label&quot;:&quot;mytag&quot;}},&quot;showLegend&quot;:true,&quot;size&quot;:&quot;incoming&quot;}" style="height:400px">
 
 </div>
 
@@ -2057,7 +2053,7 @@ window.Quarto = {
 (() => {
   const DEFAULTS = {
     node: {
-      manualShape: "box",
+      manualShape: "rectangle",
       mapShape: "circle",
       accentFill: "var(--wiki-accent-surface)",
       canvas: "var(--bs-body-bg)",
@@ -2068,6 +2064,7 @@ window.Quarto = {
       borderContrastTint: 25,
       textContrastTint: 92,
       borderWidth: 1.5,
+      cornerRadius: 1,
       minScale: 0.9,
       maxScale: 1.65,
       wideSize: [156, 72],
@@ -2106,8 +2103,10 @@ window.Quarto = {
       fit: { padding: { top: 44, right: 24, bottom: 24, left: 24 }, maxScale: 1 }
     }
   };
+  const RECTANGLE = { tag: "rect", size: DEFAULTS.node.wideSize, labelArea: 0.85 };
   const SHAPES = {
-    box: { tag: "rect", size: DEFAULTS.node.wideSize, labelArea: 0.85, body: { rx: 8, ry: 8 } },
+    rectangle: RECTANGLE,
+    square: { ...RECTANGLE, size: DEFAULTS.node.squareSize },
     circle: { tag: "circle", size: DEFAULTS.node.squareSize, labelArea: 0.7 },
     ellipse: { tag: "ellipse", size: DEFAULTS.node.wideSize, labelArea: 0.7 },
     diamond: { tag: "polygon", size: DEFAULTS.node.squareSize, labelArea: 0.48, body: { refPoints: "0,10 10,0 20,10 10,20" } }
@@ -2268,6 +2267,11 @@ window.Quarto = {
     };
   }
 
+  function cornerRadius(style, width, height) {
+    const rounding = style["corner-radius"] ?? DEFAULTS.node.cornerRadius;
+    return Math.min(width, height) * (rounding / 10);
+  }
+
   // Shows the depth and named styles that are used in this map
   function mapLegend(nodes, config) {
     const depths = new Set(nodes.map(node => String(node.depth)));
@@ -2289,7 +2293,13 @@ window.Quarto = {
       const item = document.createElement("li");
       item.tabIndex = 0;
       const swatch = document.createElement("span");
-      swatch.className = `dynamic-diagram-swatch ${style.shape || DEFAULTS.node.mapShape}`;
+      const shape = style.shape || DEFAULTS.node.mapShape;
+      swatch.className = `dynamic-diagram-swatch ${shape}`;
+      const { tag, size } = SHAPES[shape];
+      if (tag === "rect") {
+        const radius = cornerRadius(style, ...size);
+        swatch.style.borderRadius = `${100 * radius / size[0]}% / ${100 * radius / size[1]}%`;
+      }
       swatch.setAttribute("aria-hidden", "true");
       const { fill, border } = nodeColors(style);
       swatch.style.backgroundColor = fill;
@@ -2310,6 +2320,7 @@ window.Quarto = {
     const labelWidth = Math.floor(width * labelArea);
     const labelHeight = Math.floor(height * labelArea);
     const { fill, border, text } = nodeColors(node);
+    const radius = tag === "rect" ? cornerRadius(node, width, height) : undefined;
 
     return {
       id: node.id,
@@ -2323,6 +2334,7 @@ window.Quarto = {
       attrs: {
         body: {
           ...body,
+          ...(radius === undefined ? {} : { rx: radius, ry: radius }),
           fill,
           stroke: border,
           strokeWidth: node["border-width"] ?? DEFAULTS.node.borderWidth

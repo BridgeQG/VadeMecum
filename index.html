@@ -249,20 +249,15 @@ ul.task-list li input[type="checkbox"] {
   border-style: solid;
 }
 
-.dynamic-diagram-swatch.box {
+.dynamic-diagram-swatch.rectangle,
+.dynamic-diagram-swatch.ellipse {
   width: 1.4rem;
   height: 0.95rem;
-  border-radius: 0.2rem;
 }
 
 .dynamic-diagram-swatch.circle,
 .dynamic-diagram-swatch.ellipse {
   border-radius: 50%;
-}
-
-.dynamic-diagram-swatch.ellipse {
-  width: 1.4rem;
-  height: 0.95rem;
 }
 
 .dynamic-diagram-swatch.diamond {
@@ -1291,7 +1286,7 @@ window.Quarto = {
 
 
 <p>Map of Quantum Gravity topics and interrelations:</p>
-<div class="dynamic-diagram" data-diagram="{&quot;depthStyles&quot;:{&quot;1&quot;:{&quot;color&quot;:&quot;#9fdfad&quot;,&quot;label&quot;:&quot;First level topic&quot;,&quot;shape&quot;:&quot;circle&quot;},&quot;2&quot;:{&quot;color&quot;:&quot;#a9d0ff&quot;,&quot;label&quot;:&quot;Second level topic&quot;,&quot;shape&quot;:&quot;circle&quot;}},&quot;graph&quot;:0,&quot;highlight&quot;:&quot;all&quot;,&quot;layout&quot;:&quot;network&quot;,&quot;namedStyles&quot;:{&quot;authors-unassigned&quot;:{&quot;border-color&quot;:&quot;#ff0036&quot;,&quot;border-width&quot;:10,&quot;label&quot;:&quot;Authors unassigned&quot;},&quot;work-in-progress&quot;:{&quot;border-color&quot;:&quot;#0075ff&quot;,&quot;border-width&quot;:10,&quot;label&quot;:&quot;Work in progress&quot;},&quot;written&quot;:{&quot;border-color&quot;:&quot;#00bf24&quot;,&quot;border-width&quot;:10,&quot;label&quot;:&quot;Written&quot;}},&quot;showLegend&quot;:true,&quot;size&quot;:&quot;outgoing&quot;,&quot;spacing&quot;:2.1}" style="height:640px">
+<div class="dynamic-diagram" style="height:640px" data-diagram="{&quot;depthStyles&quot;:{&quot;1&quot;:{&quot;color&quot;:&quot;#9fdfad&quot;,&quot;label&quot;:&quot;First level topic&quot;,&quot;shape&quot;:&quot;square&quot;},&quot;2&quot;:{&quot;color&quot;:&quot;#a9d0ff&quot;,&quot;label&quot;:&quot;Second level topic&quot;,&quot;shape&quot;:&quot;circle&quot;}},&quot;graph&quot;:0,&quot;highlight&quot;:&quot;all&quot;,&quot;layout&quot;:&quot;network&quot;,&quot;namedStyles&quot;:{&quot;authors-unassigned&quot;:{&quot;border-color&quot;:&quot;#ff0036&quot;,&quot;border-width&quot;:10,&quot;label&quot;:&quot;Authors unassigned&quot;},&quot;work-in-progress&quot;:{&quot;border-color&quot;:&quot;#0075ff&quot;,&quot;border-width&quot;:10,&quot;label&quot;:&quot;Work in progress&quot;},&quot;written&quot;:{&quot;border-color&quot;:&quot;#00bf24&quot;,&quot;border-width&quot;:10,&quot;label&quot;:&quot;Written&quot;}},&quot;showLegend&quot;:true,&quot;size&quot;:&quot;outgoing&quot;,&quot;spacing&quot;:2.1}">
 
 </div>
 
@@ -1928,7 +1923,7 @@ window.Quarto = {
 (() => {
   const DEFAULTS = {
     node: {
-      manualShape: "box",
+      manualShape: "rectangle",
       mapShape: "circle",
       accentFill: "var(--wiki-accent-surface)",
       canvas: "var(--bs-body-bg)",
@@ -1939,6 +1934,7 @@ window.Quarto = {
       borderContrastTint: 25,
       textContrastTint: 92,
       borderWidth: 1.5,
+      cornerRadius: 1,
       minScale: 0.9,
       maxScale: 1.65,
       wideSize: [156, 72],
@@ -1977,8 +1973,10 @@ window.Quarto = {
       fit: { padding: { top: 44, right: 24, bottom: 24, left: 24 }, maxScale: 1 }
     }
   };
+  const RECTANGLE = { tag: "rect", size: DEFAULTS.node.wideSize, labelArea: 0.85 };
   const SHAPES = {
-    box: { tag: "rect", size: DEFAULTS.node.wideSize, labelArea: 0.85, body: { rx: 8, ry: 8 } },
+    rectangle: RECTANGLE,
+    square: { ...RECTANGLE, size: DEFAULTS.node.squareSize },
     circle: { tag: "circle", size: DEFAULTS.node.squareSize, labelArea: 0.7 },
     ellipse: { tag: "ellipse", size: DEFAULTS.node.wideSize, labelArea: 0.7 },
     diamond: { tag: "polygon", size: DEFAULTS.node.squareSize, labelArea: 0.48, body: { refPoints: "0,10 10,0 20,10 10,20" } }
@@ -2139,6 +2137,11 @@ window.Quarto = {
     };
   }
 
+  function cornerRadius(style, width, height) {
+    const rounding = style["corner-radius"] ?? DEFAULTS.node.cornerRadius;
+    return Math.min(width, height) * (rounding / 10);
+  }
+
   // Shows the depth and named styles that are used in this map
   function mapLegend(nodes, config) {
     const depths = new Set(nodes.map(node => String(node.depth)));
@@ -2160,7 +2163,13 @@ window.Quarto = {
       const item = document.createElement("li");
       item.tabIndex = 0;
       const swatch = document.createElement("span");
-      swatch.className = `dynamic-diagram-swatch ${style.shape || DEFAULTS.node.mapShape}`;
+      const shape = style.shape || DEFAULTS.node.mapShape;
+      swatch.className = `dynamic-diagram-swatch ${shape}`;
+      const { tag, size } = SHAPES[shape];
+      if (tag === "rect") {
+        const radius = cornerRadius(style, ...size);
+        swatch.style.borderRadius = `${100 * radius / size[0]}% / ${100 * radius / size[1]}%`;
+      }
       swatch.setAttribute("aria-hidden", "true");
       const { fill, border } = nodeColors(style);
       swatch.style.backgroundColor = fill;
@@ -2181,6 +2190,7 @@ window.Quarto = {
     const labelWidth = Math.floor(width * labelArea);
     const labelHeight = Math.floor(height * labelArea);
     const { fill, border, text } = nodeColors(node);
+    const radius = tag === "rect" ? cornerRadius(node, width, height) : undefined;
 
     return {
       id: node.id,
@@ -2194,6 +2204,7 @@ window.Quarto = {
       attrs: {
         body: {
           ...body,
+          ...(radius === undefined ? {} : { rx: radius, ry: radius }),
           fill,
           stroke: border,
           strokeWidth: node["border-width"] ?? DEFAULTS.node.borderWidth
