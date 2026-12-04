@@ -34,9 +34,9 @@
     },
     flow: { nodesep: 70, ranksep: 66 },
     network: {
-      nodeSpacing: 26,
-      linkGap: 84,
-      maxHorizontalStretch: 2,
+      nodeSpacing: 16,
+      linkGap: 56,
+      maxStretch: 2,
       repulsion: -340,
       alphaDecay: 0.06,
       alphaMin: 0.015,
@@ -219,17 +219,20 @@
     const names = new Set(nodes.map(node => node.style));
     const entries = [
       ...Object.entries(config.depthStyles ?? {}).filter(([key, { label }]) => label && depths.has(key))
-        .map(([depth, style]) => [`Depth ${depth}`, { depth: Number(depth), ...style }]),
+        .map(([depth, style]) => [`Depth ${depth}`, { depth: Number(depth), ...style },
+          node => String(node.depth) === depth]),
       ...Object.entries(config.namedStyles ?? {}).filter(([key, { label }]) => label && names.has(key))
-        .map(([name, style]) => [name, { color: DEFAULTS.node.canvas, ...style }])
+        .map(([name, style]) => [name, { color: DEFAULTS.node.canvas, ...style }, node => node.style === name])
     ];
     if (!entries.length) return null;
 
     const legend = document.createElement("ul");
     legend.className = "dynamic-diagram-legend";
     legend.setAttribute("aria-label", "Diagram legend");
-    for (const [name, style] of entries) {
+    const groups = [];
+    for (const [name, style, matches] of entries) {
       const item = document.createElement("li");
+      item.tabIndex = 0;
       const swatch = document.createElement("span");
       swatch.className = `dynamic-diagram-swatch ${style.shape || DEFAULTS.node.mapShape}`;
       swatch.setAttribute("aria-hidden", "true");
@@ -240,8 +243,9 @@
       item.title = name;
       item.append(swatch, style.label);
       legend.append(item);
+      groups.push({ item, nodeIds: nodes.filter(matches).map(node => node.id) });
     }
-    return legend;
+    return { element: legend, groups };
   }
 
   // Builds an X6 node using the resolved style and shape geometry
@@ -305,12 +309,12 @@
     return cell;
   }
 
-  // Spreads a force layout horizontally when the viewport has room
+  // Spreads a force layout along the axis with room to spare
   function networkStretch(nodes, positions, viewport) {
     const { padding } = DEFAULTS.viewport.fit;
     const availableWidth = viewport.clientWidth - padding.left - padding.right;
     const availableHeight = viewport.clientHeight - padding.top - padding.bottom;
-    if (availableWidth <= availableHeight || availableHeight <= 0) return 1;
+    if (availableWidth <= 0 || availableHeight <= 0) return { x: 1, y: 1 };
 
     let left = Infinity, right = -Infinity, top = Infinity, bottom = -Infinity;
     for (const { id, width, height } of nodes) {
@@ -321,7 +325,8 @@
       bottom = Math.max(bottom, y + height / 2);
     }
     const ratio = availableWidth / availableHeight * (bottom - top) / (right - left);
-    return Math.max(1, Math.min(DEFAULTS.network.maxHorizontalStretch, ratio));
+    const limit = factor => Math.max(1, Math.min(DEFAULTS.network.maxStretch, factor));
+    return { x: limit(ratio), y: limit(1 / ratio) };
   }
 
   // Computes initial positions and binds live dragging for force layouts
@@ -363,7 +368,10 @@
         return { positions, routes };
       }
       const stretch = networkStretch(nodes, positions, viewport);
-      for (const position of positions.values()) position.x *= stretch;
+      for (const position of positions.values()) {
+        position.x *= stretch.x;
+        position.y *= stretch.y;
+      }
       return {
         positions,
         routes,
@@ -376,8 +384,8 @@
               const cell = cells.get(id);
               const { width, height } = cell.size();
               const previous = cell.position();
-              const left = x * stretch - width / 2;
-              const top = y - height / 2;
+              const left = x * stretch.x - width / 2;
+              const top = y * stretch.y - height / 2;
               if (Math.abs(left - previous.x) + Math.abs(top - previous.y) >= network.moveThreshold) {
                 cell.position(left, top);
               }
@@ -386,7 +394,7 @@
           graph.on("node:moving", ({ node }) => {
             dragged = node.id;
             const { x, y } = node.getBBox().getCenter();
-            layout.setFixedPosition(dragged, [x / stretch, y]);
+            layout.setFixedPosition(dragged, [x / stretch.x, y / stretch.y]);
             if (layout.getAlpha() < network.dragAlpha) layout.restart(network.dragAlpha);
           });
           graph.on("node:moved", ({ node }) => {
@@ -404,15 +412,20 @@
     }
   }
 
-  // Highlights related nodes and arrows and opens links on click
-  function focusConnections(graph, viewport, links, mode) {
+  // Highlights connections or legend groups and opens links on click
+  function focusConnections(graph, viewport, links, mode, groups = []) {
     let pinned;
     let highlighted = [];
-    function focus(node) {
+
+    function highlight(cells) {
       highlighted.forEach(view => view.classList.remove("dynamic-diagram-related"));
-      viewport.classList.toggle("dynamic-diagram-focused", Boolean(node));
-      highlighted = [];
-      if (!node) return;
+      highlighted = Array.from(cells, cell => graph.findViewByCell(cell).container);
+      viewport.classList.toggle("dynamic-diagram-focused", highlighted.length > 0);
+      highlighted.forEach(view => view.classList.add("dynamic-diagram-related"));
+    }
+
+    function focus(node) {
+      if (!node) return highlight([]);
       const edges = graph.getConnectedEdges(node, { incoming: mode !== "outgoing", outgoing: mode !== "incoming" });
       const cells = new Set([node]);
       for (const edge of edges) {
@@ -420,11 +433,20 @@
         cells.add(edge.getSourceCell());
         cells.add(edge.getTargetCell());
       }
-      for (const cell of cells) {
-        const view = graph.findViewByCell(cell).container;
-        view.classList.add("dynamic-diagram-related");
-        highlighted.push(view);
-      }
+      highlight(cells);
+    }
+
+    for (const { item, nodeIds } of groups) {
+      const cells = nodeIds.map(id => graph.getCellById(id));
+      const show = () => highlight(cells);
+      item.addEventListener("pointerenter", show);
+      item.addEventListener("focus", show);
+      item.addEventListener("pointerleave", () => {
+        if (document.activeElement !== item) focus(pinned);
+      });
+      item.addEventListener("blur", () => {
+        if (!item.matches(":hover")) focus(pinned);
+      });
     }
 
     for (const node of graph.getNodes()) {
@@ -513,7 +535,7 @@
     viewport.className = "dynamic-diagram-viewport";
     container.append(viewport);
     const legend = config.showLegend && mapLegend(nodes, config);
-    if (legend) container.append(legend);
+    if (legend) container.append(legend.element);
     const { positions, routes, enableDrag } = await calculateLayout(nodes, edges, config, viewport);
     const graph = new X6.Graph({
       container: viewport,
@@ -541,7 +563,7 @@
       return label;
     });
     fitNodeLabels(nodeLabels);
-    focusConnections(graph, viewport, links, config.highlight);
+    focusConnections(graph, viewport, links, config.highlight, legend?.groups);
     if (enableDrag) enableDrag(graph);
     addViewportControls(container, viewport, graph);
   }
