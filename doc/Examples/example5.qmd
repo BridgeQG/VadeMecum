@@ -88,6 +88,8 @@ Procedure --> Results
 
 With `layout: network`, set `source` to a folder path relative to the Quarto project. For example, `source: doc` maps the `.qmd` articles under `doc/`. The map draws arrows from the links between articles in that folder. Each node shows the article's title from its YAML header, or the file name without `.qmd` when the article has no title. Click a node to open its article.
 
+For a crowded network, increase `spacing` above its default of `1`. For example, `spacing: 1.4` increases the preferred gaps between nodes. The layout also gives itself more horizontal room on a wide canvas.
+
 Nodes are colored by folder depth. Depth 1 contains the articles directly inside the selected folder, and depth 2 contains the articles one subfolder down.
 
 When nodes are sized by their links, each depth gets its own size range. Shallower nodes get the larger sizes. Within a depth, higher link counts make a node larger, with the first few links having the most effect. With `size: net`, a node with equal incoming and outgoing counts gets the middle of its depth's area range. More incoming than outgoing links make it larger, and more outgoing than incoming links make it smaller. Use `size: uniform` to give nodes of the same shape the same size at every depth.
@@ -107,7 +109,7 @@ Add `style NAME:` to the map block, using the same name as in the article header
 
 The map applies the depth rule first, then replaces any properties set by the named style. If a map has no rule for the article’s style name, the node keeps its depth styling.
 
-Add `show-legend: true` to show the depth rules and named styles used in a folder map. Use `label="…"` in a rule to explain what that style represents. By default, the map hides the legend.
+Add `show-legend: true` to show legend entries for rules that are used in a folder map and have a `label="…"` attribute. For example, you can label the named styles and leave the depth rules unlabeled to show only those styles in the legend. By default, the map hides the legend.
 
 The map below sizes nodes by incoming links and uses green circles for the articles directly inside `doc/Examples`. The `mytag` style changes this page’s node to amber while keeping its circle shape.
 

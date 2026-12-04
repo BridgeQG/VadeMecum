@@ -6,11 +6,12 @@ title: 'BridgeQG Vade Mecum'
 layout: network
 source: doc/1st-level-topics
 size: outgoing
+spacing: 1.4
 height: 640
 show-legend: true
-depth 1: {shape="circle" color="#e9dafa" label="First-level topics"}
-depth 2: {shape="circle" color="#fff0b8" label="Second-level topics"}
-style authors-unassigned: {border-color="#fe0000" border-width=7 label="Authors unassigned"}
+depth 1: {shape="circle" color="#e9dafa"}
+depth 2: {shape="circle" color="#fff0b8"}
+style authors-unassigned: {border-color="#e00000" border-width=7 label="Authors unassigned"}
 style work-in-progress: {border-color="#0055ff" border-width=7 label="Work in progress"}
-style written: {border-color="#00ff00" border-width=7 label="Written"}
+style written: {border-color="#008f00" border-width=7 label="Written"}
 ~~~

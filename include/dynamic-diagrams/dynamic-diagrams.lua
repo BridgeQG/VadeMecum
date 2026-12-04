@@ -18,7 +18,7 @@ local DEFAULTS = {
 local SHAPES = { box = true, circle = true, ellipse = true, diamond = true }
 local STYLE_NAME = "[%w_][%w_%-]*"
 local SIZES = { uniform = true, outgoing = true, incoming = true, total = true, net = true }
-local OPTIONS = { source = true, layout = true, direction = true, size = true, width = true, height = true, highlight = true, ["show-legend"] = true }
+local OPTIONS = { source = true, layout = true, direction = true, size = true, spacing = true, width = true, height = true, highlight = true, ["show-legend"] = true }
 local ASSETS = {
     shared = true,
     body_prefix = [[
@@ -251,6 +251,14 @@ local function diagram_options(options, context)
         error(context .. ": highlight must be 'all', 'incoming', or 'outgoing'", 0)
     end
 
+    local spacing
+    if options.spacing then
+        spacing = tonumber(options.spacing)
+        if layout ~= "network" or not spacing or not (spacing > 0 and spacing < math.huge) then
+            error(context .. ": spacing must be a positive number and requires the network layout", 0)
+        end
+    end
+
     local legend = options["show-legend"]
     if legend and legend ~= "true" and legend ~= "false" then
         error(context .. ": show-legend must be 'true' or 'false'", 0)
@@ -261,7 +269,7 @@ local function diagram_options(options, context)
 
     return {
         layout = layout, direction = direction or (layout == "flow" and DEFAULTS.direction or nil),
-        size = size, highlight = highlight, showLegend = legend == "true"
+        size = size, spacing = spacing, highlight = highlight, showLegend = legend == "true"
     }, width, height
 end
 
