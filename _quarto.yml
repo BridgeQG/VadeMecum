@@ -1,55 +1,52 @@
+project:
+  type: website
+
 website:
   title: "Vade Mecum"
   search: true
   sidebar:
-    style: "docked"
-    logo: "img/logo/logo.png"
+    style: docked
+    logo:
+      light: img/logo/logo_black.png
+      dark: img/logo/logo_white.png
     contents:
-      - href: index.qmd
-        text: "Home"
-      #- auto: "docs/Examples"
+      - text: "Home"
+        href: index.qmd
       - section: "Topics"
-        contents:
-         - section: "Examples"
-           contents:
-            - href: "docs/Examples/example0.qmd"
-            - href: "docs/Examples/example1.qmd"
-            - href: "docs/Examples/example2.qmd"
-            - href: "docs/Examples/example3.qmd"           
+        contents:        
          - section: "First level topics"
            contents:
-            - href: "1st-level-topics/Astrophysical_probes.qmd"
-            - href: "1st-level-topics/Black_holes_and_QM.qmd"
-            - href: "1st-level-topics/Low-energy_table-top_experiments.qmd"
-            - href: "1st-level-topics/Invacuo_dispersion.qmd"
-            - href: "1st-level-topics/LIV_DSR.qmd"
-            - href: "1st-level-topics/Gravitationally-induced_quantum_effects.qmd"
-            - href: "1st-level-topics/IR-UV_mixing.qmd"
-            - href: "1st-level-topics/Equivalence_principle.qmd"
-            - href: "1st-level-topics/Emergent_nonclassical_and_fuzzy_spacetime.qmd"
-            - href: "1st-level-topics/Quantum_Reference_Frames.qmd"
-            - href: "1st-level-topics/Asymptotic_symmetries.qmd"
-            - href: "1st-level-topics/Relativistic_Quantum_Information.qmd"
-            - href: "1st-level-topics/The_Quantum_Gravity_problem.qmd"
+            - auto: "docs/1st-level-topics/*.qmd"
          - section: "Second level topics"
            contents:
-            - auto: "1st-level-topics/2nd-level-*/*.qmd"
-      - href: https://github.com/BridgeQG/VadeMecum
-        text: "GitHub Project"
-      - href: about.qmd
+            - auto: "docs/1st-level-topics/2nd-level-*/*.qmd"
+      - section: "Examples"
+        contents:
+          - href: "docs/Examples/example0.qmd"
+          - href: "docs/Examples/example1.qmd"
+          - href: "docs/Examples/example2.qmd"
+          - href: "docs/Examples/example3.qmd"   
+      - text: "GitHub Project"
+        href: https://github.com/BridgeQG/VadeMecum
+      - text: "About"
+        href: about.qmd
+
+format:
+  html:
+    math: mathjax
+    css: include/theme-config.css
+    syntax-highlighting: github
+    respect-user-color-scheme: true
+    theme: # default, cerulean, cosmo, flatly, journal, litera, lumen, lux, materia, minty, morph, pulse, quartz, sandstone, simplex, sketchy, spacelab, united, yeti, zephyr
+      light: flatly
+      dark: [flatly, include/theme-dark-patch.scss]
 
 bibliography: bib/references.bib
 csl: bib/JCAP_modified.csl
 
-project:
-  type: website
-
-filters:
-  - lua/latex-to-quarto.lua
-  - lua/mindmap-graph.lua
-
-format:
-  html:
-    theme: cosmo
-    math: mathjax
-    css: include/css-config.css
+filters: # To remove the feature comment its line
+  - include/theme-toggle/theme-toggle.lua
+  - include/latex-to-quarto/latex-to-quarto.lua
+  - include/dynamic-tables/dynamic-tables.lua
+  - include/dynamic-plots/dynamic-plots.lua
+  - include/dynamic-diagrams/dynamic-diagrams.lua

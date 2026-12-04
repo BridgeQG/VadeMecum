@@ -1,0 +1,63 @@
+/*-- scss:defaults --*/
+
+// Dark canvas background; all neutral surfaces and borders derive from this
+$body-bg: #16181d;
+$body-color: #dee2e6;
+
+$body-secondary-color: rgba($body-color, 0.72);
+$body-secondary-bg: mix($body-color, $body-bg, 6%);
+$body-tertiary-color: rgba($body-color, 0.5);
+$body-tertiary-bg: mix($body-color, $body-bg, 11%);
+
+$headings-color: mix(#ffffff, $body-color, 35%);
+$border-color: mix($body-color, $body-bg, 15%);
+$border-color-translucent: rgba($body-color, 0.14);
+$btn-close-color: $body-color;
+
+$card-bg: $body-secondary-bg;
+$dropdown-bg: $body-secondary-bg;
+$input-bg: $body-bg;
+
+// Quarto chrome (sidebar, default navbar, and footer)
+$sidebar-bg: $body-secondary-bg;
+$sidebar-fg: $body-color;
+$sidebar-border-color: $border-color;
+
+$navbar-bg: $body-secondary-bg !default;
+$navbar-fg: $body-color !default;
+
+$footer-bg: $body-bg !default;
+$footer-fg: $body-secondary-color !default;
+
+/*-- scss:rules --*/
+
+// Clear light background gradients (e.g., Quartz)
+body {
+  background-image: none;
+}
+
+// Keep the theme's hue while bringing text up to readable contrast.
+@function dark-theme-foreground($color, $background) {
+  @for $step from 0 through 19 {
+    $shade: mix(#fff, $color, $step * 5%);
+    @if contrast-ratio($background, $shade) >= 4.5 {
+      @return $shade;
+    }
+  }
+  @return #fff;
+}
+
+:root {
+  @if type-of($link-color) == "color" {
+    $dark-link: dark-theme-foreground($link-color, $body-tertiary-bg);
+    $dark-link-hover: mix(#fff, $dark-link, 20%);
+    --bs-link-color: #{$dark-link};
+    --bs-link-color-rgb: #{to-rgb($dark-link)};
+    --bs-link-hover-color: #{$dark-link-hover};
+    --bs-link-hover-color-rgb: #{to-rgb($dark-link-hover)};
+  }
+
+  @if type-of($code-color) == "color" {
+    --bs-code-color: #{dark-theme-foreground($code-color, $body-tertiary-bg)};
+  }
+}

@@ -1,0 +1,349 @@
+---
+title: 'How to make dynamic plots'
+---
+
+Static plots, like the figures shown in the [Quarto Markdown Guide](/doc/Examples/example1.qmd), work well when a single view is enough. For plots that readers need to zoom into or explore by changing a parameter, this template provides the `dynamic-plots` filter. It uses Plotly to draw curves from formulas and data files, so you can also compare a model with measurements in the same plot.
+
+# Plotting Functions
+
+Define each curve in a `~~~ {#curve .plot-function}` block. The ID after `#` must be unique on the page. Start it with a letter or underscore and use letters, numbers, underscores, or hyphens for the rest. To display the curves, list their IDs in the `curves` option of a `~~~ {.dynamic-plot}` block. You can give the plot itself an ID, as in `~~~ {#my-plot .dynamic-plot}`, if you want to link to it from elsewhere on the page.
+
+For a function $y(x)$, give `x` a range such as `x: [0, 8]` and write `y` in terms of `x`. For a parametric curve, give a parameter such as `t` a range and write both `x` and `y` in terms of `t`. The first example plots one of each on the same axes.
+
+## Formulas and Parameter Values
+
+Use `+`, `-`, `*`, and `/` for arithmetic. Write multiplication as `2 * x` and powers as `x ** 2`. To negate a power, write `-(x ** 2)`. You can write numbers in scientific notation, such as `2.5e-3`.
+
+Use JavaScript math functions without the `Math.` prefix, as in `sin(x)` or `sqrt(x)`. You can also use `ln(x)` for the natural logarithm, and `pi` and `e` for the constants. Bounds and lists can use those names too, as in `t: [0, 2 * pi]`.
+
+A parameter can take values in three ways.
+
+- `[min, max]` samples evenly spaced points between two bounds, with `min < max`.
+- `[a..b]` uses every integer from `a` through `b`, with `a < b`.
+- `[v1, v2, v3, ...]` uses the three or more values you list.
+
+## Curve Options
+
+- `points` sets the number of samples for a `[min, max]` range (an integer of at least 2, default `100` for curves). When a function $y(x)$ uses this kind of range, the plot samples the visible part of it again as you zoom or pan.
+- `label` sets the legend entry and accepts inline LaTeX math. The default is the curve ID.
+- `color` sets the curve color.
+- `mode` sets how to draw the curve (`lines`, `markers`, or `lines+markers`, default `lines`).
+- `smooth` draws a smooth line through the sample points in 2D (`true` or `false`, default `true` for functions).
+
+## Plot Options
+
+- `curves` lists the curve IDs separated by commas (required).
+- `xlabel` and `ylabel` set the axis titles. In 2D, use `$ ... $` or `\( ... \)` for inline math.
+- `xscale` and `yscale` set the scale to `linear` (the default) or `log`.
+- `xrange` and `yrange` set the initial axis limits as `[min, max]`, with `min < max`. Use positive limits on log axes. If a function’s domain includes zero, use a positive `xrange` to choose which part of the domain to show on a log x-axis.
+- `width` and `height` set the plot size in whole pixels (at least 200). By default, the plot uses the available width and is 400 pixels high.
+- `legend` shows or hides the collapsible legend beside the plot (`true` or `false`, default `true`). Readers can use it to turn individual curves on and off.
+
+```markdown
+~~~ {#wave-sin .plot-function}
+x: [0, 8]
+y: sin(2 * x) * exp(-0.2 * x)
+label: $e^{-0.2x}\sin(2x)$
+~~~
+
+~~~ {#circle-param .plot-function}
+t: [0, 2 * pi]
+x: 4 + 0.8 * cos(t)
+y: 0.8 * sin(t)
+label: $(x - 4)^2 + y^2 = 0.8^2$
+color: crimson
+~~~
+
+~~~ {.dynamic-plot}
+curves: wave-sin, circle-param
+xlabel: $x$
+ylabel: $y(x)$
+~~~
+```
+
+~~~ {#wave-sin .plot-function}
+x: [0, 8]
+y: sin(2 * x) * exp(-0.2 * x)
+label: $e^{-0.2x}\sin(2x)$
+~~~
+
+~~~ {#circle-param .plot-function}
+t: [0, 2 * pi]
+x: 4 + 0.8 * cos(t)
+y: 0.8 * sin(t)
+label: $(x - 4)^2 + y^2 = 0.8^2$
+color: crimson
+~~~
+
+~~~ {.dynamic-plot}
+curves: wave-sin, circle-param
+xlabel: $x$
+ylabel: $y(x)$
+~~~
+
+# Sliders and Shading
+
+## Variables and Sliders
+
+Use `vars:` to name parts of a formula. Write each definition as `name = expression` on an indented line. You can use or update an earlier variable on the next line, then use the result in the coordinate formulas. Use letters, digits, and underscores for variable and parameter names, starting with a letter or underscore. Give new variables names distinct from the inputs and math functions.
+
+Under `sliders:`, write a line such as `mu: [-1.5, 3.5]` for each slider. A slider takes the same range or list syntax as a curve parameter. You can indent these options under its definition.
+
+- `steps` sets the number of slider values for a `[min, max]` range (an integer of at least 2, default `25`).
+- `label` sets the title above the slider and accepts inline LaTeX math. The default is the parameter name.
+- `play` adds a Play/Pause button (`true` or `false`, default `false`).
+
+To share a slider across curves in the same plot, give it the same name and use the same range and `steps` or the same list of values. In a 2D plot, the y-axis can expand to fit new values as a slider moves. Set `yrange` if you want to keep those limits fixed.
+
+## Shaded Regions
+
+To shade a region in a 2D plot, add `shade:` to the `.dynamic-plot` block. Write each rule as `lower -> upper`. At least one boundary must be a curve listed in `curves`. The other can also be a curve, a constant expression such as `0`, or an edge of the plot. Use `bottom -> curve` below a curve and `curve -> top` above it.
+
+The plot shades where the curves are defined and the lower boundary is at or below the upper one. To fill a closed parametric curve with no gaps, put its ID on both sides of the arrow. Indent the options under each rule.
+
+- `xrange` limits the shading to `[min, max]` along the x-axis. Use it for rules with different boundaries.
+- `color` sets the fill color.
+- `opacity` sets how opaque the fill is (0 to 1, default `0.2`).
+- `label` adds a legend entry so readers can toggle the shading. It accepts inline LaTeX math.
+
+In this example, the sliders change the mean and width of the second curve. Shading shows where it sits above the first.
+
+```markdown
+~~~ {#gauss-fixed .plot-function}
+x: [-4, 6]
+vars:
+  z = (x - 0.5) / 1.1
+y: exp(-0.5 * z**2)
+label: $f_1(x)$
+color: #1f77b4
+~~~
+
+~~~ {#gauss-moving .plot-function}
+x: [-4, 6]
+sliders:
+  mu: [-1.5, 3.5]
+    steps: 35
+    label: Mean $\mu$
+    play: true
+  sigma: [0.6, 1.0, 1.4, 1.8]
+    label: Width $\sigma$
+vars:
+  z = (x - mu) / sigma
+y: 0.85 * exp(-0.5 * z**2)
+label: $f_2(x)$
+color: #ff7f0e
+~~~
+
+~~~ {.dynamic-plot}
+curves: gauss-fixed, gauss-moving
+xlabel: $x$
+ylabel: Density
+shade:
+  gauss-fixed -> gauss-moving
+    color: #2ca02c
+    opacity: 0.22
+    label: Excess $f_2(x) \ge f_1(x)$
+~~~
+```
+
+~~~ {#gauss-fixed .plot-function}
+x: [-4, 6]
+vars:
+  z = (x - 0.5) / 1.1
+y: exp(-0.5 * z**2)
+label: $f_1(x)$
+color: #1f77b4
+~~~
+
+~~~ {#gauss-moving .plot-function}
+x: [-4, 6]
+sliders:
+  mu: [-1.5, 3.5]
+    steps: 35
+    label: Mean $\mu$
+    play: true
+  sigma: [0.6, 1.0, 1.4, 1.8]
+    label: Width $\sigma$
+vars:
+  z = (x - mu) / sigma
+y: 0.85 * exp(-0.5 * z**2)
+label: $f_2(x)$
+color: #ff7f0e
+~~~
+
+~~~ {.dynamic-plot}
+curves: gauss-fixed, gauss-moving
+xlabel: $x$
+ylabel: Density
+shade:
+  gauss-fixed -> gauss-moving
+    color: #2ca02c
+    opacity: 0.22
+    label: Excess $f_2(x) \ge f_1(x)$
+~~~
+
+# Plotting Data from a File
+
+Use a `~~~ {#data .plot-file}` block to plot data from a CSV or a file with columns separated by spaces or tabs. Every field must contain a finite number, and every data row must have the same number of columns. Blank lines and lines starting with `#`, `%`, or `//` are ignored.
+
+- `src` gives the path to the data file (required).
+- `skip` sets how many rows to skip before reading the data (a nonnegative integer, default `0`). Use `skip: 1` for a file with one header row. Blank lines and comments are ignored when counting these rows.
+- `x` and `y` give the required coordinate expressions. Refer to the first column as `c0`, the second as `c1`, and so on. Add `z` for 3D data.
+
+File plots also support `vars:`, `sliders:`, `label`, `color`, `mode`, and `smooth`. Their default `mode` is `lines+markers`, and `smooth` defaults to `false`.
+
+The next example lists both the measured data and its model under `curves` to show them on the same plot.
+
+```markdown
+~~~ {#damped-data .plot-file}
+src: data/Examples/example-plot-damped.csv
+skip: 1
+x: c0
+y: c1
+label: Measured amplitude
+mode: markers
+color: #ff7f0e
+~~~
+
+~~~ {#damped-model .plot-function}
+x: [0, 10]
+y: exp(-0.35 * x) * cos(2 * x)
+label: $e^{-0.35t}\cos(2t)$
+color: #1f77b4
+~~~
+
+~~~ {.dynamic-plot}
+curves: damped-model, damped-data
+xlabel: Time $t$ [s]
+ylabel: Amplitude $A(t)$ [m]
+~~~
+```
+
+~~~ {#damped-data .plot-file}
+src: data/Examples/example-plot-damped.csv
+skip: 1
+x: c0
+y: c1
+label: Measured amplitude
+mode: markers
+color: #ff7f0e
+~~~
+
+~~~ {#damped-model .plot-function}
+x: [0, 10]
+y: exp(-0.35 * x) * cos(2 * x)
+label: $e^{-0.35t}\cos(2t)$
+color: #1f77b4
+~~~
+
+~~~ {.dynamic-plot}
+curves: damped-model, damped-data
+xlabel: Time $t$ [s]
+ylabel: Amplitude $A(t)$ [m]
+~~~
+
+Use `c(k)` to select a column with a slider. In this example, each value of `k` selects a different time step from the file. If you use an expression inside `c(...)`, its value is rounded to the nearest integer.
+
+```markdown
+~~~ {#wave-sweep .plot-file}
+src: data/Examples/example-plot-sweep.csv
+sliders:
+  k: [1..7]
+    label: Time index $k$
+    play: true
+x: c0
+y: c(k)
+label: Wave amplitude
+smooth: true
+~~~
+
+~~~ {.dynamic-plot}
+curves: wave-sweep
+xlabel: $x$ [m]
+ylabel: $\psi(x, t_k)$
+~~~
+```
+
+~~~ {#wave-sweep .plot-file}
+src: data/Examples/example-plot-sweep.csv
+sliders:
+  k: [1..7]
+    label: Time index $k$
+    play: true
+x: c0
+y: c(k)
+label: Wave amplitude
+smooth: true
+~~~
+
+~~~ {.dynamic-plot}
+curves: wave-sweep
+xlabel: $x$ [m]
+ylabel: $\psi(x, t_k)$
+~~~
+
+# 3D Curves and Surfaces
+
+Add `z` alongside `x` and `y` to plot in 3D. For a function, define one domain parameter to draw a curve or two to draw a surface. The example below puts a ripple surface and a spiral on the same axes. Use separate plots for 2D and 3D data.
+
+For a surface, `points` sets the number of samples along each parameter range (default `40` per range). The plot options `zlabel`, `zscale`, and `zrange` work like their x- and y-axis counterparts. Use plain text for 3D axis titles. The defaults are `x`, `y`, and `z`.
+
+```markdown
+~~~ {#ripple-surface .plot-function}
+x: [-4, 4]
+y: [-4, 4]
+vars:
+  r = hypot(x, y)
+z: sin(2 * r) / (1 + 0.4 * r)
+points: 45
+label: Ripple surface
+color: #1f77b4
+~~~
+
+~~~ {#spiral-3d .plot-function}
+t: [0, 4 * pi]
+vars:
+  r = 0.28 * t
+x: r * cos(t)
+y: r * sin(t)
+z: 0.25 + 0.12 * t
+label: Spiral path
+color: #d62728
+~~~
+
+~~~ {.dynamic-plot}
+curves: ripple-surface, spiral-3d
+xlabel: x
+ylabel: y
+zlabel: z(x, y)
+~~~
+```
+
+~~~ {#ripple-surface .plot-function}
+x: [-4, 4]
+y: [-4, 4]
+vars:
+  r = hypot(x, y)
+z: sin(2 * r) / (1 + 0.4 * r)
+points: 45
+label: Ripple surface
+color: #1f77b4
+~~~
+
+~~~ {#spiral-3d .plot-function}
+t: [0, 4 * pi]
+vars:
+  r = 0.28 * t
+x: r * cos(t)
+y: r * sin(t)
+z: 0.25 + 0.12 * t
+label: Spiral path
+color: #d62728
+~~~
+
+~~~ {.dynamic-plot}
+curves: ripple-surface, spiral-3d
+xlabel: x
+ylabel: y
+zlabel: z(x, y)
+~~~

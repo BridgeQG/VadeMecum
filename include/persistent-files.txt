@@ -1,0 +1,7 @@
+# List one file or directory per line, relative to persistent/ at the root of gh-pages.
+# The publish workflow restores listed paths before Quarto renders, then publishes
+# the copies available after rendering so the next deployment can reuse them.
+# A new site starts without a cache. Quarto features create files as needed.
+inspire.bib
+simbad.json
+thumbnails

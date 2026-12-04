@@ -7,6 +7,7 @@ name: Render and Publish
 jobs:
   build-deploy:
     runs-on: ubuntu-latest
+    concurrency: github-pages
     permissions:
       contents: write
     steps:
@@ -16,10 +17,46 @@ jobs:
       - name: Set up Quarto
         uses: quarto-dev/quarto-actions/setup@v2
 
+      - name: Render with persistent files
+        shell: bash
+        env:
+          PERSISTENT_DIR: ${{ runner.temp }}/persistent
+        run: |
+          files=()
+          while IFS= read -r file || [[ -n "$file" ]]; do
+            if [[ ! "$file" =~ ^[[:space:]]*(#|$) ]]; then files+=("$file"); fi
+          done < include/persistent-files.txt
+
+          mkdir -p "$PERSISTENT_DIR"
+          if git ls-remote --exit-code origin refs/heads/gh-pages >/dev/null; then
+            git fetch --depth=1 origin refs/heads/gh-pages
+            for file in "${files[@]}"; do
+              saved="persistent/$file"
+              if git cat-file -e "FETCH_HEAD:$saved" 2>/dev/null; then
+                git archive FETCH_HEAD -- "$saved" | tar -xf - -C "$PERSISTENT_DIR" --strip-components=1
+              fi
+            done
+          else
+            status=$?
+            if [[ "$status" -ne 2 ]]; then
+              exit "$status"
+            fi
+          fi
+
+          quarto render
+          output_dir=$(quarto inspect | jq -er '.config.project."output-dir"')
+          for file in "${files[@]}"; do
+            if [[ -e "$PERSISTENT_DIR/$file" ]]; then
+              destination="$output_dir/persistent/$file"
+              mkdir -p "$(dirname "$destination")"
+              cp -R "$PERSISTENT_DIR/$file" "$(dirname "$destination")/"
+            fi
+          done
+
       - name: Publish to GitHub Pages
         uses: quarto-dev/quarto-actions/publish@v2
         with:
           target: gh-pages
+          render: false
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          

@@ -1,0 +1,8 @@
+Sector,Particle,Mass [GeV],Discovery
+Lepton,$\mu^-$,0.1057,Neddermeyer:1937md
+Lepton,$\tau^-$,1.777,Perl:1975bf
+Quark,$b$,4.18,Herb:1977ek
+Quark,$t$,172.7,CDF:1995wbb
+Gauge Boson,$W^\pm$,80.38,UA1:1983crd
+Gauge Boson,$Z^0$,91.19,UA1:1983mne
+Scalar Boson,$H^0$,125.25,"ATLAS:2012yve, CMS:2012qbp"

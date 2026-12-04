@@ -1,38 +1,98 @@
 ---
-title: '$\Lambda$CDM Cosmological Model'
-mindmap-shape: 'square'
-nocite: |
-  @Carmona:2022pro
+title: 'How to make dynamic tables'
 ---
 
-\section{Field equations}
+Standard Markdown tables, as shown in the [Quarto Markdown Guide](/doc/Examples/example1.qmd), work well for small static datasets. For larger scientific tables requiring live search, sorting, unit conversions, LaTeX math, or literature references, this template provides a custom `dynamic-tables` filter that renders interactive Tabulator tables directly from `.csv` files.
 
-In order to describe an homogeneous and isotropic universe like in the framework of GR, one should solve the Einstein field equations using a homogeneous, isotropic, and expanding metric (the FLRW metric),
-\begin{equation}
-    ds^2 = dt^2 - a^2(t) \left(\frac{dr^2}{1-k r^2}+r^2 d\Omega\right) \,,
-    \label{eq:FLRW}
-\end{equation}
-where $k$ is the curvature and $a(t)$ the scale factor of the universe, which is closely related to the redshift, $a(t)=1/(1+z(t))$. We can use this relation to also connect the temporal coordinate to the redshift variable,
-\begin{align}
-    a(t) &=\frac{1}{1+z(t)} \\
-    \frac{\dot a(t)}{a(t)} dt &= -\frac{dz}{1+z(t)} \\
-    dt &= -\frac{dz}{H(z)(1+z)} \,,
-    \label{eq:dtdz}
-\end{align}
-where we have defined the Hubble parameter[^1] as $H=\dot a/a$.
+# Quick One-Line Insertion
 
-[^1]: We will not discuss here the Hubble tension problem.
+Start the CSV with a header row. Give every row the same number of fields as the header, leaving a field empty when its value is missing. Enclose a field in straight double quotes if it contains a comma, a line break, or a double quote. Write a literal double quote inside a quoted field as `""`. Spaces around fields are allowed, as in `a, "b,c", d`.
 
-\section{Friedman equations}
+To render a CSV file with default interactive settings, write a standalone paragraph starting with `!dynamic-table:` followed by the file path:
 
-Using the FLRW metric, Eq. \eqref{eq:FLRW}, to solve the Einstein equations leads to the Friedmann equations, which are the basis of the standard cosmology. The first Friedmann equation can be written in terms of the cosmic density of radiation ($\Omega_r$), matter ($\Omega_m$), curvature ($\Omega_k$), and dark energy ($\Omega_\Lambda$),
-\begin{gather}
-    H(z) = H_0 \sqrt{\Omega_r (1+z)^4 + \Omega_m (1+z)^3 + \Omega_k (1+z)^2 + \Omega_\Lambda} \,.
-    \label{eq:Hz_full}
-\end{gather}
-The model does not predict the values of these cosmic densities, so they should be adjusted using cosmological observations and measurements. For more information see \cite{ReyesHung:2023udr}.
+```markdown
+!dynamic-table: data/Examples/example-table.csv
+```
 
-## List of Authors {id="authors" .appendix}
+This enables search, clickable column sorting, pagination (15 rows per page, hidden automatically when all rows fit on a single page):
 
-- Albert Einstein
-- Isaac Newton
+!dynamic-table: data/Examples/example-table.csv
+
+# Fenced Block Configuration
+
+For custom table settings and per-column rules, use a fenced `~~~ {.dynamic-table}` block.
+
+## Global Options
+
+Global options are specified as `key: value` pairs at the top of the block:
+
+- `src`: Path to the input `.csv` file (required).
+- `searchable`: Shows or hides the full-row search bar above the table (`true` or `false`, default `true`).
+- `sortable`: Enables or disables sorting across all columns (`true` or `false`, default `true`).
+- `per-page`: Sets the initial number of rows per page (default `15`, with a selector for `10`, `15`, `25`, and `50` rows). The pagination footer hides automatically whenever the active row count fits within one page.
+- `show-biblio` controls the Table references list for tables with an `inspire` column. Use `hidden` to keep only the citation previews (the default), `collapsed` to show a heading that readers can open, or `expanded` to open the list on page load.
+
+## Column Options
+
+Individual columns are configured with `col N:`, using a 0-based index (`col 0:` is the first column, `col 1:` is the second, and so on). Multiple properties for the same column are separated by commas:
+
+- `header=...`: Replaces the CSV header title. Enclose the title in quotes (`"..."` or `'...'`) if it contains commas; inline math expressions (such as `header=$m$`) are also supported when `latex` or `latexnum` is active (see below).
+- `number` / `string`: Enforces numeric or alphabetical sorting instead of auto-detection (empty cells always sort to the bottom). Numeric columns automatically format extreme magnitudes ($\vert{}x\vert{} < 10^{-3}$ or $\vert{}x\vert{} \ge 10^4$) in exponential notation.
+- `sortable` / `unsortable`: Overrides the global `sortable` setting for that column.
+- `latex`: Renders any LaTeX math syntax (`$ ... $`, `$$ ... $$`, `\( ... \)`, or `\[ ... \]`) in both the column header and cell text via MathJax or KaTeX.
+- `dropdown` adds a filter menu to the column header. By default, it builds the menu from the distinct values in the column and matches each choice against the whole cell. To name your own choices, write `dropdown(Label: value, Other label: first | second)`. Separate choices with commas and alternative matches with `|`. With named choices, the filter checks each comma-separated value in a cell and includes the row if any value matches the selected choice.
+
+```markdown
+~~~ {.dynamic-table}
+src: data/Examples/example-table.csv
+searchable: true
+per-page: 4
+col 0: header="Sector", dropdown
+col 1: header="Particle", latex
+col 2: header="Mass [GeV]", number
+col 3: header="Discovery", unsortable
+~~~
+```
+
+~~~ {.dynamic-table}
+src: data/Examples/example-table.csv
+searchable: true
+per-page: 4
+col 0: header="Sector", dropdown
+col 1: header="Particle", latex
+col 2: header="Mass [GeV]", number
+col 3: header="Discovery", unsortable
+~~~
+
+## Scientific Units, LaTeX Math Numbers, and INSPIRE-HEP Citations
+
+Use these column options for units, scientific notation, and catalog links:
+
+- `units(Unit1: factor1, Unit2: factor2, ...)`: Implies `number` and adds a unit selector to the column header. The first unit listed is active by default; selecting another unit multiplies every numeric cell in the column by its conversion factor.
+- `latexnum`: Implies both `number` and `latex`. It displays numeric cells as inline math using the same magnitude thresholds as `number`. For example, `1.057e-4` displays as $1.06 \times 10^{-4}$. The formatting updates when the user switches units.
+- `inspire` implies `string` and takes bare INSPIRE-HEP citation keys such as `ReyesHung:2023udr`. Separate multiple keys with commas or semicolons. If you use commas, quote the entire CSV field. Hover over a resolved key for Quarto’s citation preview. Click it to jump to its entry in the table’s reference list. With `show-biblio: hidden`, clicking opens the preview. Each table’s references use the document’s citation style. Citations in the main text [@ReyesHung:2023udr] use the page bibliography.
+- `simbad` implies `string` and takes one astronomical object name or catalog identifier per cell. For example, use `col 0: header="Source", simbad` for a first column containing names such as `Crab Nebula` or `GRB 221009A`. When SIMBAD finds an unambiguous match, hover over the name or click it to see the object details. The canonical name in the preview links to SIMBAD. Names that refer to the same object appear in each other’s previews when they occur in the same table. Unresolved names stay as plain text.
+
+```markdown
+~~~ {.dynamic-table}
+src: data/Examples/example-table.csv
+searchable: true
+per-page: 4
+show-biblio: expanded
+col 0: header="Sector", dropdown
+col 1: header="Particle", latex
+col 2: header=$m$, latexnum, units(GeV: 1, MeV: 1e3, TeV: 1e-3)
+col 3: header="Discovery", inspire, unsortable
+~~~
+```
+
+~~~ {.dynamic-table}
+src: data/Examples/example-table.csv
+searchable: true
+per-page: 4
+show-biblio: expanded
+col 0: header="Sector", dropdown
+col 1: header="Particle", latex
+col 2: header=$m$, latexnum, units(GeV: 1, MeV: 1e3, TeV: 1e-3)
+col 3: header="Discovery", inspire, unsortable
+~~~

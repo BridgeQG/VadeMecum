@@ -1,9 +1,20 @@
 ---
-title: 'How to write a page using Quarto Markdown'
-mindmap-shape: 'square'
+title: 'How to write in Quarto Markdown'
 ---
 
 GitHub Pages transforms plain text files into HTML webpages. In this template, files use the `.qmd` extension and follow Quarto Markdown syntax. Below are examples of the most commonly used formatting structures.
+
+# Page Metadata {#sec-page-metadata}
+
+When you create a page for this site, start the `.qmd` file with a YAML header and give the page a `title`. Put the header before the page text, between two lines containing `---`. This page starts with the following header.
+
+```yaml
+---
+title: 'How to write a page in Quarto Markdown'
+---
+```
+
+Quarto uses `title` for the title displayed above the page text. Add other page settings on their own lines inside the same header when you need them.
 
 # Sections and Subsections
 
@@ -163,6 +174,26 @@ This displays the code block with the appropriate language-specific coloring:
 float sum (float a, float b) {
   return a + b;
 }
+```
+
+# Mermaid Diagrams {#sec-mermaid-diagrams}
+
+To draw a simple flowchart, write the diagram inside a `{mermaid}` code block. The first line, `flowchart LR`, arranges the steps from left to right. Use `TD` to arrange them from top to bottom. In `A[Collect data]`, `A` identifies the step and the text in brackets is its label. Use `-->` to draw an arrow between steps.
+
+````markdown
+```{mermaid}
+flowchart LR
+  A[Collect data] --> B[Analyze data]
+  B --> C[Publish results]
+```
+````
+
+Quarto renders the block as a flowchart.
+
+```{mermaid}
+flowchart LR
+  A[Collect data] --> B[Analyze data]
+  B --> C[Publish results]
 ```
 
 # Links, Footnotes, and Citations

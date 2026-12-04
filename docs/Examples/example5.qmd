@@ -1,0 +1,130 @@
+---
+title: 'How to make dynamic diagrams'
+diagram: mytag
+---
+
+Mermaid diagrams, as shown in the [Quarto Markdown Guide](/doc/Examples/example1.qmd#sec-mermaid-diagrams), work well for showing the steps of a procedure or outlining a few related ideas. For diagrams that readers need to zoom into or explore one connection at a time, this template provides the `dynamic-diagrams` filter. It can also draw a map of the articles in a folder from the links between them.
+
+# Configuring a Diagram
+
+Start with a `~~~ {.dynamic-diagram}` block and set its required `layout` option.
+
+- Use `layout: flow` for a procedure. You write the steps and arrows, and the diagram arranges them in order.
+- Use `layout: network` to show relationships between nodes readers can drag. You can write the arrows yourself or set `source` to a folder path. When you set `source`, the diagram becomes a folder map. Each article in the folder becomes a node, and links between articles become arrows.
+
+## Diagram Options
+
+Write options as `key: value` lines inside the block.
+
+- `direction` applies to `flow`. Use `vertical` for top to bottom (the default) or `horizontal` for left to right.
+- `highlight` controls which arrows light up when you hover over a node. Use `incoming` for arrows pointing to it, `outgoing` for arrows leaving it, or `all` for both (the default).
+- `size` controls how arrows affect node size. The default is `uniform` for diagrams you write and `incoming` for folder maps.
+
+  - `size: uniform` uses the standard dimensions for each shape.
+  - `size: incoming` counts arrows pointing to a node.
+  - `size: outgoing` counts arrows leaving a node.
+  - `size: total` adds the incoming and outgoing counts.
+  - `size: net` subtracts the outgoing count from the incoming count. A node with three incoming and one outgoing arrow gets a score of 2. A node with equal counts gets a score of 0.
+
+  Repeated links between the same two nodes in the same direction count once.
+
+- `width` and `height` set the diagram frame in whole pixels (at least 200). By default, the frame uses the available width and is 400 pixels high. When you set a width, the frame is centered and shrinks to fit on narrower screens.
+
+Give a diagram an ID, as in `~~~ {#procedure .dynamic-diagram}`, to link to it from elsewhere on the page.
+
+## Node Options
+
+When writing nodes yourself, put attributes in braces after a node name, on either end of an arrow or on a line of its own. Separate multiple attributes with spaces, as in `{shape="ellipse" color="#7aa6da"}`. For example, `Measurements {shape="box"}` adds a node with no arrows. The same name refers to the same node throughout the block. When you set an attribute more than once, its last value is used and the other attributes keep their values.
+
+- `shape` accepts `box` (a rounded rectangle), `circle`, `ellipse`, or `diamond`. Nodes you write use `box` by default, and folder maps use `circle`.
+- `color` sets the fill. Automatic fills blend the site's link color or the map's depth color with the page background. An explicit fill, such as `color="#7aa6da"`, stays the same when the page theme changes. Use a three- or six-digit hex color in quotes.
+- `border-color` overrides the border shade derived from the fill. Use the same hex format as for `color`. The text also takes its color from the fill.
+- `border-width` sets the outline width in pixels (default `1.5`). Use `border-width="0"` to hide the outline.
+- `url` opens a link when the reader clicks the node. Use a page-relative URL, a fragment such as `url="#procedure"`, or a full web address.
+
+# Drawing a Procedure
+
+Write `A --> B` to connect two steps or `A -- label --> B` to put text on the arrow. Step names and arrow labels accept inline LaTeX math. Ordinary hyphens and minus signs are fine. Keep the spaced `--` and `-->` tokens for writing arrows. In this example, the result of the $\chi^2$ check determines which step to follow.
+
+```markdown
+~~~ {#procedure .dynamic-diagram}
+layout: flow
+Collect data --> Check $\chi^2$ {shape="ellipse" color="#69adff"}
+Check $\chi^2$ -- $\chi^2 < 1$ --> Analyze results
+Check $\chi^2$ -- $\chi^2 \ge 1$ --> Review measurements
+~~~
+```
+
+~~~ {#procedure .dynamic-diagram}
+layout: flow
+Collect data --> Check $\chi^2$ {shape="ellipse" color="#69adff"}
+Check $\chi^2$ -- $\chi^2 < 1$ --> Analyze results
+Check $\chi^2$ -- $\chi^2 \ge 1$ --> Review measurements
+~~~
+
+Hover over a step to highlight its connections. Click a node without a URL to keep its connections highlighted, or click the background to clear them. Drag the background to pan. Use the buttons to zoom, reset the view, or open the diagram in fullscreen. You can also hold Ctrl or Command while scrolling to zoom.
+
+# Drawing a Network
+
+Use `layout: network` to show relationships between nodes. Write the connections as you would for a procedure. When you drag a node, its neighbors move with it and settle when you let go. In the example below, clicking Procedure takes you to the diagram above.
+
+```markdown
+~~~ {.dynamic-diagram}
+layout: network
+Measurements --> Procedure {url="#procedure"}
+Measurements --> Results
+Procedure --> Results
+~~~
+```
+
+~~~ {.dynamic-diagram}
+layout: network
+Measurements --> Procedure {url="#procedure"}
+Measurements --> Results
+Procedure --> Results
+~~~
+
+## Mapping a Folder
+
+With `layout: network`, set `source` to a folder path relative to the Quarto project. For example, `source: doc` maps the `.qmd` articles under `doc/`. The map draws arrows from the links between articles in that folder. Each node shows the article's title from its YAML header, or the file name without `.qmd` when the article has no title. Click a node to open its article.
+
+Nodes are colored by folder depth. Depth 1 contains the articles directly inside the selected folder, and depth 2 contains the articles one subfolder down.
+
+When nodes are sized by their links, each depth gets its own size range. Shallower nodes get the larger sizes. Within a depth, higher link counts make a node larger, with the first few links having the most effect. With `size: net`, a node with equal incoming and outgoing counts gets the middle of its depth's area range. More incoming than outgoing links make it larger, and more outgoing than incoming links make it smaller. Use `size: uniform` to give nodes of the same shape the same size at every depth.
+
+### Styling with Selection Rules
+
+Use selection rules to style groups of nodes. Start with `depth N:` followed by attributes in braces to set the base styling for all nodes at that depth. To mark an exception or highlight a group of articles, give those articles a style name with `diagram` in their [YAML headers](/doc/Examples/example1.qmd#sec-page-metadata). Here is the full header of this page.
+
+```yaml
+---
+title: 'How to create dynamic diagrams'
+diagram: mytag
+---
+```
+
+Add `style NAME:` to the map block, using the same name as in the article header and putting the attributes in braces. Both kinds of rule accept `shape`, `color`, `border-color`, and `border-width`. Names can contain letters, digits, underscores, and hyphens. Start the name with a letter, digit, or underscore.
+
+The map applies the depth rule first, then replaces any properties set by the named style. If a map has no rule for the article’s style name, the node keeps its depth styling.
+
+The map below sizes nodes by incoming links and uses green circles for the articles directly inside `doc/Examples`. The `mytag` style changes this page’s node to amber while keeping its circle shape.
+
+```markdown
+~~~ {.dynamic-diagram}
+layout: network
+source: doc/Examples
+size: incoming
+highlight: incoming
+depth 1: {shape="circle" color="#6eea9a"}
+style mytag: {color="#ffb73b" border-width=4}
+~~~
+```
+
+~~~ {.dynamic-diagram}
+layout: network
+source: doc/Examples
+size: incoming
+highlight: incoming
+depth 1: {shape="circle" color="#6eea9a"}
+style mytag: {color="#ffb73b" border-width=4}
+~~~

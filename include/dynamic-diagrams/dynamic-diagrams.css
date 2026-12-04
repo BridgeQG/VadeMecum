@@ -1,0 +1,99 @@
+.dynamic-diagram {
+  position: relative;
+  margin: 1rem auto;
+  max-width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--bs-border-color);
+  border-radius: var(--bs-border-radius);
+  background: var(--bs-body-bg);
+}
+
+.dynamic-diagram-controls {
+  position: absolute;
+  inset-block-start: 0.4rem;
+  inset-inline-end: 0.4rem;
+  z-index: 1;
+  display: flex;
+  gap: 0.25rem;
+}
+
+.dynamic-diagram-controls button {
+  min-width: 1.8rem;
+  min-height: 1.8rem;
+  padding: 0 0.35rem;
+  font-size: 0.85rem;
+  color: var(--bs-body-color);
+  background: var(--bs-body-bg);
+  border: 1px solid var(--bs-border-color);
+  border-radius: var(--bs-border-radius-sm);
+}
+
+.dynamic-diagram-controls button:hover {
+  background: var(--bs-tertiary-bg);
+}
+
+.dynamic-diagram-link {
+  cursor: pointer;
+}
+
+.dynamic-diagram-viewport {
+  width: 100%;
+  height: 100%;
+}
+
+.dynamic-diagram foreignObject {
+  pointer-events: none;
+}
+
+.dynamic-diagram foreignObject > div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  overflow: hidden;
+}
+
+.dynamic-diagram-label {
+  text-align: center;
+  overflow-wrap: anywhere;
+  line-height: 1.2;
+}
+
+.dynamic-diagram .x6-node .dynamic-diagram-label {
+  width: 100%;
+  max-height: 100%;
+  overflow: hidden;
+  line-height: 1.1;
+}
+
+.dynamic-diagram-label-clamped {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+}
+
+.dynamic-diagram-edge-label {
+  width: max-content;
+  max-width: 240px;
+  font-size: 0.875rem;
+}
+
+.dynamic-diagram .x6-edge foreignObject > div {
+  border-radius: var(--bs-border-radius-sm);
+  background: var(--bs-body-bg);
+}
+
+.dynamic-diagram-measure {
+  position: absolute;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.dynamic-diagram-focused .x6-node:not(.dynamic-diagram-related),
+.dynamic-diagram-focused .x6-edge:not(.dynamic-diagram-related) {
+  opacity: 0.25;
+}
+
+.dynamic-diagram-related.x6-edge path[marker-end] {
+  stroke: var(--bs-link-color);
+  stroke-width: 2.5;
+}

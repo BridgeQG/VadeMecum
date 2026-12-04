@@ -1,28 +1,19 @@
 ---
-title: 'About us'
+title: 'About'
 ---
 
-COST Action CA23130 BridgeQG
+# Maintainers
 
-# BridgeQG Vade Mecum Coordinators
+- [![Flavio-Mercati](https://github.com/Flavio-Mercati.png?size=40){.rounded-circle width=40px height=40px}](https://github.com/Flavio-Mercati) &nbsp;&nbsp; [Flavio Mercati](https://github.com/Flavio-Mercati)
+- [![jackderosis](https://github.com/jackderosis.png?size=40){.rounded-circle width=40px height=40px}](https://github.com/jackderosis) &nbsp;&nbsp; [Giacomo Rosati](https://github.com/jackderosis)
+- [![MKReyesH](https://github.com/MKReyesH.png?size=40){.rounded-circle}](https://github.com/MKReyesH) &nbsp;&nbsp; [MKReyesH](https://github.com/MKReyesH)
 
-[![giuliagubitosi](https://github.com/giuliagubitosi.png?size=40){.rounded-circle width=40px height=40px}](https://github.com/giuliagubitosi) &nbsp;&nbsp; [Giulia Gubitosi](https://github.com/giuliagubitosi)
-	
-[![tterzic](https://github.com/tterzic.png?size=40){.rounded-circle width=40px height=40px}](https://github.com/tterzic) &nbsp;&nbsp; [Tomislav Terzić](https://github.com/tterzic)
-	
-[![Flavio-Mercati](https://github.com/Flavio-Mercati.png?size=40){.rounded-circle width=40px height=40px}](https://github.com/Flavio-Mercati) &nbsp;&nbsp; [Flavio Mercati](https://github.com/Flavio-Mercati)
-	
-[![jackderosis](https://github.com/jackderosis.png?size=40){.rounded-circle width=40px height=40px}](https://github.com/jackderosis) &nbsp;&nbsp; [Giacomo Rosati](https://github.com/jackderosis)
+# Powered by
 
-# Webpage preparation and deployment
+- [GitHub Pages](https://pages.github.com/) hosts the site.
+- [Quarto](https://quarto.org/) builds the site and handles cross-references. It uses [Pandoc](https://pandoc.org/) to convert documents and [MathJax](https://www.mathjax.org/) to display equations. The site uses the [Bootswatch](https://bootswatch.com/) themes for [Bootstrap](https://getbootstrap.com/).
+- The interactive features use [Tabulator](https://tabulator.info/) for tables, [Plotly.js](https://plotly.com/javascript/) for plots, and [AntV X6](https://github.com/antvis/X6) with [AntV Layout](https://github.com/antvis/layout) for diagrams. Table references can be retrieved from [INSPIRE-HEP](https://inspirehep.net/).
 
-[![MKReyesH](https://github.com/MKReyesH.png?size=40){.rounded-circle width=40px height=40px}](https://github.com/MKReyesH) &nbsp;&nbsp; [Maykoll Reyes](https://github.com/MKReyesH)
+## AI assistance
 
-# Powered By
-
-- [GitHub Pages](https://pages.github.com/): Hosting and deployment infrastructure.
-- [Quarto](https://quarto.org/): Markdown rendering, cross-referencing, and website generation.
-- [Pandoc](https://pandoc.org/): Document format translation.
-- [Bootstrap](https://getbootstrap.com/) and [Bootswatch](https://bootswatch.com/): CSS support and user interface.
-- [MathJax](https://www.mathjax.org/): Mathematical notation rendering.
-- [Gemini](https://gemini.google.com/app): Help writing the Lua filters.
+[Gemini for Education](https://edu.google.com/gemini-built-for-education-higher-ed/), accessed through a university Google Workspace for Education account, and ChatGPT, accessed through [ChatGPT for Academic Researchers](https://openai.com/science/researcher-access/), assisted with writing and revising the template's filters.

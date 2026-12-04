@@ -1,3 +1,9 @@
+/*Theme colors*/
+
+:root {
+  --wiki-accent-surface: color-mix(in srgb, var(--bs-link-color) 20%, var(--bs-body-bg));
+}
+
 /*Sections style*/
 
 #title-block-header h1.title {
@@ -37,6 +43,15 @@
 }
 
 /*Appendices style*/
+
+.csl-entry[id^="ref-"]:target {
+  animation: citation-highlight 3s ease-out;
+}
+
+@keyframes citation-highlight {
+  from { background-color: var(--wiki-accent-surface); }
+  to { background-color: transparent; }
+}
 
 div#quarto-appendix section,
 div#quarto-appendix section ul,
