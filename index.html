@@ -179,6 +179,8 @@ ul.task-list li input[type="checkbox"] {
 <style>
 .dynamic-diagram {
   position: relative;
+  display: flex;
+  flex-direction: column;
   margin: 1rem auto;
   max-width: 100%;
   overflow: hidden;
@@ -217,7 +219,56 @@ ul.task-list li input[type="checkbox"] {
 
 .dynamic-diagram-viewport {
   width: 100%;
-  height: 100%;
+  flex: 1;
+  min-height: 0;
+}
+
+.dynamic-diagram-legend {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1rem;
+  row-gap: 0.35rem;
+  margin: 0;
+  padding: 0.55rem 0.85rem;
+  border-top: 1px solid var(--bs-border-color);
+  font-size: 0.85rem;
+  list-style: none;
+}
+
+.dynamic-diagram-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.dynamic-diagram-swatch {
+  box-sizing: border-box;
+  width: 1.15rem;
+  height: 1.15rem;
+  flex: none;
+  border-style: solid;
+}
+
+.dynamic-diagram-swatch.box {
+  width: 1.4rem;
+  height: 0.95rem;
+  border-radius: 0.2rem;
+}
+
+.dynamic-diagram-swatch.circle,
+.dynamic-diagram-swatch.ellipse {
+  border-radius: 50%;
+}
+
+.dynamic-diagram-swatch.ellipse {
+  width: 1.4rem;
+  height: 0.95rem;
+}
+
+.dynamic-diagram-swatch.diamond {
+  width: 0.9rem;
+  height: 0.9rem;
+  transform: rotate(45deg);
 }
 
 .dynamic-diagram foreignObject {
@@ -1351,7 +1402,7 @@ window.Quarto = {
 </header>
 
 
-<div class="dynamic-diagram" style="height:400px" data-diagram="{&quot;depthStyles&quot;:{&quot;1&quot;:{&quot;color&quot;:&quot;#f0e2c6&quot;,&quot;shape&quot;:&quot;circle&quot;},&quot;2&quot;:{&quot;color&quot;:&quot;#b9bec4&quot;,&quot;shape&quot;:&quot;circle&quot;}},&quot;graph&quot;:0,&quot;highlight&quot;:&quot;all&quot;,&quot;layout&quot;:&quot;network&quot;,&quot;namedStyles&quot;:{&quot;authors-unassigned&quot;:{&quot;border-color&quot;:&quot;#b91c1c&quot;,&quot;border-width&quot;:5},&quot;work-in-progress&quot;:{&quot;border-color&quot;:&quot;#1d4ed8&quot;,&quot;border-width&quot;:5},&quot;written&quot;:{&quot;border-color&quot;:&quot;#15803d&quot;,&quot;border-width&quot;:5}},&quot;size&quot;:&quot;outgoing&quot;}">
+<div class="dynamic-diagram" data-diagram="{&quot;depthStyles&quot;:{&quot;1&quot;:{&quot;color&quot;:&quot;#e9dafa&quot;,&quot;label&quot;:&quot;First-level topics&quot;,&quot;shape&quot;:&quot;circle&quot;},&quot;2&quot;:{&quot;color&quot;:&quot;#fff0b8&quot;,&quot;label&quot;:&quot;Second-level topics&quot;,&quot;shape&quot;:&quot;circle&quot;}},&quot;graph&quot;:0,&quot;highlight&quot;:&quot;all&quot;,&quot;layout&quot;:&quot;network&quot;,&quot;namedStyles&quot;:{&quot;authors-unassigned&quot;:{&quot;border-color&quot;:&quot;#fe0000&quot;,&quot;border-width&quot;:7,&quot;label&quot;:&quot;Authors unassigned&quot;},&quot;work-in-progress&quot;:{&quot;border-color&quot;:&quot;#0055ff&quot;,&quot;border-width&quot;:7,&quot;label&quot;:&quot;Work in progress&quot;},&quot;written&quot;:{&quot;border-color&quot;:&quot;#00ff00&quot;,&quot;border-width&quot;:7,&quot;label&quot;:&quot;Written&quot;}},&quot;showLegend&quot;:true,&quot;size&quot;:&quot;outgoing&quot;}" style="height:640px">
 
 </div>
 
@@ -2021,8 +2072,8 @@ window.Quarto = {
     },
     flow: { nodesep: 70, ranksep: 66 },
     network: {
-      nodeSpacing: 16,
-      linkGap: 56,
+      nodeSpacing: 26,
+      linkGap: 84,
       repulsion: -340,
       alphaDecay: 0.06,
       alphaMin: 0.015,
@@ -2197,6 +2248,37 @@ window.Quarto = {
       border: node["border-color"] || `color-mix(in srgb, ${contrast} ${defaults.borderContrastTint}%, ${fill})`,
       text: `color-mix(in srgb, ${contrast} ${defaults.textContrastTint}%, ${fill})`
     };
+  }
+
+  // Shows the depth and named styles that are used in this map
+  function mapLegend(nodes, config) {
+    const depths = new Set(nodes.map(node => String(node.depth)));
+    const names = new Set(nodes.map(node => node.style));
+    const entries = [
+      ...Object.entries(config.depthStyles ?? {}).filter(([key]) => depths.has(key))
+        .map(([depth, style]) => [`Depth ${depth}`, { depth: Number(depth), ...style }]),
+      ...Object.entries(config.namedStyles ?? {}).filter(([key]) => names.has(key))
+        .map(([name, style]) => [name, { color: DEFAULTS.node.canvas, ...style }])
+    ];
+    if (!entries.length) return null;
+
+    const legend = document.createElement("ul");
+    legend.className = "dynamic-diagram-legend";
+    legend.setAttribute("aria-label", "Diagram legend");
+    for (const [name, style] of entries) {
+      const item = document.createElement("li");
+      const swatch = document.createElement("span");
+      swatch.className = `dynamic-diagram-swatch ${style.shape || DEFAULTS.node.mapShape}`;
+      swatch.setAttribute("aria-hidden", "true");
+      const { fill, border } = nodeColors(style);
+      swatch.style.backgroundColor = fill;
+      swatch.style.borderColor = border;
+      swatch.style.borderWidth = `${style["border-width"] ?? DEFAULTS.node.borderWidth}px`;
+      item.title = name;
+      item.append(swatch, style.label || name);
+      legend.append(item);
+    }
+    return legend;
   }
 
   // Builds an X6 node using the resolved style and shape geometry
@@ -2381,7 +2463,7 @@ window.Quarto = {
   }
 
   // Adds zoom, reset, and fullscreen controls to the shared viewport
-  function addViewportControls(container, graph) {
+  function addViewportControls(container, viewport, graph) {
     const controls = document.createElement("div");
     controls.className = "dynamic-diagram-controls";
     controls.setAttribute("role", "group");
@@ -2417,7 +2499,7 @@ window.Quarto = {
         fullscreen.title = name;
         fullscreen.setAttribute("aria-label", name);
         requestAnimationFrame(() => {
-          graph.resize(container.clientWidth, container.clientHeight);
+          graph.resize(viewport.clientWidth, viewport.clientHeight);
           reset();
         });
       });
@@ -2447,6 +2529,8 @@ window.Quarto = {
     const viewport = document.createElement("div");
     viewport.className = "dynamic-diagram-viewport";
     container.append(viewport);
+    const legend = config.showLegend && mapLegend(nodes, config);
+    if (legend) container.append(legend);
     const graph = new X6.Graph({
       container: viewport,
       autoResize: true,
@@ -2475,7 +2559,7 @@ window.Quarto = {
     fitNodeLabels(nodeLabels);
     focusConnections(graph, viewport, links, config.highlight);
     if (enableDrag) enableDrag(graph);
-    addViewportControls(container, graph);
+    addViewportControls(container, viewport, graph);
   }
 
   // Prepares shared math labels and mounts the diagrams on the page
