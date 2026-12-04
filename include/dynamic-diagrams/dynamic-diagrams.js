@@ -42,9 +42,7 @@
       alphaMin: 0.015,
       initialTicks: 75,
       dragAlpha: 0.25,
-      releaseAlpha: 0.2,
-      maxRenderRate: 30,
-      renderPause: 16
+      releaseAlpha: 0.2
     },
     viewport: {
       wheelFactor: 1.06,
@@ -376,13 +374,10 @@
       return {
         positions,
         routes,
-        enableDrag(graph) {
+        enableDrag(graph, pauseHighlight) {
           const cells = new Map(graph.getNodes().map(cell => [cell.id, cell]));
           let dragged;
-          let nextRender = 0;
           update = solver => {
-            const start = performance.now();
-            if (start < nextRender && solver.getAlpha() >= network.alphaMin) return;
             graph.batchUpdate("layout", () => {
               solver.forEachNode(({ id, x, y }) => {
                 if (id === dragged) return;
@@ -394,9 +389,10 @@
                 if (left !== previous.x || top !== previous.y) cell.position(left, top);
               });
             });
-            nextRender = Math.max(start + 1000 / network.maxRenderRate, performance.now() + network.renderPause);
+            if (!dragged && solver.getAlpha() < network.alphaMin) pauseHighlight(false);
           };
           graph.on("node:moving", ({ node }) => {
+            if (!dragged) pauseHighlight(true);
             dragged = node.id;
             const { x, y } = node.getBBox().getCenter();
             layout.setFixedPosition(dragged, [x / stretch.x, y / stretch.y]);
@@ -420,6 +416,7 @@
   // Highlights connections or legend groups and opens links on click
   function focusConnections(graph, viewport, links, mode, groups = []) {
     let pinned;
+    let paused = false;
     let highlighted = [];
 
     function highlight(cells) {
@@ -430,6 +427,7 @@
     }
 
     function focus(node) {
+      if (paused) return;
       if (!node) return highlight([]);
       const edges = graph.getConnectedEdges(node, { incoming: mode !== "outgoing", outgoing: mode !== "incoming" });
       const cells = new Set([node]);
@@ -443,7 +441,9 @@
 
     for (const { item, nodeIds } of groups) {
       const cells = nodeIds.map(id => graph.getCellById(id));
-      const show = () => highlight(cells);
+      const show = () => {
+        if (!paused) highlight(cells);
+      };
       item.addEventListener("pointerenter", show);
       item.addEventListener("focus", show);
       item.addEventListener("pointerleave", () => {
@@ -471,6 +471,12 @@
       pinned = undefined;
       focus();
     });
+
+    return value => {
+      paused = value;
+      if (paused) highlight([]);
+      else focus(pinned);
+    };
   }
 
   // Adds zoom, reset, and fullscreen controls to the shared viewport
@@ -568,8 +574,8 @@
       return label;
     });
     fitNodeLabels(nodeLabels);
-    focusConnections(graph, viewport, links, config.highlight, legend?.groups);
-    if (enableDrag) enableDrag(graph);
+    const pauseHighlight = focusConnections(graph, viewport, links, config.highlight, legend?.groups);
+    if (enableDrag) enableDrag(graph, pauseHighlight);
     addViewportControls(container, viewport, graph);
   }
 
