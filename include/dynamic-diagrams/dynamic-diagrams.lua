@@ -15,7 +15,7 @@ local DEFAULTS = {
     folder_size = "incoming"
 }
 
-local SHAPES = { box = true, circle = true, ellipse = true, diamond = true }
+local SHAPES = { rectangle = true, square = true, circle = true, ellipse = true, diamond = true }
 local STYLE_NAME = "[%w_][%w_%-]*"
 local SIZES = { uniform = true, outgoing = true, incoming = true, total = true, net = true }
 local OPTIONS = { source = true, layout = true, direction = true, size = true, spacing = true, width = true, height = true, highlight = true, ["show-legend"] = true }
@@ -131,12 +131,13 @@ local function parse_attributes(attrs, context, extra)
     end
     local style = {}
     for key, value in pairs(span.attributes) do
-        local width = key == "border-width" and tonumber(value)
+        local dimension = (key == "border-width" or key == "corner-radius") and tonumber(value)
         if (key == "shape" and SHAPES[value])
             or ((key == "color" or key == "border-color") and (value:match("^#%x%x%x$") or value:match("^#%x%x%x%x%x%x$")))
-            or (width and width >= 0 and width < math.huge)
+            or (dimension and dimension >= 0 and dimension < math.huge
+                and (key ~= "corner-radius" or dimension <= 5))
             or (key == extra and U.trim(value) ~= "") then
-            style[key] = width or value
+            style[key] = dimension or value
         else
             error(context .. ": invalid node option '" .. key .. "' = '" .. value .. "'", 0)
         end

@@ -70,20 +70,15 @@
   border-style: solid;
 }
 
-.dynamic-diagram-swatch.box {
+.dynamic-diagram-swatch.rectangle,
+.dynamic-diagram-swatch.ellipse {
   width: 1.4rem;
   height: 0.95rem;
-  border-radius: 0.2rem;
 }
 
 .dynamic-diagram-swatch.circle,
 .dynamic-diagram-swatch.ellipse {
   border-radius: 50%;
-}
-
-.dynamic-diagram-swatch.ellipse {
-  width: 1.4rem;
-  height: 0.95rem;
 }
 
 .dynamic-diagram-swatch.diamond {

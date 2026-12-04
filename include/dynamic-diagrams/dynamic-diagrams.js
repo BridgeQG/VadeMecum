@@ -1,7 +1,7 @@
 (() => {
   const DEFAULTS = {
     node: {
-      manualShape: "box",
+      manualShape: "rectangle",
       mapShape: "circle",
       accentFill: "var(--wiki-accent-surface)",
       canvas: "var(--bs-body-bg)",
@@ -12,6 +12,7 @@
       borderContrastTint: 25,
       textContrastTint: 92,
       borderWidth: 1.5,
+      cornerRadius: 1,
       minScale: 0.9,
       maxScale: 1.65,
       wideSize: [156, 72],
@@ -50,8 +51,10 @@
       fit: { padding: { top: 44, right: 24, bottom: 24, left: 24 }, maxScale: 1 }
     }
   };
+  const RECTANGLE = { tag: "rect", size: DEFAULTS.node.wideSize, labelArea: 0.85 };
   const SHAPES = {
-    box: { tag: "rect", size: DEFAULTS.node.wideSize, labelArea: 0.85, body: { rx: 8, ry: 8 } },
+    rectangle: RECTANGLE,
+    square: { ...RECTANGLE, size: DEFAULTS.node.squareSize },
     circle: { tag: "circle", size: DEFAULTS.node.squareSize, labelArea: 0.7 },
     ellipse: { tag: "ellipse", size: DEFAULTS.node.wideSize, labelArea: 0.7 },
     diamond: { tag: "polygon", size: DEFAULTS.node.squareSize, labelArea: 0.48, body: { refPoints: "0,10 10,0 20,10 10,20" } }
@@ -212,6 +215,11 @@
     };
   }
 
+  function cornerRadius(style, width, height) {
+    const rounding = style["corner-radius"] ?? DEFAULTS.node.cornerRadius;
+    return Math.min(width, height) * (rounding / 10);
+  }
+
   // Shows the depth and named styles that are used in this map
   function mapLegend(nodes, config) {
     const depths = new Set(nodes.map(node => String(node.depth)));
@@ -233,7 +241,13 @@
       const item = document.createElement("li");
       item.tabIndex = 0;
       const swatch = document.createElement("span");
-      swatch.className = `dynamic-diagram-swatch ${style.shape || DEFAULTS.node.mapShape}`;
+      const shape = style.shape || DEFAULTS.node.mapShape;
+      swatch.className = `dynamic-diagram-swatch ${shape}`;
+      const { tag, size } = SHAPES[shape];
+      if (tag === "rect") {
+        const radius = cornerRadius(style, ...size);
+        swatch.style.borderRadius = `${100 * radius / size[0]}% / ${100 * radius / size[1]}%`;
+      }
       swatch.setAttribute("aria-hidden", "true");
       const { fill, border } = nodeColors(style);
       swatch.style.backgroundColor = fill;
@@ -254,6 +268,7 @@
     const labelWidth = Math.floor(width * labelArea);
     const labelHeight = Math.floor(height * labelArea);
     const { fill, border, text } = nodeColors(node);
+    const radius = tag === "rect" ? cornerRadius(node, width, height) : undefined;
 
     return {
       id: node.id,
@@ -267,6 +282,7 @@
       attrs: {
         body: {
           ...body,
+          ...(radius === undefined ? {} : { rx: radius, ry: radius }),
           fill,
           stroke: border,
           strokeWidth: node["border-width"] ?? DEFAULTS.node.borderWidth
