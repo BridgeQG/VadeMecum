@@ -1291,7 +1291,7 @@ window.Quarto = {
 
 
 <p>Map of Quantum Gravity topics and interrelations:</p>
-<div class="dynamic-diagram" style="height:640px" data-diagram="{&quot;depthStyles&quot;:{&quot;1&quot;:{&quot;color&quot;:&quot;#9fdfad&quot;,&quot;label&quot;:&quot;First level topic&quot;,&quot;shape&quot;:&quot;circle&quot;},&quot;2&quot;:{&quot;color&quot;:&quot;#a9d0ff&quot;,&quot;label&quot;:&quot;Second level topic&quot;,&quot;shape&quot;:&quot;circle&quot;}},&quot;graph&quot;:0,&quot;highlight&quot;:&quot;all&quot;,&quot;layout&quot;:&quot;network&quot;,&quot;namedStyles&quot;:{&quot;authors-unassigned&quot;:{&quot;border-color&quot;:&quot;#ff0036&quot;,&quot;border-width&quot;:10,&quot;label&quot;:&quot;Authors unassigned&quot;},&quot;work-in-progress&quot;:{&quot;border-color&quot;:&quot;#0075ff&quot;,&quot;border-width&quot;:10,&quot;label&quot;:&quot;Work in progress&quot;},&quot;written&quot;:{&quot;border-color&quot;:&quot;#00bf24&quot;,&quot;border-width&quot;:10,&quot;label&quot;:&quot;Written&quot;}},&quot;showLegend&quot;:true,&quot;size&quot;:&quot;outgoing&quot;,&quot;spacing&quot;:2.1}">
+<div class="dynamic-diagram" data-diagram="{&quot;depthStyles&quot;:{&quot;1&quot;:{&quot;color&quot;:&quot;#9fdfad&quot;,&quot;label&quot;:&quot;First level topic&quot;,&quot;shape&quot;:&quot;circle&quot;},&quot;2&quot;:{&quot;color&quot;:&quot;#a9d0ff&quot;,&quot;label&quot;:&quot;Second level topic&quot;,&quot;shape&quot;:&quot;circle&quot;}},&quot;graph&quot;:0,&quot;highlight&quot;:&quot;all&quot;,&quot;layout&quot;:&quot;network&quot;,&quot;namedStyles&quot;:{&quot;authors-unassigned&quot;:{&quot;border-color&quot;:&quot;#ff0036&quot;,&quot;border-width&quot;:10,&quot;label&quot;:&quot;Authors unassigned&quot;},&quot;work-in-progress&quot;:{&quot;border-color&quot;:&quot;#0075ff&quot;,&quot;border-width&quot;:10,&quot;label&quot;:&quot;Work in progress&quot;},&quot;written&quot;:{&quot;border-color&quot;:&quot;#00bf24&quot;,&quot;border-width&quot;:10,&quot;label&quot;:&quot;Written&quot;}},&quot;showLegend&quot;:true,&quot;size&quot;:&quot;outgoing&quot;,&quot;spacing&quot;:2.1}" style="height:640px">
 
 </div>
 
@@ -1969,9 +1969,7 @@ window.Quarto = {
       alphaMin: 0.015,
       initialTicks: 75,
       dragAlpha: 0.25,
-      releaseAlpha: 0.2,
-      maxRenderRate: 30,
-      renderPause: 16
+      releaseAlpha: 0.2
     },
     viewport: {
       wheelFactor: 1.06,
@@ -2303,13 +2301,10 @@ window.Quarto = {
       return {
         positions,
         routes,
-        enableDrag(graph) {
+        enableDrag(graph, pauseHighlight) {
           const cells = new Map(graph.getNodes().map(cell => [cell.id, cell]));
           let dragged;
-          let nextRender = 0;
           update = solver => {
-            const start = performance.now();
-            if (start < nextRender && solver.getAlpha() >= network.alphaMin) return;
             graph.batchUpdate("layout", () => {
               solver.forEachNode(({ id, x, y }) => {
                 if (id === dragged) return;
@@ -2321,9 +2316,10 @@ window.Quarto = {
                 if (left !== previous.x || top !== previous.y) cell.position(left, top);
               });
             });
-            nextRender = Math.max(start + 1000 / network.maxRenderRate, performance.now() + network.renderPause);
+            if (!dragged && solver.getAlpha() < network.alphaMin) pauseHighlight(false);
           };
           graph.on("node:moving", ({ node }) => {
+            if (!dragged) pauseHighlight(true);
             dragged = node.id;
             const { x, y } = node.getBBox().getCenter();
             layout.setFixedPosition(dragged, [x / stretch.x, y / stretch.y]);
@@ -2347,6 +2343,7 @@ window.Quarto = {
   // Highlights connections or legend groups and opens links on click
   function focusConnections(graph, viewport, links, mode, groups = []) {
     let pinned;
+    let paused = false;
     let highlighted = [];
 
     function highlight(cells) {
@@ -2357,6 +2354,7 @@ window.Quarto = {
     }
 
     function focus(node) {
+      if (paused) return;
       if (!node) return highlight([]);
       const edges = graph.getConnectedEdges(node, { incoming: mode !== "outgoing", outgoing: mode !== "incoming" });
       const cells = new Set([node]);
@@ -2370,7 +2368,9 @@ window.Quarto = {
 
     for (const { item, nodeIds } of groups) {
       const cells = nodeIds.map(id => graph.getCellById(id));
-      const show = () => highlight(cells);
+      const show = () => {
+        if (!paused) highlight(cells);
+      };
       item.addEventListener("pointerenter", show);
       item.addEventListener("focus", show);
       item.addEventListener("pointerleave", () => {
@@ -2398,6 +2398,12 @@ window.Quarto = {
       pinned = undefined;
       focus();
     });
+
+    return value => {
+      paused = value;
+      if (paused) highlight([]);
+      else focus(pinned);
+    };
   }
 
   // Adds zoom, reset, and fullscreen controls to the shared viewport
@@ -2495,8 +2501,8 @@ window.Quarto = {
       return label;
     });
     fitNodeLabels(nodeLabels);
-    focusConnections(graph, viewport, links, config.highlight, legend?.groups);
-    if (enableDrag) enableDrag(graph);
+    const pauseHighlight = focusConnections(graph, viewport, links, config.highlight, legend?.groups);
+    if (enableDrag) enableDrag(graph, pauseHighlight);
     addViewportControls(container, viewport, graph);
   }
 
