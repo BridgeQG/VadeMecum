@@ -18,7 +18,7 @@ local DEFAULTS = {
 local SHAPES = { box = true, circle = true, ellipse = true, diamond = true }
 local STYLE_NAME = "[%w_][%w_%-]*"
 local SIZES = { uniform = true, outgoing = true, incoming = true, total = true, net = true }
-local OPTIONS = { source = true, layout = true, direction = true, size = true, width = true, height = true, highlight = true }
+local OPTIONS = { source = true, layout = true, direction = true, size = true, width = true, height = true, highlight = true, ["show-legend"] = true }
 local ASSETS = {
     shared = true,
     body_prefix = [[
@@ -123,7 +123,7 @@ local function folder_graph(project, folder)
 end
 
 -- Parses the shared attribute syntax for nodes and selection rules
-local function parse_attributes(attrs, context, allow_url)
+local function parse_attributes(attrs, context, extra)
     local block = pandoc.read("[node]" .. attrs, "markdown").blocks[1]
     local span = block.content[1]
     if #block.content ~= 1 or span.t ~= "Span" or span.identifier ~= "" or #span.classes ~= 0 then
@@ -135,7 +135,7 @@ local function parse_attributes(attrs, context, allow_url)
         if (key == "shape" and SHAPES[value])
             or ((key == "color" or key == "border-color") and (value:match("^#%x%x%x$") or value:match("^#%x%x%x%x%x%x$")))
             or (width and width >= 0 and width < math.huge)
-            or (key == "url" and allow_url and U.trim(value) ~= "") then
+            or (key == extra and U.trim(value) ~= "") then
             style[key] = width or value
         else
             error(context .. ": invalid node option '" .. key .. "' = '" .. value .. "'", 0)
@@ -151,7 +151,7 @@ local function parse_node(line, context, standalone)
     if name == "" or (standalone and not attrs) then
         error(context .. ": expected a connection or a node with attributes in " .. line, 0)
     end
-    return name, attrs and parse_attributes(attrs, context, true)
+    return name, attrs and parse_attributes(attrs, context, "url")
 end
 
 -- Parses a connection and its optional arrow label
@@ -251,9 +251,17 @@ local function diagram_options(options, context)
         error(context .. ": highlight must be 'all', 'incoming', or 'outgoing'", 0)
     end
 
+    local legend = options["show-legend"]
+    if legend and legend ~= "true" and legend ~= "false" then
+        error(context .. ": show-legend must be 'true' or 'false'", 0)
+    end
+    if legend == "true" and not source then
+        error(context .. ": show-legend requires a folder map", 0)
+    end
+
     return {
         layout = layout, direction = direction or (layout == "flow" and DEFAULTS.direction or nil),
-        size = size, highlight = highlight
+        size = size, highlight = highlight, showLegend = legend == "true"
     }, width, height
 end
 
@@ -270,7 +278,7 @@ local function parse_selection_rules(rows, context)
             error(context .. ": expected 'depth N: {...}' or 'style NAME: {...}' in a folder map", 0)
         end
         local style = rules[name] or {}
-        for key, value in pairs(parse_attributes(attrs, context, false)) do style[key] = value end
+        for key, value in pairs(parse_attributes(attrs, context, "label")) do style[key] = value end
         rules[name] = style
     end
     return next(styles.depth) and styles.depth or nil, next(styles.style) and styles.style or nil

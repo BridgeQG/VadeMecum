@@ -107,6 +107,8 @@ Add `style NAME:` to the map block, using the same name as in the article header
 
 The map applies the depth rule first, then replaces any properties set by the named style. If a map has no rule for the article’s style name, the node keeps its depth styling.
 
+Add `show-legend: true` to show the depth rules and named styles used in a folder map. Use `label="…"` in a rule to explain what that style represents. By default, the map hides the legend.
+
 The map below sizes nodes by incoming links and uses green circles for the articles directly inside `doc/Examples`. The `mytag` style changes this page’s node to amber while keeping its circle shape.
 
 ```markdown
@@ -115,8 +117,9 @@ layout: network
 source: doc/Examples
 size: incoming
 highlight: incoming
-depth 1: {shape="circle" color="#6eea9a"}
-style mytag: {color="#ffb73b" border-width=4}
+show-legend: true
+depth 1: {shape="circle" color="#6eea9a" label="Example pages"}
+style mytag: {color="#ffb73b" border-width=4 label="This guide"}
 ~~~
 ```
 
@@ -125,6 +128,7 @@ layout: network
 source: doc/Examples
 size: incoming
 highlight: incoming
-depth 1: {shape="circle" color="#6eea9a"}
-style mytag: {color="#ffb73b" border-width=4}
+show-legend: true
+depth 1: {shape="circle" color="#6eea9a" label="Example pages"}
+style mytag: {color="#ffb73b" border-width=4 label="This guide"}
 ~~~

@@ -34,8 +34,8 @@
     },
     flow: { nodesep: 70, ranksep: 66 },
     network: {
-      nodeSpacing: 16,
-      linkGap: 56,
+      nodeSpacing: 26,
+      linkGap: 84,
       repulsion: -340,
       alphaDecay: 0.06,
       alphaMin: 0.015,
@@ -210,6 +210,37 @@
       border: node["border-color"] || `color-mix(in srgb, ${contrast} ${defaults.borderContrastTint}%, ${fill})`,
       text: `color-mix(in srgb, ${contrast} ${defaults.textContrastTint}%, ${fill})`
     };
+  }
+
+  // Shows the depth and named styles that are used in this map
+  function mapLegend(nodes, config) {
+    const depths = new Set(nodes.map(node => String(node.depth)));
+    const names = new Set(nodes.map(node => node.style));
+    const entries = [
+      ...Object.entries(config.depthStyles ?? {}).filter(([key]) => depths.has(key))
+        .map(([depth, style]) => [`Depth ${depth}`, { depth: Number(depth), ...style }]),
+      ...Object.entries(config.namedStyles ?? {}).filter(([key]) => names.has(key))
+        .map(([name, style]) => [name, { color: DEFAULTS.node.canvas, ...style }])
+    ];
+    if (!entries.length) return null;
+
+    const legend = document.createElement("ul");
+    legend.className = "dynamic-diagram-legend";
+    legend.setAttribute("aria-label", "Diagram legend");
+    for (const [name, style] of entries) {
+      const item = document.createElement("li");
+      const swatch = document.createElement("span");
+      swatch.className = `dynamic-diagram-swatch ${style.shape || DEFAULTS.node.mapShape}`;
+      swatch.setAttribute("aria-hidden", "true");
+      const { fill, border } = nodeColors(style);
+      swatch.style.backgroundColor = fill;
+      swatch.style.borderColor = border;
+      swatch.style.borderWidth = `${style["border-width"] ?? DEFAULTS.node.borderWidth}px`;
+      item.title = name;
+      item.append(swatch, style.label || name);
+      legend.append(item);
+    }
+    return legend;
   }
 
   // Builds an X6 node using the resolved style and shape geometry
@@ -394,7 +425,7 @@
   }
 
   // Adds zoom, reset, and fullscreen controls to the shared viewport
-  function addViewportControls(container, graph) {
+  function addViewportControls(container, viewport, graph) {
     const controls = document.createElement("div");
     controls.className = "dynamic-diagram-controls";
     controls.setAttribute("role", "group");
@@ -430,7 +461,7 @@
         fullscreen.title = name;
         fullscreen.setAttribute("aria-label", name);
         requestAnimationFrame(() => {
-          graph.resize(container.clientWidth, container.clientHeight);
+          graph.resize(viewport.clientWidth, viewport.clientHeight);
           reset();
         });
       });
@@ -460,6 +491,8 @@
     const viewport = document.createElement("div");
     viewport.className = "dynamic-diagram-viewport";
     container.append(viewport);
+    const legend = config.showLegend && mapLegend(nodes, config);
+    if (legend) container.append(legend);
     const graph = new X6.Graph({
       container: viewport,
       autoResize: true,
@@ -488,7 +521,7 @@
     fitNodeLabels(nodeLabels);
     focusConnections(graph, viewport, links, config.highlight);
     if (enableDrag) enableDrag(graph);
-    addViewportControls(container, graph);
+    addViewportControls(container, viewport, graph);
   }
 
   // Prepares shared math labels and mounts the diagrams on the page
