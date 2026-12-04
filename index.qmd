@@ -5,6 +5,7 @@ title: 'BridgeQG Vade Mecum'
 ~~~ {.dynamic-diagram}
 layout: network
 source: doc/1st-level-topics
+size: outgoing
 depth 1: {shape="circle" color="#f0e2c6"}
 depth 2: {shape="circle" color="#b9bec4"}
 style authors-unassigned: {border-color="#b91c1c" border-width=5}
