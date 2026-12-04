@@ -100,7 +100,7 @@ Use selection rules to style groups of nodes. Start with `depth N:` followed by 
 
 ```yaml
 ---
-title: 'How to create dynamic diagrams'
+title: 'How to make dynamic diagrams'
 diagram: mytag
 ---
 ```
@@ -120,8 +120,8 @@ source: doc/Examples
 size: incoming
 highlight: incoming
 show-legend: true
-depth 1: {shape="circle" color="#6eea9a" label="Example pages"}
-style mytag: {color="#ffb73b" border-width=4 label="This guide"}
+depth 1: {shape="circle" color="#6eea9a" label="Depth 1"}
+style mytag: {color="#ffb73b" border-width=4 label="mytag"}
 ~~~
 ```
 
@@ -131,6 +131,6 @@ source: doc/Examples
 size: incoming
 highlight: incoming
 show-legend: true
-depth 1: {shape="circle" color="#6eea9a" label="Example pages"}
-style mytag: {color="#ffb73b" border-width=4 label="This guide"}
+depth 1: {shape="circle" color="#6eea9a" label="Depth 1"}
+style mytag: {color="#ffb73b" border-width=4 label="mytag"}
 ~~~

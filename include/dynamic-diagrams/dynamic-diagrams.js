@@ -43,7 +43,8 @@
       initialTicks: 75,
       dragAlpha: 0.25,
       releaseAlpha: 0.2,
-      moveThresholdPx: 1
+      maxRenderRate: 30,
+      renderPause: 16
     },
     viewport: {
       wheelFactor: 1.06,
@@ -378,20 +379,23 @@
         enableDrag(graph) {
           const cells = new Map(graph.getNodes().map(cell => [cell.id, cell]));
           let dragged;
-          update = solver => graph.batchUpdate("layout", () => {
-            const settled = solver.getAlpha() < network.alphaMin;
-            const threshold = settled ? 0 : network.moveThresholdPx / graph.zoom();
-            solver.forEachNode(({ id, x, y }) => {
-              if (id === dragged) return;
-              const cell = cells.get(id);
-              const { width, height } = cell.size();
-              const previous = cell.position();
-              const left = x * stretch.x - width / 2;
-              const top = y * stretch.y - height / 2;
-              const distance = Math.hypot(left - previous.x, top - previous.y);
-              if (distance > 0 && distance >= threshold) cell.position(left, top);
+          let nextRender = 0;
+          update = solver => {
+            const start = performance.now();
+            if (start < nextRender && solver.getAlpha() >= network.alphaMin) return;
+            graph.batchUpdate("layout", () => {
+              solver.forEachNode(({ id, x, y }) => {
+                if (id === dragged) return;
+                const cell = cells.get(id);
+                const { width, height } = cell.size();
+                const previous = cell.position();
+                const left = x * stretch.x - width / 2;
+                const top = y * stretch.y - height / 2;
+                if (left !== previous.x || top !== previous.y) cell.position(left, top);
+              });
             });
-          });
+            nextRender = Math.max(start + 1000 / network.maxRenderRate, performance.now() + network.renderPause);
+          };
           graph.on("node:moving", ({ node }) => {
             dragged = node.id;
             const { x, y } = node.getBBox().getCenter();
