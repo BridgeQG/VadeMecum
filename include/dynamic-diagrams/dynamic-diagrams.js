@@ -374,25 +374,32 @@
       return {
         positions,
         routes,
-        enableDrag(graph, pauseHighlight) {
-          const cells = new Map(graph.getNodes().map(cell => [cell.id, cell]));
+        enableDrag(graph) {
+          const cells = new Map(graph.getNodes().map(cell => [cell.id, {
+            cell,
+            view: graph.findViewByCell(cell),
+            edges: graph.getConnectedEdges(cell).map(edge => graph.findViewByCell(edge))
+          }]));
           let dragged;
+          // Move every node before redrawing each affected arrow once.
           update = solver => {
-            graph.batchUpdate("layout", () => {
-              solver.forEachNode(({ id, x, y }) => {
-                if (id === dragged) return;
-                const cell = cells.get(id);
-                const { width, height } = cell.size();
-                const previous = cell.position();
-                const left = x * stretch.x - width / 2;
-                const top = y * stretch.y - height / 2;
-                if (left !== previous.x || top !== previous.y) cell.position(left, top);
-              });
+            const changedEdges = new Set();
+            solver.forEachNode(({ id, x, y }) => {
+              if (id === dragged) return;
+              const { cell, view, edges } = cells.get(id);
+              const { width, height } = cell.size();
+              const previous = cell.position();
+              const left = x * stretch.x - width / 2;
+              const top = y * stretch.y - height / 2;
+              if (left === previous.x && top === previous.y) return;
+
+              cell.position(left, top, { silent: true });
+              view.translate();
+              for (const edge of edges) changedEdges.add(edge);
             });
-            if (!dragged && solver.getAlpha() < network.alphaMin) pauseHighlight(false);
+            for (const edge of changedEdges) edge.update();
           };
           graph.on("node:moving", ({ node }) => {
-            if (!dragged) pauseHighlight(true);
             dragged = node.id;
             const { x, y } = node.getBBox().getCenter();
             layout.setFixedPosition(dragged, [x / stretch.x, y / stretch.y]);
@@ -416,7 +423,6 @@
   // Highlights connections or legend groups and opens links on click
   function focusConnections(graph, viewport, links, mode, groups = []) {
     let pinned;
-    let paused = false;
     let highlighted = [];
 
     function highlight(cells) {
@@ -427,7 +433,6 @@
     }
 
     function focus(node) {
-      if (paused) return;
       if (!node) return highlight([]);
       const edges = graph.getConnectedEdges(node, { incoming: mode !== "outgoing", outgoing: mode !== "incoming" });
       const cells = new Set([node]);
@@ -441,9 +446,7 @@
 
     for (const { item, nodeIds } of groups) {
       const cells = nodeIds.map(id => graph.getCellById(id));
-      const show = () => {
-        if (!paused) highlight(cells);
-      };
+      const show = () => highlight(cells);
       item.addEventListener("pointerenter", show);
       item.addEventListener("focus", show);
       item.addEventListener("pointerleave", () => {
@@ -471,12 +474,6 @@
       pinned = undefined;
       focus();
     });
-
-    return value => {
-      paused = value;
-      if (paused) highlight([]);
-      else focus(pinned);
-    };
   }
 
   // Adds zoom, reset, and fullscreen controls to the shared viewport
@@ -574,8 +571,8 @@
       return label;
     });
     fitNodeLabels(nodeLabels);
-    const pauseHighlight = focusConnections(graph, viewport, links, config.highlight, legend?.groups);
-    if (enableDrag) enableDrag(graph, pauseHighlight);
+    focusConnections(graph, viewport, links, config.highlight, legend?.groups);
+    if (enableDrag) enableDrag(graph);
     addViewportControls(container, viewport, graph);
   }
 
