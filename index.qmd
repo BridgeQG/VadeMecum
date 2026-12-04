@@ -11,7 +11,7 @@ height: 640
 show-legend: true
 depth 1: {shape="circle" color="#f5a6b0" label="First level topic"}
 depth 2: {shape="circle" color="#a9d0ff" label="Second level topic"}
-style authors-unassigned: {border-color="#ff0036" border-width=12 label="Authors unassigned"}
-style work-in-progress: {border-color="#0075ff" border-width=12 label="Work in progress"}
-style written: {border-color="#00bf24" border-width=12 label="Written"}
+style authors-unassigned: {border-color="#ff0036" border-width=10 label="Authors unassigned"}
+style work-in-progress: {border-color="#0075ff" border-width=10 label="Work in progress"}
+style written: {border-color="#00bf24" border-width=10 label="Written"}
 ~~~
