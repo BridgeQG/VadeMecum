@@ -34,9 +34,10 @@ Give a diagram an ID, as in `~~~ {#procedure .dynamic-diagram}`, to link to it f
 
 ## Node Options
 
-When writing nodes yourself, put attributes in braces after a node name, on either end of an arrow or on a line of its own. Separate multiple attributes with spaces, as in `{shape="ellipse" color="#7aa6da"}`. For example, `Measurements {shape="box"}` adds a node with no arrows. The same name refers to the same node throughout the block. When you set an attribute more than once, its last value is used and the other attributes keep their values.
+When writing nodes yourself, put attributes in braces after a node name, on either end of an arrow or on a line of its own. Separate multiple attributes with spaces, as in `{shape="ellipse" color="#7aa6da"}`. For example, `Measurements {shape="rectangle"}` adds a node with no arrows. The same name refers to the same node throughout the block. When you set an attribute more than once, its last value is used and the other attributes keep their values.
 
-- `shape` accepts `box` (a rounded rectangle), `circle`, `ellipse`, or `diamond`. Nodes you write use `box` by default, and folder maps use `circle`.
+- `shape` accepts `circle`, `rectangle`, `square`, `ellipse`, or `diamond`. Rectangles and squares have rounded corners by default. Nodes you write use `rectangle` by default, and folder maps use `circle`.
+- `corner-radius` controls how rounded rectangles and squares are. Use a number from `0` to `5`. Each unit adds 10% of the shorter side to the radius, so `0` gives sharp corners and `5` gives maximum rounding. The default is `1`. For example, `{shape="square" corner-radius=2.5}` gives a radius of one quarter of the side.
 - `color` sets the fill. Automatic fills blend the site's link color or the map's depth color with the page background. An explicit fill, such as `color="#7aa6da"`, stays the same when the page theme changes. Use a three- or six-digit hex color in quotes.
 - `border-color` overrides the border shade derived from the fill. Use the same hex format as for `color`. The text also takes its color from the fill.
 - `border-width` sets the outline width in pixels (default `1.5`). Use `border-width="0"` to hide the outline.
@@ -88,6 +89,8 @@ Procedure --> Results
 
 With `layout: network`, set `source` to a folder path relative to the Quarto project. For example, `source: doc` maps the `.qmd` articles under `doc/`. The map draws arrows from the links between articles in that folder. Each node shows the article's title from its YAML header, or the file name without `.qmd` when the article has no title. Click a node to open its article.
 
+For a crowded network, increase `spacing` above its default of `1`. For example, `spacing: 1.4` increases the collision spacing and the gap the layout aims for between linked nodes by 40%. The final gaps depend on how the forces balance. When the map opens, the layout compares its proportions with the canvas and spreads the nodes horizontally or vertically to make better use of the available space.
+
 Nodes are colored by folder depth. Depth 1 contains the articles directly inside the selected folder, and depth 2 contains the articles one subfolder down.
 
 When nodes are sized by their links, each depth gets its own size range. Shallower nodes get the larger sizes. Within a depth, higher link counts make a node larger, with the first few links having the most effect. With `size: net`, a node with equal incoming and outgoing counts gets the middle of its depth's area range. More incoming than outgoing links make it larger, and more outgoing than incoming links make it smaller. Use `size: uniform` to give nodes of the same shape the same size at every depth.
@@ -98,14 +101,16 @@ Use selection rules to style groups of nodes. Start with `depth N:` followed by 
 
 ```yaml
 ---
-title: 'How to create dynamic diagrams'
+title: 'How to make dynamic diagrams'
 diagram: mytag
 ---
 ```
 
-Add `style NAME:` to the map block, using the same name as in the article header and putting the attributes in braces. Both kinds of rule accept `shape`, `color`, `border-color`, and `border-width`. Names can contain letters, digits, underscores, and hyphens. Start the name with a letter, digit, or underscore.
+Add `style NAME:` to the map block, using the same name as in the article header and putting the attributes in braces. Both kinds of rule accept `shape`, `corner-radius`, `color`, `border-color`, and `border-width`. Names can contain letters, digits, underscores, and hyphens. Start the name with a letter, digit, or underscore.
 
 The map applies the depth rule first, then replaces any properties set by the named style. If a map has no rule for the article’s style name, the node keeps its depth styling.
+
+Add `show-legend: true` to show legend entries for rules that are used in a folder map and have a `label="…"` attribute. For example, you can label the named styles and leave the depth rules unlabeled to show only those styles in the legend. Hover over a legend entry or focus it with the keyboard to highlight its nodes. By default, the map hides the legend.
 
 The map below sizes nodes by incoming links and uses green circles for the articles directly inside `doc/Examples`. The `mytag` style changes this page’s node to amber while keeping its circle shape.
 
@@ -115,8 +120,9 @@ layout: network
 source: doc/Examples
 size: incoming
 highlight: incoming
-depth 1: {shape="circle" color="#6eea9a"}
-style mytag: {color="#ffb73b" border-width=4}
+show-legend: true
+depth 1: {shape="circle" color="#6eea9a" label="Depth 1"}
+style mytag: {color="#ffb73b" border-width=4 label="mytag"}
 ~~~
 ```
 
@@ -125,6 +131,7 @@ layout: network
 source: doc/Examples
 size: incoming
 highlight: incoming
-depth 1: {shape="circle" color="#6eea9a"}
-style mytag: {color="#ffb73b" border-width=4}
+show-legend: true
+depth 1: {shape="circle" color="#6eea9a" label="Depth 1"}
+style mytag: {color="#ffb73b" border-width=4 label="mytag"}
 ~~~
