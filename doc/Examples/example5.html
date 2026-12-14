@@ -1275,6 +1275,12 @@ window.Quarto = {
  <span class="menu-text">How to make dynamic diagrams</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/Examples/example6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How to look up references and sources</span></a>
+  </div>
+</li>
       </ul>
   </li>
       </ul>
@@ -2046,7 +2052,7 @@ window.Quarto = {
   }
 })();
 </script>
-<script type="application/json" id="dynamic-diagram-data">[{"edges":[{"from":"1","to":"2"},{"from":"2","label":"$\\chi^2 \u003c 1$","math":true,"to":"3"},{"from":"2","label":"$\\chi^2 \\ge 1$","math":true,"to":"4"}],"nodes":[{"id":"1","label":"Collect data"},{"color":"#69adff","id":"2","label":"Check $\\chi^2$","math":true,"shape":"ellipse"},{"id":"3","label":"Analyze results"},{"id":"4","label":"Review measurements"}]},{"edges":[{"from":"1","to":"2"},{"from":"1","to":"3"},{"from":"2","to":"3"}],"nodes":[{"id":"1","label":"Measurements"},{"id":"2","label":"Procedure","url":"#procedure"},{"id":"3","label":"Results"}]},{"edges":[{"from":"doc/Examples/example0.html","to":"doc/Examples/example1.html"},{"from":"doc/Examples/example0.html","to":"doc/Examples/example2.html"},{"from":"doc/Examples/example1.html","to":"doc/Examples/example2.html"},{"from":"doc/Examples/example2.html","to":"doc/Examples/example1.html"},{"from":"doc/Examples/example3.html","to":"doc/Examples/example1.html"},{"from":"doc/Examples/example4.html","to":"doc/Examples/example1.html"},{"from":"doc/Examples/example5.html","to":"doc/Examples/example1.html"}],"nodes":[{"depth":1,"id":"doc/Examples/example0.html","label":"How to use this template","url":"../../doc/Examples/example0.html"},{"depth":1,"id":"doc/Examples/example1.html","label":"How to write in Quarto Markdown","url":"../../doc/Examples/example1.html"},{"depth":1,"id":"doc/Examples/example2.html","label":"How to use LaTeX syntax","url":"../../doc/Examples/example2.html"},{"depth":1,"id":"doc/Examples/example3.html","label":"How to make dynamic tables","url":"../../doc/Examples/example3.html"},{"depth":1,"id":"doc/Examples/example4.html","label":"How to make dynamic plots","url":"../../doc/Examples/example4.html"},{"depth":1,"id":"doc/Examples/example5.html","label":"How to make dynamic diagrams","style":"mytag","url":"../../doc/Examples/example5.html"}]}]</script>
+<script type="application/json" id="dynamic-diagram-data">[{"edges":[{"from":"1","to":"2"},{"from":"2","label":"$\\chi^2 \u003c 1$","math":true,"to":"3"},{"from":"2","label":"$\\chi^2 \\ge 1$","math":true,"to":"4"}],"nodes":[{"id":"1","label":"Collect data"},{"color":"#69adff","id":"2","label":"Check $\\chi^2$","math":true,"shape":"ellipse"},{"id":"3","label":"Analyze results"},{"id":"4","label":"Review measurements"}]},{"edges":[{"from":"1","to":"2"},{"from":"1","to":"3"},{"from":"2","to":"3"}],"nodes":[{"id":"1","label":"Measurements"},{"id":"2","label":"Procedure","url":"#procedure"},{"id":"3","label":"Results"}]},{"edges":[{"from":"doc/Examples/example0.html","to":"doc/Examples/example1.html"},{"from":"doc/Examples/example0.html","to":"doc/Examples/example2.html"},{"from":"doc/Examples/example1.html","to":"doc/Examples/example2.html"},{"from":"doc/Examples/example2.html","to":"doc/Examples/example1.html"},{"from":"doc/Examples/example3.html","to":"doc/Examples/example1.html"},{"from":"doc/Examples/example3.html","to":"doc/Examples/example4.html"},{"from":"doc/Examples/example3.html","to":"doc/Examples/example6.html"},{"from":"doc/Examples/example4.html","to":"doc/Examples/example1.html"},{"from":"doc/Examples/example4.html","to":"doc/Examples/example3.html"},{"from":"doc/Examples/example5.html","to":"doc/Examples/example1.html"},{"from":"doc/Examples/example6.html","to":"doc/Examples/example3.html"}],"nodes":[{"depth":1,"id":"doc/Examples/example0.html","label":"How to use this template","url":"../../doc/Examples/example0.html"},{"depth":1,"id":"doc/Examples/example1.html","label":"How to write in Quarto Markdown","url":"../../doc/Examples/example1.html"},{"depth":1,"id":"doc/Examples/example2.html","label":"How to use LaTeX syntax","url":"../../doc/Examples/example2.html"},{"depth":1,"id":"doc/Examples/example3.html","label":"How to make dynamic tables","url":"../../doc/Examples/example3.html"},{"depth":1,"id":"doc/Examples/example4.html","label":"How to make dynamic plots","url":"../../doc/Examples/example4.html"},{"depth":1,"id":"doc/Examples/example5.html","label":"How to make dynamic diagrams","style":"mytag","url":"../../doc/Examples/example5.html"},{"depth":1,"id":"doc/Examples/example6.html","label":"How to look up references and sources","url":"../../doc/Examples/example6.html"}]}]</script>
 <script src="https://cdn.jsdelivr.net/npm/@antv/x6@3.1.5/dist/x6.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@antv/layout@2.0.0/dist/index.min.js"></script>
 <script>
@@ -2235,15 +2241,19 @@ window.Quarto = {
     if (!labeledEdges.length) return;
     const measure = document.createElement("div");
     measure.className = "dynamic-diagram-measure";
-    container.append(measure);
-    const padding = 2 * DEFAULTS.edge.labelPadding;
     for (const edge of labeledEdges) {
       const label = labelElement(edge, math);
       label.classList.add("dynamic-diagram-edge-label");
       if (label.childNodes.length === 1 && label.firstChild.localName === "math") {
         label.style.display = "grid";
       }
-      measure.replaceChildren(label);
+      measure.append(label);
+    }
+    container.append(measure);
+
+    const padding = 2 * DEFAULTS.edge.labelPadding;
+    for (const [index, edge] of labeledEdges.entries()) {
+      const label = measure.children[index];
       const { width, height } = label.getBoundingClientRect();
       edge.labelView = { label, width: Math.ceil(width) + padding, height: Math.ceil(height) + padding };
     }

@@ -8,6 +8,52 @@ window.readThemeColors = () => {
   };
 };
 
+// Validates math expressions before JavaScript compiles them.
+window.MathExpressions = (() => {
+  const math = Object.fromEntries(Object.getOwnPropertyNames(Math)
+    .filter((name) => name !== "random" && ["number", "function"].includes(typeof Math[name]))
+    .map((name) => [name, Math[name]]));
+  Object.assign(math, { pi: Math.PI, e: Math.E, ln: Math.log });
+  const mathNames = Object.keys(math);
+  const mathScope = new Set(mathNames);
+  const bindMath = `const { ${mathNames.join(", ")} } = $math;`;
+  const token = /(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?|[A-Za-z_]\w*|\s+|[+\-*/(),]/y;
+
+  function check(source, scope) {
+    if (/\/\/|\/\*|\+\+|--/.test(source)) throw new Error(`Invalid operator in "${source}"`);
+
+    const names = new Set();
+    token.lastIndex = 0;
+    while (token.lastIndex < source.length) {
+      const start = token.lastIndex;
+      const match = token.exec(source);
+      if (!match) throw new Error(`Invalid token at column ${start + 1} in "${source}"`);
+      const [word] = match;
+      if (/^[A-Za-z_]/.test(word)) {
+        if (!scope.has(word)) throw new Error(`Unknown or disallowed name "${word}" in "${source}"`);
+        names.add(word);
+      }
+    }
+    return names;
+  }
+
+  function compile(args, body) {
+    const factory = new Function("$math", `"use strict";\n${bindMath}\nreturn (${args.join(", ")}) => {\n${body}\n};`);
+    return factory(math);
+  }
+
+  function createScope(inputs = []) {
+    const scope = new Set(mathScope);
+    for (const name of inputs) {
+      if (scope.has(name)) throw new Error(`Duplicate or reserved input name "${name}"`);
+      scope.add(name);
+    }
+    return scope;
+  }
+
+  return { check, compile, createScope };
+})();
+
 // Renders and caches math for tables, plots, and diagrams.
 window.MathRenderer = window.MathRenderer || {
   cache: new Map(),
@@ -19,6 +65,17 @@ window.MathRenderer = window.MathRenderer || {
     return String(str)
       .replace(/(^|[^\\])\$\$([\s\S]+?)\$\$/g, "$1\\[$2\\]")
       .replace(/(^|[^\\])\$([^$\n]+?)\$/g, "$1\\($2\\)");
+  },
+
+  hasMath(str) {
+    return /\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]/.test(this.normalize(str));
+  },
+
+  renderText(element, str) {
+    const html = this.cache.get(this.normalize(str));
+    if (html === undefined) element.textContent = str;
+    else element.innerHTML = html;
+    return element;
   },
 
   waitForEngine() {
@@ -63,10 +120,7 @@ window.MathRenderer = window.MathRenderer || {
     if (uncached.length === 0) return;
 
     const engine = await this.waitForEngine();
-    if (engine === "none") {
-      uncached.forEach((s) => this.cache.set(s, s));
-      return;
-    }
+    if (engine === "none") return;
 
     const sandbox = document.createElement("div");
     sandbox.style.cssText = "position:absolute;left:-9999px;top:-9999px;visibility:hidden;pointer-events:none;";

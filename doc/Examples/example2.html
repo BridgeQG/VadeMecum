@@ -1145,6 +1145,12 @@ window.Quarto = {
  <span class="menu-text">How to make dynamic diagrams</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../doc/Examples/example6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How to look up references and sources</span></a>
+  </div>
+</li>
       </ul>
   </li>
       </ul>
@@ -1190,81 +1196,134 @@ window.Quarto = {
 </header>
 
 
-<p>In the scientific community, it is very common to have texts, equations, and full documents already written in LaTeX. This implies that one needs to translate such content to the Quarto Markdown syntax explained in the <a href="../../doc/Examples/example1.html">previous guide</a>. However, this template allows for the use of some simple LaTeX syntax (in combination with native syntax), which is converted on the fly to the correct Quarto Markdown format. Start the page with the same <a href="../../doc/Examples/example1.html#sec-page-metadata">YAML header</a> you would use for any other Quarto page. This document serves as both a guide and a test file for the translation rules. It is written using the supported LaTeX commands to explain exactly how the transformation works.</p>
-<div class="callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Warning
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>The compatibility is implemented as a simple text replacer and not a full LaTeX compiler. This means that any LaTeX environment or command that is not explicitly demonstrated on this page is not supported and will not be automatically replaced. For those unsupported elements, native Quarto Markdown syntax must be used.</p>
-</div>
-</div>
+<p>Scientific articles and notes are often written in LaTeX. In this template, text from a LaTeX document can be used alongside Markdown in the same <code>.qmd</code> file. Start with the <a href="../../doc/Examples/example1.html#sec-page-metadata">YAML header</a> described in the previous guide, then paste the contents of the LaTeX document body below it.</p>
+<p>Pandoc reads the LaTeX it recognizes, and Quarto renders it together with the Markdown on the page. The examples below show some common uses, including how LaTeX labels become Quarto cross-references.</p>
 <section id="sections-and-subsections" class="level1">
 <h1>Sections and Subsections</h1>
-<p>When structuring a document using standard LaTeX sectioning, the script will translate those commands into Markdown headers. For example, typing <code>\section{Sections and Subsections}</code> generates a main section header. Similarly, using the <code>\subsection{This is a subsection}</code> command produces a secondary heading, and <code>\subsubsection{This is a sub-subsection}</code> creates a tertiary heading.</p>
+<p>Section headings are written with <code>\section{...}</code>. A second level is created with <code>\subsection{...}</code>, and a third with <code>\subsubsection{...}</code>.</p>
 <section id="this-is-a-subsection" class="level2">
 <h2 class="anchored" data-anchor-id="this-is-a-subsection">This is a subsection</h2>
 <section id="this-is-a-sub-subsection" class="level3">
 <h3 class="anchored" data-anchor-id="this-is-a-sub-subsection">This is a sub-subsection</h3>
-<p>Because the script converts this directly into native Markdown, the system automatically generates a reference identifier for it based on the heading’s name (lowercase, using hyphens instead of spaces). This allows you to easily link back to the translated section using standard Markdown linking, such as typing <code>[this section](#sections-and-subsections)</code> to navigate back to <a href="#sections-and-subsections">this section</a>.</p>
+<p>A heading can be linked by its identifier. For example, <code>[this section](#sections-and-subsections)</code> links to <a href="#sections-and-subsections">this section</a>. To give a heading a specific identifier, place a <code>\label{...}</code> after it. The heading below can be linked with <code>[Figures and Tables](#sec-labeled-content)</code>, which takes you to <a href="#sec-labeled-content">Figures and Tables</a>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode latex code-with-copy"><code class="sourceCode latex"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">\section</span>{Figures and Tables}</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">\label</span>{<span class="ex">labeled-content</span>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 </section>
 </section>
 <section id="mathematical-equations" class="level1">
 <h1>Mathematical Equations</h1>
-<p>The native Quarto Markdown syntax for inline and unnumbered formulas (using single and double <code>$</code> symbols) is the exact same as in LaTeX, so no translation is needed. For numbered equations produced by the <code>equation</code> environment, the script finds the block, extracts the math, and converts it into the native Quarto syntax. To ensure the script correctly translates the reference into Quarto’s rigid cross-referencing system, the label must begin with either the standard LaTeX <code>eq:</code> or Quarto’s <code>eq-</code> prefix:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode latex code-with-copy"><code class="sourceCode latex"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">\begin</span>{<span class="ex">equation</span>}</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ss">  x=</span><span class="sc">\frac</span><span class="ss">{-b</span><span class="sc">\pm</span><span class="ss"> </span><span class="sc">\sqrt</span><span class="ss">{b^2-4ac}}{2a} </span><span class="sc">\,</span><span class="ss">,</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ss">  </span><span class="sc">\label</span><span class="ss">{eq:secondorder_latex}</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="kw">\end</span>{<span class="ex">equation</span>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Once processed, the equation is displayed and numbered automatically:</p>
-<p><span id="eq-secondorder_latex"><span class="math display">\[
-x=\frac{-b\pm \sqrt{b^2-4ac}}{2a} \,,
-\tag{1}\]</span></span></p>
-<p>Thanks to this automated translation, the equation can now be referenced anywhere using the standard LaTeX <code>\ref{eq:secondorder_latex}</code> to output just the number, or <code>\eqref{eq:secondorder_latex}</code> to automatically wrap the number in parentheses, like it has been done for Eq. (<a href="#eq-secondorder_latex" class="quarto-xref">1</a>).</p>
-<p>Beyond the standard <code>equation</code> environment, the translation script also supports automatic translation of <code>align</code>, <code>gather</code>, and <code>split</code> environments. For example,</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode latex code-with-copy"><code class="sourceCode latex"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">\begin</span>{<span class="ex">align</span>}</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ss">  A &amp;= B + C </span><span class="sc">\label</span><span class="ss">{eq:systems_latex_1} </span><span class="sc">\\</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ss">  X &amp;= Y - Z </span><span class="sc">\label</span><span class="ss">{eq:systems_latex_2}</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="kw">\end</span>{<span class="ex">align</span>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>will automatically render as an aligned block:</p>
-<p><span id="eq-systems_latex_1"><span class="math display">\[
-\begin{aligned}
-A &amp;= B + C  \\
+<p>Inline formulas can be enclosed in single <code>$</code> symbols, and display formulas in double <code>$$</code> symbols. A LaTeX <code>equation</code> environment can also be pasted directly into the page. As in LaTeX, a <code>\label{...}</code> gives the equation a name for use in references.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode latex code-with-copy"><code class="sourceCode latex"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">\begin</span>{<span class="ex">equation</span>}</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ss">  x=</span><span class="sc">\frac</span><span class="ss">{-b</span><span class="sc">\pm</span><span class="ss"> </span><span class="sc">\sqrt</span><span class="ss">{b^2-4ac}}{2a} </span><span class="sc">\,</span><span class="ss">,</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ss">  </span><span class="sc">\label</span><span class="ss">{eq:secondorder_latex}</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="kw">\end</span>{<span class="ex">equation</span>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><span id="eq-secondorder_latex"><span class="math display">\[\begin{equation}
+  x=\frac{-b\pm \sqrt{b^2-4ac}}{2a} \,,
+  
+\end{equation} \tag{1}\]</span></span></p>
+<p>The equation can be referenced with <code>\ref{eq:secondorder_latex}</code> to display its number, or with <code>\eqref{eq:secondorder_latex}</code> to display the number in parentheses, as in Eq. (<a href="#eq-secondorder_latex" class="quarto-xref">1</a>). In Markdown, the same equation can be referenced with <code>@eq-secondorder_latex</code>.</p>
+<p>For multi-line formulas, environments such as <code>align</code> and <code>gather</code> keep their usual layout. Quarto assigns one number to the whole block and uses the first label if there are several.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode latex code-with-copy"><code class="sourceCode latex"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">\begin</span>{<span class="ex">align</span>}</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ss">  A &amp;= B + C </span><span class="sc">\label</span><span class="ss">{eq:systems_latex_1} </span><span class="sc">\\</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="ss">  X &amp;= Y - Z</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="kw">\end</span>{<span class="ex">align</span>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><span id="eq-systems_latex_1"><span class="math display">\[\begin{align}
+  A &amp;= B + C  \\
   X &amp;= Y - Z
-\end{aligned}
-\tag{2}\]</span></span></p>
-<p>However, to ensure compatibility with Quarto’s cross-referencing engine, these environments are translated into Quarto’s inner environments (<code>aligned</code>, <code>gathered</code>, and <code>split</code>) wrapped inside a single display math block with a single label (<code>$$...$$ {#eq-ref}</code>). This means that the whole block can only have a single shared label (the first one), which can then be used for referencing, such as in Eq. (<a href="#eq-systems_latex_1" class="quarto-xref">2</a>).</p>
+\end{align} \tag{2}\]</span></span></p>
+<p>Both lines are referenced together by <code>\eqref{eq:systems_latex_1}</code>, which renders as (<a href="#eq-systems_latex_1" class="quarto-xref">2</a>). Use separate equation blocks for rows that need their own numbers.</p>
 </section>
 <section id="text-formatting" class="level1">
 <h1>Text Formatting</h1>
-<p>Standard LaTeX text formatting commands are fully supported. If text is wrapped in the <code>\textit{italic}</code> command, it will be rendered as <em>italic</em>. Likewise, using the <code>\textbf{bold}</code> command ensures the text is rendered as <strong>bold</strong>. Behind the scenes, the script simply replaces these LaTeX tags with the single (<code>*</code>) and double (<code>**</code>) asterisks used in Markdown. Similarly, one can use the <code>\textcolor{red}{colored text}</code> command to produce <span style="color: red;">colored text</span>.</p>
+<p>LaTeX formatting and Markdown links can appear in the same paragraph. The following sentence uses nested LaTeX formatting and a Markdown link to a table.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>\textbf{The \textit{measured} value} appears in the <span class="co">[</span><span class="ot">table</span><span class="co">](#tbl-observations)</span>.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>The <em>measured</em> value</strong> appears in the <a href="#tbl-observations">table</a>. Typing <code>\textcolor{red}{colored text}</code> produces <span style="color: red">colored text</span>.</p>
 </section>
 <section id="links-and-citations" class="level1">
 <h1>Links and Citations</h1>
-<p>Hyperlinks created with the standard <code>href</code> command are easily converted. When the script sees a command like <code>\href{https://github.com/MKReyesH/ScientificWiki}{GitHub Repository}</code>, it rearranges the URL and the text into the correct Markdown format, rendering a clickable link (e.g.&nbsp;<a href="https://github.com/MKReyesH/ScientificWiki">GitHub Repository</a>).</p>
-<p>For bibliography management, the standard citation commands continue to function perfectly. A command like <code>\cite{ReyesHung:2023udr}</code> is directly converted, producing a formatted citation like <code>[@ReyesHung:2023udr]</code> in the text (e.g.&nbsp;<span class="citation" data-cites="ReyesHung:2023udr">[<a href="#ref-ReyesHung:2023udr" role="doc-biblioref">Reye23</a>]</span>). If multiple papers are cited inside the exact same command, such as <code>\cite{ReyesHung:2023udr, AnotherCitation}</code>, the script will properly separate them and display a combined citation.</p>
+<p>A LaTeX hyperlink takes the URL in the first argument and the link text in the second. For example, <code>\href{https://github.com/MKReyesH/ScientificWiki}{GitHub Repository}</code> links to the <a href="https://github.com/MKReyesH/ScientificWiki">GitHub Repository</a>.</p>
+<p>To cite a work from the page bibliography, write <code>\cite{ReyesHung:2023udr}</code>, which renders as <span class="citation" data-cites="ReyesHung:2023udr">[<a href="#ref-ReyesHung:2023udr" role="doc-biblioref">1</a>]</span>. Separate multiple keys with commas inside the braces.</p>
 </section>
-<section id="lists-figures-tables-footnotes-and-everything-else" class="level1">
-<h1>Lists, Figures, Tables, Footnotes and Everything Else</h1>
-<p>Inserting footnotes, lists, figures, and tables in LaTeX usually requires the use of much more complicated syntax than doing it directly in Markdown. Translating these elements using a simple script is incredibly fragile due to decoupled structures, nested elements, and the possible mixing of different environments.</p>
-<p>Therefore, these elements (and in general, any other LaTeX syntax not explicitly mentioned on this page) are not supported for automatic translation. If the script encounters them, they will likely be broken or removed from the final webpage. If any of these elements are needed for your document, please use the much easier, native Quarto Markdown syntax, as shown in the <a href="../../doc/Examples/example1.html">Quarto Markdown Guide</a>.</p>
+<section id="lists-and-footnotes" class="level1">
+<h1>Lists and Footnotes</h1>
+<p>Bulleted lists can be written with <code>itemize</code> and <code>\item</code>. A list may contain another list, and a footnote can be written inline with <code>\footnote{...}</code>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode latex code-with-copy"><code class="sourceCode latex"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">\begin</span>{<span class="ex">itemize</span>}</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">\item</span> Record the measurement.</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    <span class="kw">\begin</span>{<span class="ex">itemize</span>}</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>      <span class="fu">\item</span> Include the unit.</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">\end</span>{<span class="ex">itemize</span>}</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">\item</span> Keep a note about the source.<span class="fu">\footnote</span>{This footnote was written in LaTeX.}</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="kw">\end</span>{<span class="ex">itemize</span>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li><p>Record the measurement.</p>
+<ul>
+<li><p>Include the unit.</p></li>
+</ul></li>
+<li><p>Keep a note about the source.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p></li>
+</ul>
+</section>
+<section id="sec-labeled-content" class="level1">
+<h1>Figures and Tables</h1>
+<p>A figure or table can be referenced by placing <code>\label{...}</code> after its caption. The label can be a plain name, such as <code>frog</code>, or include a prefix, such as <code>tab:observations</code>. The filter uses the type of the labeled object to create the Quarto reference. For example, <code>\ref{frog}</code> and <code>\ref{tab:observations}</code> link to Fig. <a href="#fig-frog" class="quarto-xref">1</a> and Table <a href="#tbl-observations" class="quarto-xref">1</a>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode latex code-with-copy"><code class="sourceCode latex"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">\begin</span>{<span class="ex">figure</span>}</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">\centering</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="bu">\includegraphics</span>[width=4cm]{<span class="ex">../../img/Examples/frog.jpg</span>}</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="fu">\caption</span>{Frog.}</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="kw">\label</span>{<span class="ex">frog</span>}</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="kw">\end</span>{<span class="ex">figure</span>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="fig-frog" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-frog-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../../img/Examples/frog.jpg" class="img-fluid figure-img" style="width:4cm">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-frog-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Frog.
+</figcaption>
+</figure>
+</div>
+<div id="tbl-observations" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-observations-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Example observations.
+</figcaption>
+<div aria-describedby="tbl-observations-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Group</td>
+<td style="text-align: center;">Count</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">A</td>
+<td style="text-align: center;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">B</td>
+<td style="text-align: center;">3</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
 
 
 
 
 </section>
+
 
 <div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body" role="list">
 <div id="ref-ReyesHung:2023udr" class="csl-entry" role="listitem">
-[<strong>Reye23</strong>] Reyes Hung M A 2023 <em><a href="https://arxiv.org/abs/2307.03462"><span class="nocase">Exploration of possible signals beyond special relativity using high-energy astroparticle physics</span></a></em>
+<div class="csl-left-margin">[1] </div><div class="csl-right-inline">Reyes Hung M A 2023 <em><a href="https://arxiv.org/abs/2307.03462"><span class="nocase">Exploration of possible signals beyond special relativity using high-energy astroparticle physics</span></a></em> PhD thesis (U. Zaragoza (main))</div>
 </div>
-</div></section></div></main> <!-- /main -->
+</div></section><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><h2 class="anchored quarto-appendix-heading">Footnotes</h2>
+
+<ol>
+<li id="fn1"><p>This footnote was written in LaTeX.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right

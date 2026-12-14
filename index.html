@@ -1240,6 +1240,12 @@ window.Quarto = {
  <span class="menu-text">How to make dynamic diagrams</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./doc/Examples/example6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How to look up references and sources</span></a>
+  </div>
+</li>
       </ul>
   </li>
       </ul>
@@ -1286,7 +1292,7 @@ window.Quarto = {
 
 
 <p>Map of Quantum Gravity topics and interrelations:</p>
-<div class="dynamic-diagram" data-diagram="{&quot;depthStyles&quot;:{&quot;1&quot;:{&quot;color&quot;:&quot;#9fdfad&quot;,&quot;label&quot;:&quot;First level topic&quot;,&quot;shape&quot;:&quot;square&quot;},&quot;2&quot;:{&quot;color&quot;:&quot;#a9d0ff&quot;,&quot;label&quot;:&quot;Second level topic&quot;,&quot;shape&quot;:&quot;circle&quot;}},&quot;graph&quot;:0,&quot;highlight&quot;:&quot;all&quot;,&quot;layout&quot;:&quot;network&quot;,&quot;namedStyles&quot;:{&quot;authors-unassigned&quot;:{&quot;border-color&quot;:&quot;#ff0036&quot;,&quot;border-width&quot;:10,&quot;label&quot;:&quot;Authors unassigned&quot;},&quot;work-in-progress&quot;:{&quot;border-color&quot;:&quot;#0075ff&quot;,&quot;border-width&quot;:10,&quot;label&quot;:&quot;Work in progress&quot;},&quot;written&quot;:{&quot;border-color&quot;:&quot;#00bf24&quot;,&quot;border-width&quot;:10,&quot;label&quot;:&quot;Written&quot;}},&quot;showLegend&quot;:true,&quot;size&quot;:&quot;outgoing&quot;,&quot;spacing&quot;:2.1}" style="height:640px">
+<div class="dynamic-diagram" style="height:640px" data-diagram="{&quot;depthStyles&quot;:{&quot;1&quot;:{&quot;color&quot;:&quot;#9fdfad&quot;,&quot;label&quot;:&quot;First level topic&quot;,&quot;shape&quot;:&quot;square&quot;},&quot;2&quot;:{&quot;color&quot;:&quot;#a9d0ff&quot;,&quot;label&quot;:&quot;Second level topic&quot;,&quot;shape&quot;:&quot;circle&quot;}},&quot;graph&quot;:0,&quot;highlight&quot;:&quot;all&quot;,&quot;layout&quot;:&quot;network&quot;,&quot;namedStyles&quot;:{&quot;authors-unassigned&quot;:{&quot;border-color&quot;:&quot;#ff0036&quot;,&quot;border-width&quot;:10,&quot;label&quot;:&quot;Authors unassigned&quot;},&quot;work-in-progress&quot;:{&quot;border-color&quot;:&quot;#0075ff&quot;,&quot;border-width&quot;:10,&quot;label&quot;:&quot;Work in progress&quot;},&quot;written&quot;:{&quot;border-color&quot;:&quot;#00bf24&quot;,&quot;border-width&quot;:10,&quot;label&quot;:&quot;Written&quot;}},&quot;showLegend&quot;:true,&quot;size&quot;:&quot;outgoing&quot;,&quot;spacing&quot;:2.1}">
 
 </div>
 
@@ -2105,15 +2111,19 @@ window.Quarto = {
     if (!labeledEdges.length) return;
     const measure = document.createElement("div");
     measure.className = "dynamic-diagram-measure";
-    container.append(measure);
-    const padding = 2 * DEFAULTS.edge.labelPadding;
     for (const edge of labeledEdges) {
       const label = labelElement(edge, math);
       label.classList.add("dynamic-diagram-edge-label");
       if (label.childNodes.length === 1 && label.firstChild.localName === "math") {
         label.style.display = "grid";
       }
-      measure.replaceChildren(label);
+      measure.append(label);
+    }
+    container.append(measure);
+
+    const padding = 2 * DEFAULTS.edge.labelPadding;
+    for (const [index, edge] of labeledEdges.entries()) {
+      const label = measure.children[index];
       const { width, height } = label.getBoundingClientRect();
       edge.labelView = { label, width: Math.ceil(width) + padding, height: Math.ceil(height) + padding };
     }
