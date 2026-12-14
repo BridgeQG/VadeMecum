@@ -1,0 +1,17 @@
+{
+  "000000": {
+    "main_id": "Fake Source",
+    "names": [
+      "My fake source"
+    ],
+    "url": "https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=",
+    "otype": "fake",
+    "object_type": "Fake Source",
+    "ra_deg": 100,
+    "dec_deg": 100,
+    "redshift": 1,
+    "distance": 1,
+    "distance_unit": "kpc",
+    "update_date": "2026-12-25"
+  }
+}

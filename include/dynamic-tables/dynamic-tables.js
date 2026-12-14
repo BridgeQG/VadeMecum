@@ -2,43 +2,131 @@
   if (window.__quartoDynamicTablesInit) return;
   window.__quartoDynamicTablesInit = true;
 
-  // Scales a numeric value and formats extreme magnitudes in exponential notation
-  function formatScaledNumber(val, factor = 1) {
-    if (val === null || val === undefined || val === "") return "";
-    const num = Number(val);
-    if (isNaN(num)) return String(val);
+  const LIST_DISPLAY_SEPARATOR = ", ";
 
-    const converted = num * factor;
-    const abs = Math.abs(converted);
-    return (abs > 0 && (abs < 1e-3 || abs >= 1e4))
-      ? converted.toExponential(2)
-      : Number(converted.toFixed(4)).toString();
+  // Selects scientific notation from the scaled magnitude before rounding.
+  function useScientific(number, [lower, upper]) {
+    const abs = Math.abs(number);
+    return abs > 0 && (abs < lower || abs >= upper);
   }
 
-  // Formats a scaled number as an inline LaTeX math string
-  function toLatexNumberString(val, factor = 1) {
-    if (val === null || val === undefined || val === "") return "";
-    if (isNaN(Number(val))) return String(val);
-    const formatted = formatScaledNumber(val, factor);
-    if (formatted.includes("e")) {
-      const [mantissa, exponent] = formatted.split("e");
-      return `$${mantissa} \\times 10^{${parseInt(exponent, 10)}}$`;
+  // Parses display placeholders once per template.
+  function compileDisplay(template, column) {
+    if (template === undefined) return;
+    const context = `col ${column.index}, display`;
+    const parts = [];
+    let offset = 0;
+    let needsNumber = false;
+    let hasParts = false;
+    let mantissaDigits;
+
+    for (const match of template.matchAll(/\{value([^{}]*)\}/g)) {
+      const options = /^(?:\.sci\.([me]))?(?:,(\d+))?$/.exec(match[1]);
+      if (!options) throw new Error(`${context}: invalid placeholder ${match[0]}`);
+      const [, component, precision] = options;
+      const digits = precision === undefined ? undefined : Number(precision);
+      if (digits > 100 || (component === "e" && digits !== undefined)) {
+        throw new Error(`${context}: invalid decimal precision in ${match[0]}`);
+      }
+      if (component === "m" && digits !== undefined) {
+        if (mantissaDigits !== undefined && mantissaDigits !== digits) {
+          throw new Error(`${context}: use one mantissa precision per template`);
+        }
+        mantissaDigits = digits;
+      }
+      hasParts ||= component !== undefined;
+      needsNumber ||= component !== undefined || digits !== undefined;
+      parts.push({ before: template.slice(offset, match.index), component, digits });
+      offset = match.index + match[0].length;
     }
-    return `$${formatted}$`;
+
+    if (!parts.length) throw new Error(`${context}: expected a {value} placeholder`);
+    if (column.markup && (parts.length !== 1 || needsNumber)) {
+      throw new Error(`${context}: inline Markdown requires one bare {value} placeholder`);
+    }
+    if (needsNumber && column.type !== "number") {
+      throw new Error(`${context}: numeric placeholders require a numeric column`);
+    }
+    return { parts, after: template.slice(offset), needsNumber, hasParts, mantissaDigits: mantissaDigits ?? 2 };
   }
 
-  // Builds a unified Bootstrap-styled select control for header filters and unit switchers
+  function formatValue(column, value, factor) {
+    if (value === null || value === undefined || value === "") return "";
+    const number = column.type === "number" ? Number(value) * factor : NaN;
+    const numeric = Number.isFinite(number);
+    const scientific = numeric && useScientific(number, column.decimalRange);
+    const display = column.display ?? (scientific ? column.scientificDisplay : column.decimalDisplay);
+    if (!numeric && (!display || display.needsNumber)) return String(value);
+
+    if (!display) return scientific ? number.toExponential(2) : String(Number(number.toFixed(4)));
+
+    const bare = numeric && factor !== 1 ? String(number) : String(value);
+    const [mantissa, exponent] = display.hasParts ? number.toExponential(display.mantissaDigits).split("e") : [];
+    return display.parts.map(({ before, component, digits }) => {
+      if (component === "m") return before + mantissa;
+      if (component === "e") return before + Number(exponent);
+      return before + (digits === undefined ? bare : number.toFixed(digits));
+    }).join("") + display.after;
+  }
+
+  function formatCellValue(column, value, factor = column.factor) {
+    return cellEntries(value).map(entry => formatValue(column, entry, factor)).filter(Boolean).join(LIST_DISPLAY_SEPARATOR);
+  }
+
+  // Formats entries while preserving their Quarto links and spans.
+  function formatRenderedCell(node, column) {
+    const entries = Array.from(node.children);
+    const { display, math } = column;
+    node.replaceChildren();
+    entries.forEach((entry, index) => {
+      if (display) {
+        entry.prepend(renderCellText(display.parts[0].before, math));
+        entry.append(renderCellText(display.after, math));
+      }
+      if (index > 0) node.append(LIST_DISPLAY_SEPARATOR);
+      node.append(entry);
+    });
+  }
+
+  function cellEntries(value) {
+    return Array.isArray(value) ? value : [value];
+  }
+
+  // Compares list entries in order using the column's type.
+  function sortLists(numeric) {
+    return (a, b, _aRow, _bRow, _column, direction) => {
+      if (!a.length) return b.length ? (direction === "asc" ? 1 : -1) : 0;
+      if (!b.length) return direction === "asc" ? -1 : 1;
+      for (let i = 0; i < Math.min(a.length, b.length); i++) {
+        const difference = numeric ? Number(a[i]) - Number(b[i])
+          : String(a[i]).localeCompare(String(b[i]));
+        if (difference) return difference;
+      }
+      return a.length - b.length;
+    };
+  }
+
+  function renderCellText(value, math) {
+    if (!math || !MathRenderer.hasMath(value)) return document.createTextNode(value);
+    return MathRenderer.renderText(document.createElement("span"), value);
+  }
+
+  function renderTitle(value) {
+    const label = document.createElement("span");
+    MathRenderer.renderText(label, value);
+    return label;
+  }
+
+  // Builds the select menu used for filters and unit switching.
   function createSelectMenu(options, onChange, selectedValue = "") {
     const select = document.createElement("select");
     select.className = "form-select form-select-sm tabulator-unified-select";
 
-    options.forEach(opt => {
+    options.forEach(({ label, value }) => {
       const optionEl = document.createElement("option");
-      const val = typeof opt === "object" ? opt.value : opt;
-      const lbl = typeof opt === "object" ? opt.label : opt;
-      optionEl.value = val;
-      optionEl.textContent = lbl;
-      if (String(val) === String(selectedValue)) optionEl.selected = true;
+      optionEl.value = value;
+      optionEl.textContent = label;
+      if (String(value) === String(selectedValue)) optionEl.selected = true;
       select.appendChild(optionEl);
     });
 
@@ -47,52 +135,54 @@
     return select;
   }
 
-  // Header controls composed with the column's display formatter.
   const ColumnFeatures = {
-    dropdown: (colDef, colCfg, ctx) => {
-      const rawValues = [...new Set(ctx.rows.map(row => row[colCfg.field]).filter(Boolean))];
+    filter: (colDef, colCfg, ctx) => {
       const options = [{ label: "All", value: "" }];
-      if (Array.isArray(colCfg.dropdown)) {
-        const accepted = colCfg.dropdown.map(choice => new Set(choice.values));
-        const valuesByCell = new Map(rawValues.map(value => [value, value.split(",").map(item => item.trim())]));
-        options.push(...colCfg.dropdown.map(({ label }, index) => ({ label, value: String(index) })));
+      if (Array.isArray(colCfg.filter)) {
+        const accepted = colCfg.filter.map(choice => new Set(choice.values));
+        options.push(...colCfg.filter.map(({ label }, index) => ({ label, value: String(index) })));
         colDef.headerFilterFunc = (selected, value) =>
-          selected === "" || (valuesByCell.get(value)?.some(item => accepted[selected].has(item)) ?? false);
+          selected === "" || cellEntries(value).some(item => accepted[selected].has(String(item)));
       } else {
-        options.push(...rawValues.sort().map(value => ({ label: value, value })));
+        const values = [...new Set(ctx.rows.flatMap(row => cellEntries(row[colCfg.field]))
+          .map(value => String(value ?? "")).filter(Boolean))].sort();
+        options.push(...values.map(value => ({ label: value, value })));
+        colDef.headerFilterFunc = (selected, value) =>
+          selected === "" || cellEntries(value).some(item => String(item) === selected);
       }
       colDef.headerFilter = (cell, onRendered, success) => createSelectMenu(options, success);
     },
 
     units: (colDef, colCfg, ctx) => {
-      if (!colCfg.units || !colCfg.map) return;
-
+      const options = colCfg.units.map(({ label }, index) => ({ label, value: index }));
       colDef.titleFormatter = () => {
         const wrap = document.createElement("div");
         wrap.className = "tabulator-title-wrap";
 
-        const label = document.createElement("span");
+        const label = renderTitle(colCfg.name);
         label.className = "fw-bold";
-        if (colCfg.isLatex) {
-          label.innerHTML = MathRenderer.get(colCfg.name);
-        } else {
-          label.textContent = colCfg.name;
-        }
         wrap.appendChild(label);
 
         const select = createSelectMenu(
-          colCfg.units,
-          async (val) => {
-            const factor = colCfg.map[val];
-            if (factor === undefined) return;
-            ctx.unitFactors[colCfg.index] = factor;
-
-            if (colCfg.isLatex) {
-              await MathRenderer.prepare(ctx.rows.map(r => ctx.formatValue(colCfg, r[colCfg.field])));
+          options,
+          async (selected) => {
+            const index = Number(selected);
+            const { factor } = colCfg.units[index];
+            if (colCfg.math) {
+              await MathRenderer.prepare(ctx.columnMath(colCfg, factor));
             }
-            ctx.table.redraw(true);
+            if (select.value !== selected) return;
+            colCfg.unitIndex = index;
+            colCfg.factor = factor;
+
+            const column = ctx.table.getColumn(colCfg.field);
+            for (const cell of column.getCells()) {
+              cell.getElement().replaceChildren(colDef.formatter(cell));
+            }
+            column.setWidth(true);
+            ctx.table.getRows("visible").forEach(row => row.normalizeHeight());
           },
-          colCfg.units[0]
+          colCfg.unitIndex
         );
 
         wrap.appendChild(select);
@@ -101,108 +191,87 @@
     }
   };
 
-  // Builds an object preview from the catalog record and names used in this table.
-  function sourcePreview(object, tableNames) {
-    const card = document.createElement("div");
-    card.className = "dynamic-table-source-card";
-    if (object.thumbnail) {
-      const header = document.createElement("figure");
-      const image = document.createElement("img");
-      image.width = 480;
-      image.height = 240;
-      image.alt = `Optical sky field centered on ${object.main_id}`;
-      image.src = object.thumbnail;
-      const credit = document.createElement("figcaption");
-      credit.textContent = "DSS2 · STScI/NASA · CDS HiPS2FITS";
-      header.append(image, credit);
-      card.append(header);
+  // Computes numeric columns once, before Tabulator sorts or filters the rows.
+  function evaluateColumns(columns, rows) {
+    const { check, compile, createScope } = window.MathExpressions;
+    const scope = createScope(["input"]);
+    for (const column of columns) {
+      if (!column.formula) continue;
+      try {
+        const expression = column.formula.replaceAll("{input}", "input");
+        if (/\binput\b/.test(column.formula.replaceAll("{input}", ""))) {
+          throw new Error("use {input} for the current entry");
+        }
+        check(expression, scope);
+        const evaluate = compile(["input"], `return (${expression});`);
+        rows.forEach((row, index) => {
+          const transform = value => {
+            if (value.trim() === "") return "";
+            const input = Number(value);
+            if (!Number.isFinite(input)) throw new Error(`data row ${index + 1} contains "${value}" instead of a number`);
+            const result = evaluate(input);
+            return Number.isFinite(result) ? result : "";
+          };
+          const value = row[column.field];
+          row[column.field] = Array.isArray(value) ? value.map(transform).filter(item => item !== "") : transform(value);
+        });
+      } catch (error) {
+        throw new Error(`col ${column.index}, value=${column.formula}: ${error.message}`);
+      }
     }
-
-    const content = document.createElement("div");
-    content.className = "dynamic-table-source-details";
-    const names = document.createElement("div");
-    const link = document.createElement("a");
-    link.href = object.url;
-    link.textContent = object.main_id;
-    names.className = "dynamic-table-source-names";
-    names.append("Names: ", link);
-    for (const name of tableNames) {
-      if (name === object.main_id) continue;
-      names.append(", ", name);
-      names.tabIndex = 0;
-    }
-    content.appendChild(names);
-
-    const degrees = value => Number.isFinite(value) ? `${Number(value.toFixed(4))}°` : null;
-    const fields = [
-      ["Object type", object.object_type || object.otype],
-      ["RA (ICRS)", degrees(object.ra_deg)],
-      ["Dec (ICRS)", degrees(object.dec_deg)],
-      ["Redshift", object.redshift],
-      ["Distance", Number.isFinite(object.distance) ? `${object.distance} ${object.distance_unit}` : null]
-    ];
-    for (const [label, value] of fields) {
-      if (value === null || value === undefined || value === "") continue;
-      const line = document.createElement("div");
-      line.textContent = `${label}: ${value}`;
-      content.appendChild(line);
-    }
-    card.append(content);
-    return card;
   }
 
-  // Controller managing Tabulator lifecycle and table-specific rendering.
   class TabulatorTableController {
-    constructor(container, objectsByName) {
+    constructor(container) {
       this.container = container;
-      this.objectsByName = objectsByName;
-      this.headers = JSON.parse(container.dataset.headers || "[]");
-      this.rows = JSON.parse(container.dataset.rows || "[]");
-      this.perPage = parseInt(container.dataset.perpage || "15", 10);
+      const headers = JSON.parse(container.dataset.headers);
+      const decimalRange = JSON.parse(container.dataset.decRange);
+      this.rows = JSON.parse(container.dataset.rows);
+      this.perPage = parseInt(container.dataset.perpage, 10);
       this.searchable = container.dataset.searchable !== "false";
       this.sortable = container.dataset.sortable !== "false";
 
-      const rawConfig = JSON.parse(container.dataset.columns || "[]");
-      this.unitFactors = {};
-      this.columnConfigs = this.headers.map((h, idx) => {
-        const cfg = rawConfig.find(c => c.index === idx) || {};
-        this.unitFactors[idx] = (cfg.units && cfg.map) ? (cfg.map[cfg.units[0]] ?? 1) : 1;
+      this.columnConfigs = JSON.parse(container.dataset.columns).map(config => {
+        const { template, dec, sci, "dec-range": range } = config.display ?? {};
         return {
-          ...cfg,
-          index: idx,
-          name: cfg.header || h,
-          field: "col_" + idx,
-          isLatex: Boolean(cfg.latex || cfg.latexnum)
+          ...config,
+          display: compileDisplay(template, config),
+          decimalDisplay: compileDisplay(dec, config),
+          scientificDisplay: compileDisplay(sci, config),
+          name: headers[config.index],
+          decimalRange: range ?? decimalRange,
+          unitIndex: 0,
+          factor: config.units?.[0].factor ?? 1
         };
       });
 
-      this.table = null;
-      this.init();
-    }
+      if (this.columnConfigs.some(column => column.formula)) evaluateColumns(this.columnConfigs, this.rows);
 
-    // Computes a cell's pre-LaTeX display string based on column type and active unit factor
-    formatValue(colCfg, rawVal) {
-      if (colCfg.type === "number") {
-        const factor = this.unitFactors[colCfg.index];
-        return colCfg.latexnum
-          ? toLatexNumberString(rawVal, factor)
-          : formatScaledNumber(rawVal, factor);
+      this.renderedCells = new Map();
+      const source = container.nextElementSibling;
+      if (source?.classList.contains("dynamic-table-rendered-cells")) {
+        for (const node of source.children) this.renderedCells.set(node.dataset.tableCell, node);
+        this.renderedSource = source;
       }
-      return rawVal ?? "";
+
+      this.table = null;
     }
 
-    // Collects all initial LaTeX strings across headers and cells for batch rendering
-    collectInitialLatexStrings() {
-      const strings = [];
-      this.columnConfigs.forEach(cfg => {
-        if (!cfg.isLatex) return;
-        strings.push(cfg.name);
-        this.rows.forEach(r => strings.push(this.formatValue(cfg, r[cfg.field])));
-      });
-      return strings;
+    // Collects cell math for the selected unit.
+    columnMath(column, factor = column.factor) {
+      const values = [];
+      for (const row of this.rows) {
+        if (!this.renderedCells.has(`${row.id}-${column.field}`)) {
+          values.push(formatCellValue(column, row[column.field], factor));
+        }
+      }
+      if (column.markup && column.display) {
+        values.push(column.display.parts[0].before, column.display.after);
+      }
+      return values.filter(value => MathRenderer.hasMath(value));
     }
 
-    // Hides the pagination footer when all active rows fit within the current page size
+    // Hides pagination when all filtered rows fit on one page.
     syncPagination() {
       if (!this.table) return;
       const footer = this.table.element?.querySelector(".tabulator-footer");
@@ -213,94 +282,30 @@
       footer.style.display = activeRows > pageSize ? "" : "none";
     }
 
-    // Synchronizes pagination visibility and multi-line row borders
     syncUI() {
       this.syncPagination();
       this.table?.getRows("visible").forEach(row => row.normalizeHeight());
     }
 
-    // Installs source previews for dynamically rendered cells using Quarto's Tippy.
-    bindSourcePreviews() {
-      const namesByObject = new Map();
-      for (const { field, simbad } of this.columnConfigs) {
-        if (!simbad) continue;
-        for (const row of this.rows) {
-          const object = this.objectsByName.get(row[field]);
-          if (!object) continue;
-          if (!namesByObject.has(object)) namesByObject.set(object, new Set());
-          namesByObject.get(object).add(row[field]);
-        }
-      }
-      if (!namesByObject.size || !window.tippy?.delegate) return false;
-
-      window.tippy.delegate(this.container, {
-        target: ".dynamic-table-source-preview",
-        trigger: "mouseenter click",
-        interactive: true,
-        appendTo: () => document.body,
-        theme: "quarto",
-        arrow: false,
-        placement: "bottom-start",
-        maxWidth: "min(320px, calc(100vw - 24px))",
-        role: "dialog",
-        content: button => {
-          const object = this.objectsByName.get(button.textContent);
-          return object ? sourcePreview(object, namesByObject.get(object)) : "";
-        },
-        onCreate(instance) {
-          if (!instance.reference.matches(".dynamic-table-source-preview")) return;
-          instance.popper.querySelector("[role=dialog]")?.setAttribute("aria-label", "SIMBAD source details");
-          const dismiss = event => {
-            if (event.key !== "Escape" || !instance.state.isVisible) return;
-            event.stopPropagation();
-            instance.hide();
-            instance.reference.focus();
-          };
-          instance.reference.addEventListener("keydown", dismiss);
-          instance.popper.addEventListener("keydown", dismiss);
-        },
-        onShow: instance => { this.activeSourcePreview = instance; },
-        onHide: instance => {
-          if (this.activeSourcePreview === instance) this.activeSourcePreview = null;
-        }
-      });
-      return true;
-    }
-
-    // Keeps table preview clicks in place while preserving visible bibliography links.
-    bindPreviewClicks(hiddenCitations, sourcePreviews) {
-      if (!hiddenCitations && !sourcePreviews) return;
-      this.container.addEventListener("click", event => {
-        if (hiddenCitations) {
-          const citation = event.target.closest('a[role="doc-biblioref"]');
-          if (citation) {
-            event.preventDefault();
-            citation._tippy?.show();
-            return;
-          }
-        }
-        const button = event.target.closest(".dynamic-table-source-preview");
-        if (button && event.detail === 0) {
-          requestAnimationFrame(() => {
-            const preview = button._tippy;
-            if (preview?.state.isVisible) preview.popper.querySelector("a").focus();
-          });
-        }
-      });
-    }
-
-    // Initializes math cache, Tabulator instance, and search filter
+    // Prepares math before Tabulator measures the cells.
     async init() {
-      const latexStrings = this.collectInitialLatexStrings();
-      if (latexStrings.length > 0) {
-        await MathRenderer.prepare(latexStrings);
+      const math = this.columnConfigs.flatMap(column => {
+        const values = column.math ? this.columnMath(column) : [];
+        if (MathRenderer.hasMath(column.name)) values.push(column.name);
+        return values;
+      });
+      if (math.length > 0) await MathRenderer.prepare(math);
+
+      if (this.renderedCells.size) {
+        const columns = new Map(this.columnConfigs.map(column => [column.field, column]));
+        for (const [id, node] of this.renderedCells) {
+          for (const link of node.querySelectorAll('a[role="doc-biblioref"]')) {
+            link._tippy?.setProps({appendTo: () => document.body});
+          }
+          formatRenderedCell(node, columns.get(id.slice(id.indexOf("-") + 1)));
+        }
+        this.renderedSource.remove();
       }
-      const references = this.container.nextElementSibling;
-      const source = references?.querySelector(":scope > .dynamic-table-citations");
-      const citations = new Map(Array.from(source?.children ?? [], node => [node.dataset.citationCell, node]));
-      const sourcePreviews = this.bindSourcePreviews();
-      this.bindPreviewClicks(Boolean(source && references.hidden), sourcePreviews);
-      source?.remove();
 
       let searchInput = null;
       if (this.searchable) {
@@ -320,43 +325,19 @@
           field: colCfg.field,
           maxWidth: 320,
           headerSort: colCfg.sortable !== undefined ? colCfg.sortable : this.sortable,
-          sorter: colCfg.type === "number" ? "number" : "string",
+          sorter: colCfg.list ? sortLists(colCfg.type === "number") : colCfg.type,
           sorterParams: { alignEmptyValues: "bottom" },
           headerHozAlign: "left"
         };
 
-        if (colCfg.isLatex && !colCfg.units) {
-          colDef.titleFormatter = () => MathRenderer.get(colCfg.name);
-        }
+        colDef.titleFormatter = () => renderTitle(colCfg.name);
+        colDef.formatter = cell => {
+          const rendered = this.renderedCells.get(`${cell.getRow().getIndex()}-${colCfg.field}`);
+          if (rendered) return rendered;
+          return renderCellText(formatCellValue(colCfg, cell.getValue()), colCfg.math);
+        };
 
-        if (colCfg.inspire) {
-          colDef.formatter = cell => citations.get(`${cell.getRow().getIndex()}-${colCfg.field}`)
-            ?? document.createTextNode(cell.getValue() ?? "");
-        } else if (colCfg.simbad) {
-          colDef.formatter = cell => {
-            const name = cell.getValue() ?? "";
-            const object = this.objectsByName.get(name);
-            if (!object) return document.createTextNode(name);
-            if (!sourcePreviews) {
-              const link = document.createElement("a");
-              link.href = object.url;
-              link.textContent = name;
-              return link;
-            }
-            const button = document.createElement("button");
-            button.type = "button";
-            button.className = "btn btn-link p-0 border-0 align-baseline dynamic-table-source-preview";
-            button.setAttribute("aria-haspopup", "dialog");
-            button.textContent = name;
-            return button;
-          };
-        } else if (colCfg.isLatex) {
-          colDef.formatter = cell => MathRenderer.get(this.formatValue(colCfg, cell.getValue()));
-        } else if (colCfg.type === "number") {
-          colDef.formatter = cell => this.formatValue(colCfg, cell.getValue());
-        }
-
-        if (colCfg.dropdown) ColumnFeatures.dropdown(colDef, colCfg, this);
+        if (colCfg.filter) ColumnFeatures.filter(colDef, colCfg, this);
         if (colCfg.units) ColumnFeatures.units(colDef, colCfg, this);
 
         return colDef;
@@ -374,7 +355,6 @@
         movableColumns: false
       });
 
-      if (sourcePreviews) this.table.on("renderStarted", () => this.activeSourcePreview?.hide());
       this.table.on("renderComplete", () => this.syncUI());
 
       if (searchInput) {
@@ -406,18 +386,20 @@
   }
 
   function initDynamicTables() {
-    const sources = document.getElementById("dynamic-table-simbad-objects");
-    const objectsByName = new Map();
-    if (sources) {
-      for (const object of Object.values(JSON.parse(sources.textContent))) {
-        for (const name of object.names) objectsByName.set(name, object);
+    document.querySelectorAll(".tabulator-container-wrap").forEach(async container => {
+      try {
+        const controller = new TabulatorTableController(container);
+        await controller.init();
+      } catch (error) {
+        const message = document.createElement("p");
+        message.className = "text-danger";
+        message.textContent = `Cannot render table: ${error.message}`;
+        container.replaceChildren(message);
       }
-    }
-    document.querySelectorAll(".tabulator-container-wrap").forEach(el => new TabulatorTableController(el, objectsByName));
+    });
   }
 
   if (document.readyState === "loading") {
-    // Quarto initializes citations on document before the event bubbles to window.
     window.addEventListener("DOMContentLoaded", initDynamicTables, {once: true});
   } else {
     initDynamicTables();

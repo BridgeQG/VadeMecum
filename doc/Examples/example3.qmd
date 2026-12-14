@@ -2,97 +2,115 @@
 title: 'How to make dynamic tables'
 ---
 
-Standard Markdown tables, as shown in the [Quarto Markdown Guide](/doc/Examples/example1.qmd), work well for small static datasets. For larger scientific tables requiring live search, sorting, unit conversions, LaTeX math, or literature references, this template provides a custom `dynamic-tables` filter that renders interactive Tabulator tables directly from `.csv` files.
+Standard Markdown tables, as shown in the [Quarto Markdown Guide](/doc/Examples/example1.qmd), work well for small static datasets. For larger tables that readers need to search, sort, or filter, this template provides the `dynamic-tables` filter. It reads data from CSV, TSV, and other delimited text files.
 
 # Quick One-Line Insertion
 
-Start the CSV with a header row. Give every row the same number of fields as the header, leaving a field empty when its value is missing. Enclose a field in straight double quotes if it contains a comma, a line break, or a double quote. Write a literal double quote inside a quoted field as `""`. Spaces around fields are allowed, as in `a, "b,c", d`.
+Start the file with a row of column headings and give every row the same number of fields. Leave a field empty when its value is missing. If the file uses runs of spaces or tabs as separators, write `""` for an empty field. Enclose a field that contains the delimiter, a line break, or a double quote in straight double quotes. Keep the enclosing quotes next to the delimiter and write a literal double quote inside the field as `""`.
 
-To render a CSV file with default interactive settings, write a standalone paragraph starting with `!dynamic-table:` followed by the file path:
+Write math directly in cells and headings using `$...$` or `\(...\)` for inline math and `$$...$$` or `\[...\]` for display math.
+
+Write `!dynamic-table:` followed by the path to the data file on its own line. The table opens with search and sorting enabled and shows up to 15 rows per page.
 
 ```markdown
 !dynamic-table: data/Examples/example-table.csv
 ```
-
-This enables search, clickable column sorting, pagination (15 rows per page, hidden automatically when all rows fit on a single page):
 
 !dynamic-table: data/Examples/example-table.csv
 
 # Fenced Block Configuration
 
-For custom table settings and per-column rules, use a fenced `~~~ {.dynamic-table}` block.
+Use a `~~~ {.dynamic-table}` block to configure the table and its columns.
 
 ## Global Options
 
-Global options are specified as `key: value` pairs at the top of the block:
+Write table options as `key: value` lines inside the block.
 
-- `src`: Path to the input `.csv` file (required).
-- `searchable`: Shows or hides the full-row search bar above the table (`true` or `false`, default `true`).
-- `sortable`: Enables or disables sorting across all columns (`true` or `false`, default `true`).
-- `per-page`: Sets the initial number of rows per page (default `15`, with a selector for `10`, `15`, `25`, and `50` rows). The pagination footer hides automatically whenever the active row count fits within one page.
-- `show-biblio` controls the Table references list for tables with an `inspire` column. Use `hidden` to keep only the citation previews (the default), `collapsed` to show a heading that readers can open, or `expanded` to open the list on page load.
+- `src` sets the path to the data file (required).
+- `delimiter` sets the separator between fields. The default is a comma for CSV and one or more tabs for other files. Use `tab`, `space`, or `whitespace` for runs of tabs, spaces, or either. Quote a literal delimiter, as in `delimiter: ", "`. Use `delimiter: "\t"` for a single tab.
+- `comment` sets the marker for comment lines. It defaults to `#`. Use `comment: "%"` for a file with percent-sign comments.
+- `header-row` defaults to `true`, which reads column headings from the first record after comments and blank lines. Use `header-row: false` to keep that record as data.
+- `searchable` shows or hides the search bar above the table (`true` or `false`, default `true`).
+- `sortable` enables or disables sorting across all columns (`true` or `false`, default `true`).
+- `per-page` sets the initial number of rows per page (default 15). The page controls appear when more rows are available.
+- `dec-range: [min, max]` sets when numbers use ordinary decimals. The default is `[0.01, 100]`. Nonzero magnitudes below the lower cutoff or at least the upper cutoff use scientific notation. The rule applies to the whole table, after any unit conversion.
 
 ## Column Options
 
-Individual columns are configured with `col N:`, using a 0-based index (`col 0:` is the first column, `col 1:` is the second, and so on). Multiple properties for the same column are separated by commas:
+Write column options on a `col N:` line. The first column is `col 0:`. Separate options on the same line with commas.
 
-- `header=...`: Replaces the CSV header title. Enclose the title in quotes (`"..."` or `'...'`) if it contains commas; inline math expressions (such as `header=$m$`) are also supported when `latex` or `latexnum` is active (see below).
-- `number` / `string`: Enforces numeric or alphabetical sorting instead of auto-detection (empty cells always sort to the bottom). Numeric columns automatically format extreme magnitudes ($\vert{}x\vert{} < 10^{-3}$ or $\vert{}x\vert{} \ge 10^4$) in exponential notation.
-- `sortable` / `unsortable`: Overrides the global `sortable` setting for that column.
-- `latex`: Renders any LaTeX math syntax (`$ ... $`, `$$ ... $$`, `\( ... \)`, or `\[ ... \]`) in both the column header and cell text via MathJax or KaTeX.
-- `dropdown` adds a filter menu to the column header. By default, it builds the menu from the distinct values in the column and matches each choice against the whole cell. To name your own choices, write `dropdown(Label: value, Other label: first | second)`. Separate choices with commas and alternative matches with `|`. With named choices, the filter checks each comma-separated value in a cell and includes the row if any value matches the selected choice.
+### Values
+
+- `value=...` sets the value used for display, sorting, and filtering. Use `{input}` for the value read from the file.
+
+  Write an unquoted formula for a numeric transformation, as in `value=1/{input}`. Formulas use the same [math functions as dynamic plots](/doc/Examples/example4.qmd). A blank input or a nonfinite result leaves the entry empty.
+
+  Use a quoted template for text or inline Markdown. For example, `value="[@{input}]"` makes a citation from a bibliography key, and `value="[{input}]{.simbad}"` looks up a source by name. Both use the same [citation and source previews as the text](/doc/Examples/example6.qmd).
+
+  Use `value(sep: ";")` for fields that contain several entries. Add a formula or template after `=` to apply it to each entry, as in `value(sep: ";")="[GRB {input}]{.simbad}"` for a list of burst numbers.
+
+- `number` and `string` choose numeric or alphabetical sorting. The table normally detects the type from the values.
+
+### Presentation
+
+- `header=...` sets the displayed column heading. You can use it with either `header-row` setting. Quote headings that contain commas. Math also works, as in `header=$m$`.
+- `display="..."` formats each value shown in the cell. Use `{value}` to insert it into the template, as in `display="≈ {value}°"`. Use `{value,2}` to show a number with two decimal places. In a list cell, the template applies to each entry. Sorting and filtering still use the stored values.
+
+  Use `display(dec: "...", sci: "...", dec-range: [min, max])` to choose a template by notation. Include the arguments you want to set. An omitted `dec` or `sci` template uses the built-in format for that form. For example, `display(dec: "${value,2}$", sci: "${value.sci.m,2} \cdot 10^{{value.sci.e}}$")` uses LaTeX in both cases. The mantissa defaults to two decimal places, and the exponent follows its rounding. Set `dec-range` inside `display(...)` to override the table range for that column.
+
+  Give each column one display option, using either `display="..."` or `display(...)`. To change only the cutoffs, use `display(dec-range: [0.1, 1000])`.
+
+- `units(deg: 1, arcsec: 3600)` adds a unit selector to a numeric column. Each choice gives a label and a positive, finite multiplier. The first choice is selected on page load. The table scales the number before applying `display=`.
+
+Switch between degrees and arcseconds in the right ascension column below. The display template uses two decimal places in either unit. When a cell lists several source names, each name gets its own link.
 
 ```markdown
 ~~~ {.dynamic-table}
 src: data/Examples/example-table.csv
-searchable: true
+delimiter: ", "
 per-page: 4
-col 0: header="Sector", dropdown
-col 1: header="Particle", latex
-col 2: header="Mass [GeV]", number
-col 3: header="Discovery", unsortable
+col 1: value(sep: ";")="[{input}]{.simbad}"
+col 2: header=$\alpha$, units(deg: 1, arcsec: 3600), display="${value,2}$"
+col 3: value="[@{input}]"
 ~~~
 ```
 
 ~~~ {.dynamic-table}
 src: data/Examples/example-table.csv
-searchable: true
+delimiter: ", "
 per-page: 4
-col 0: header="Sector", dropdown
-col 1: header="Particle", latex
-col 2: header="Mass [GeV]", number
-col 3: header="Discovery", unsortable
+col 1: value(sep: ";")="[{input}]{.simbad}"
+col 2: header=$\alpha$, units(deg: 1, arcsec: 3600), display="${value,2}$"
+col 3: value="[@{input}]"
 ~~~
 
-## Scientific Units, LaTeX Math Numbers, and INSPIRE-HEP Citations
+### Interaction
 
-Use these column options for units, scientific notation, and catalog links:
+- `sortable=true` and `sortable=false` override the table's sorting setting for one column.
+- `filter` builds a menu from the distinct values in the column. To supply your own choices, write `filter(Label: value, Other label: first | second)`. The second choice matches either `first` or `second`. In a list cell, a match on any entry keeps the row visible.
 
-- `units(Unit1: factor1, Unit2: factor2, ...)`: Implies `number` and adds a unit selector to the column header. The first unit listed is active by default; selecting another unit multiplies every numeric cell in the column by its conversion factor.
-- `latexnum`: Implies both `number` and `latex`. It displays numeric cells as inline math using the same magnitude thresholds as `number`. For example, `1.057e-4` displays as $1.06 \times 10^{-4}$. The formatting updates when the user switches units.
-- `inspire` implies `string` and takes bare INSPIRE-HEP citation keys such as `ReyesHung:2023udr`. Separate multiple keys with commas or semicolons. If you use commas, quote the entire CSV field. Hover over a resolved key for Quarto’s citation preview. Click it to jump to its entry in the table’s reference list. With `show-biblio: hidden`, clicking opens the preview. Each table’s references use the document’s citation style. Citations in the main text [@ReyesHung:2023udr] use the page bibliography.
-- `simbad` implies `string` and takes one astronomical object name or catalog identifier per cell. For example, use `col 0: header="Source", simbad` for a first column containing names such as `Crab Nebula` or `GRB 221009A`. When SIMBAD finds an unambiguous match, hover over the name or click it to see the object details. The canonical name in the preview links to SIMBAD. Names that refer to the same object appear in each other’s previews when they occur in the same table. Unresolved names stay as plain text.
+Use a named filter when several values belong under one choice. Here, `Other gamma-ray sources` includes the supernova remnant and the Galactic gamma-ray source. Right ascension starts in hours and uses scientific notation when you switch to arcseconds. The column sets its own cutoffs and uses `\cdot` in the scientific template. Set `sortable: false` for the table and `sortable=true` on right ascension to let readers sort only by that column.
 
 ```markdown
 ~~~ {.dynamic-table}
 src: data/Examples/example-table.csv
-searchable: true
+delimiter: ", "
+sortable: false
 per-page: 4
-show-biblio: expanded
-col 0: header="Sector", dropdown
-col 1: header="Particle", latex
-col 2: header=$m$, latexnum, units(GeV: 1, MeV: 1e3, TeV: 1e-3)
-col 3: header="Discovery", inspire, unsortable
+col 0: filter(Bursts: Gamma-ray burst, Blazars: Blazar, Other gamma-ray sources: Supernova remnant | Galactic gamma-ray source)
+col 1: value(sep: ";")="[{input}]{.simbad}"
+col 2: value={input}/15, header=$\alpha$, units(h: 1, deg: 15, arcsec: 54000), display(dec: "${value,2}$", sci: "${value.sci.m,2} \cdot 10^{{value.sci.e}}$", dec-range: [0.01, 1000]), sortable=true
+col 3: value="[@{input}]"
 ~~~
 ```
 
 ~~~ {.dynamic-table}
 src: data/Examples/example-table.csv
-searchable: true
+delimiter: ", "
+sortable: false
 per-page: 4
-show-biblio: expanded
-col 0: header="Sector", dropdown
-col 1: header="Particle", latex
-col 2: header=$m$, latexnum, units(GeV: 1, MeV: 1e3, TeV: 1e-3)
-col 3: header="Discovery", inspire, unsortable
+col 0: filter(Bursts: Gamma-ray burst, Blazars: Blazar, Other gamma-ray sources: Supernova remnant | Galactic gamma-ray source)
+col 1: value(sep: ";")="[{input}]{.simbad}"
+col 2: value={input}/15, header=$\alpha$, units(h: 1, deg: 15, arcsec: 54000), display(dec: "${value,2}$", sci: "${value.sci.m,2} \cdot 10^{{value.sci.e}}$", dec-range: [0.01, 1000]), sortable=true
+col 3: value="[@{input}]"
 ~~~

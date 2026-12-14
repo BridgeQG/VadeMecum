@@ -23,10 +23,6 @@
     }));
   }
 
-  // Checks whether a string contains LaTeX math delimiters
-  const hasMathDelimiters = (str) =>
-    typeof str === "string" && /(\$\$?[\s\S]+?\$\$?|\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\])/.test(str);
-
   // Strips LaTeX delimiters and commands to produce plain sizing and trace text
   const toSizingText = (str) => !str ? "" : String(str)
     .replace(/\\\(|\\\)|\\\[|\\\]|\$\$/g, "")
@@ -87,40 +83,13 @@
   const shadeCurveIds = (rule) =>
     [rule.fromKind === "curve" ? rule.from : null, rule.toKind === "curve" ? rule.to : null].filter(Boolean);
 
-  // JavaScript parses native expressions after the filter checks their tokens and names.
+  // Builds evaluators for plot constants and coordinates.
   const MathCompiler = (() => {
-    const math = Object.fromEntries(Object.getOwnPropertyNames(Math)
-      .filter((name) => name !== "random" && ["number", "function"].includes(typeof Math[name]))
-      .map((name) => [name, Math[name]]));
-    Object.assign(math, { pi: Math.PI, e: Math.E, ln: Math.log });
-    const mathNames = Object.keys(math);
-    const mathScope = new Set(mathNames);
-    const bindMath = `const { ${mathNames.join(", ")} } = $math;`;
-    const token = /(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?|[A-Za-z_]\w*|\s+|[+\-*/(),]/y;
-
-    function check(source, scope) {
-      if (/\/\/|\/\*|\+\+|--/.test(source)) throw new Error(`Invalid operator in "${source}"`);
-
-      token.lastIndex = 0;
-      while (token.lastIndex < source.length) {
-        const start = token.lastIndex;
-        const match = token.exec(source);
-        if (!match) throw new Error(`Invalid token at column ${start + 1} in "${source}"`);
-        const [word] = match;
-        if (/^[A-Za-z_]/.test(word) && !scope.has(word)) {
-          throw new Error(`Unknown or disallowed name "${word}" in "${source}"`);
-        }
-      }
-    }
-
-    function compile(args, body) {
-      const factory = new Function("$math", `"use strict";\n${bindMath}\nreturn (${args.join(", ")}) => {\n${body}\n};`);
-      return factory(math);
-    }
+    const { check, compile, createScope } = window.MathExpressions;
 
     function constants(source, context) {
       try {
-        check(source, mathScope);
+        check(source, createScope());
         const values = compile([], `return [${source}];`)();
         for (const value of values) {
           if (!Number.isFinite(value)) throw new Error("Expected finite numeric values");
@@ -136,11 +105,7 @@
       const paramNames = (def.params || []).map((p) => p.name);
       const columns = isFile ? Array.from(def.rows[0], (_, i) => `c${i}`) : [];
       const inputs = [...paramNames, ...columns, ...(isFile ? ["c"] : [])];
-      const scope = new Set(mathScope);
-      for (const name of inputs) {
-        if (scope.has(name)) throw new Error(`Duplicate or reserved input name "${name}"`);
-        scope.add(name);
-      }
+      const scope = createScope(inputs);
 
       const lines = columns.map((name, i) => `const ${name} = $row[${i}];`);
       if (isFile) lines.push("const c = (index) => $row[$round(index)];");
@@ -335,7 +300,6 @@
         const uVals = Domain.sampleParam(p0, spec.points);
         const vVals = Domain.sampleParam(p1, spec.points);
         const X = new Array(vVals.length), Y = new Array(vVals.length), Z = new Array(vVals.length);
-        const flatX = [], flatY = [], flatZ = [];
 
         for (let j = 0; j < vVals.length; j++) {
           paramVec[idx1] = vVals[j];
@@ -344,11 +308,10 @@
             paramVec[idx0] = uVals[i];
             spec.evalPoint(out, paramVec);
             rowX[i] = out[0]; rowY[i] = out[1]; rowZ[i] = out[2];
-            flatX.push(out[0]); flatY.push(out[1]); flatZ.push(out[2]);
           }
           X[j] = rowX; Y[j] = rowY; Z[j] = rowZ;
         }
-        return { trace: { type: "surface", name, x: X, y: Y, z: Z, showscale: false }, xs: flatX, ys: flatY, zs: flatZ };
+        return { trace: { type: "surface", name, x: X, y: Y, z: Z, showscale: false } };
       }
 
       const [p0] = spec.domainParams;
@@ -610,6 +573,10 @@
       this.hasBoundShade = this.shadeRules.some((r) => r.fromKind === "bound" || r.toKind === "bound");
       this.is3d = this.specs[0].dim === "3d";
       this.sliders = this.collectSliders();
+      this.mathTitles = this.is3d ? [] : [
+        { selector: "text.xtitle", label: cfg.xlabel, rotation: 0 },
+        { selector: "text.ytitle", label: cfg.ylabel, rotation: -90 }
+      ].filter(({ label }) => MathRenderer.hasMath(label));
       this.curveVisible = this.specs.map(() => true);
       this.shadeVisible = this.shadeRules.map(() => true);
       this.evalCache = new Array(this.specs.length).fill(null);
@@ -617,8 +584,18 @@
       this.isUpdating = false;
       this.zoomXRange = null;
       this.zoomYRange = null;
+    }
 
-      this.mount();
+    // Collects labels shown by this plot for the page's math renderer
+    mathLabels() {
+      const labels = [
+        ...this.mathTitles.map(({ label }) => label),
+        ...this.sliders.map(({ label }) => label)
+      ];
+      if (this.cfg.legend !== false) {
+        labels.push(...this.specs.map(({ rawLabel }) => rawLabel), ...this.shadeRules.map(({ label }) => label));
+      }
+      return labels.filter((label) => MathRenderer.hasMath(label));
     }
 
     // Returns the active axis scale configuration
@@ -637,11 +614,6 @@
         this.shadeVisible[idx] &&
         shadeCurveIds(this.shadeRules[idx]).every((id) => this.curveVisible[this.curveIdxById.get(id)])
       );
-    }
-
-    // Checks whether a hidden curve is still required by an active shading rule
-    isCurveNeededByVisibleShade(curveId) {
-      return this.shadeRules.some((r, i) => this.isShadeActive(i) && shadeCurveIds(r).includes(curveId));
     }
 
     // Shares compatible sliders and samples each slider's values once.
@@ -788,13 +760,12 @@
         const indices = [], xs = [], ys = [], zs = [];
 
         this.specs.forEach((spec, idx) => {
-          const needed = this.curveVisible[idx] || this.isCurveNeededByVisibleShade(spec.id);
           const stale = sliderName !== null
             ? spec.sliderNames.has(sliderName)
             : (resampleZoom ? spec.isExplicitYX : (this.evalDirty[idx] || !this.evalCache[idx]));
 
           if (stale) {
-            if (needed) {
+            if (this.curveVisible[idx]) {
               const entry = this.evaluateCurveAt(idx, sliderEnv, scales);
               indices.push(shadeCount + idx);
               xs.push(entry.trace.x);
@@ -863,8 +834,7 @@
 
       const labelSpan = document.createElement("span");
       labelSpan.className = "dynamic-plot-curve-label";
-      if (hasMathDelimiters(entry.label)) labelSpan.innerHTML = MathRenderer.get(entry.label);
-      else labelSpan.textContent = entry.label;
+      MathRenderer.renderText(labelSpan, entry.label);
 
       item.append(checkbox, swatch, labelSpan);
       return item;
@@ -934,8 +904,7 @@
 
       const nameSpan = document.createElement("span");
       nameSpan.className = "dynamic-plot-slider-label";
-      if (hasMathDelimiters(s.label)) nameSpan.innerHTML = MathRenderer.get(s.label);
-      else nameSpan.textContent = s.label;
+      MathRenderer.renderText(nameSpan, s.label);
 
       const sepSpan = document.createElement("span");
       sepSpan.textContent = ": ";
@@ -1047,33 +1016,22 @@
       return layout;
     }
 
-    // Positions a rendered HTML math label over a hidden SVG axis title
-    placeMathNode(svgEl, htmlContent, rotate = 0) {
-      if (!svgEl || !this.stageEl) return;
-      const stageRect = this.stageEl.getBoundingClientRect();
-      const rect = svgEl.getBoundingClientRect();
-      if (rect.width === 0 && rect.height === 0) return;
-
-      svgEl.style.opacity = "0";
-      const span = document.createElement("span");
-      span.className = "dynamic-plot-math-label";
-      span.innerHTML = htmlContent;
-      span.style.fontSize = getComputedStyle(svgEl).fontSize || "12px";
-      span.style.left = `${rect.left + rect.width / 2 - stageRect.left}px`;
-      span.style.top = `${rect.top + rect.height / 2 - stageRect.top}px`;
-      span.style.transform = rotate ? `translate(-50%, -50%) rotate(${rotate}deg)` : "translate(-50%, -50%)";
-      this.mathLayer.appendChild(span);
-    }
-
-    // Re-renders LaTeX axis title overlays after layout or resize changes
+    // Aligns the typeset titles with Plotly's axis titles after drawing
     syncMathOverlays() {
-      if (!this.mathLayer || !this.canvas) return;
-      this.mathLayer.innerHTML = "";
-      if (hasMathDelimiters(this.cfg.xlabel)) {
-        this.placeMathNode(this.canvas.querySelector("text.xtitle"), MathRenderer.get(this.cfg.xlabel));
-      }
-      if (hasMathDelimiters(this.cfg.ylabel)) {
-        this.placeMathNode(this.canvas.querySelector("text.ytitle"), MathRenderer.get(this.cfg.ylabel), -90);
+      const stageRect = this.stageEl.getBoundingClientRect();
+      for (const { selector, element } of this.mathTitles) {
+        const title = this.canvas.querySelector(selector);
+        const rect = title?.getBoundingClientRect();
+        element.hidden = !rect || (rect.width === 0 && rect.height === 0);
+        if (element.hidden) continue;
+
+        title.style.opacity = "0";
+        const left = `${rect.left + rect.width / 2 - stageRect.left}px`;
+        const top = `${rect.top + rect.height / 2 - stageRect.top}px`;
+        const fontSize = getComputedStyle(title).fontSize;
+        if (element.style.left !== left) element.style.left = left;
+        if (element.style.top !== top) element.style.top = top;
+        if (element.style.fontSize !== fontSize) element.style.fontSize = fontSize;
       }
     }
 
@@ -1101,23 +1059,23 @@
           }
           if (changed) this.restyleTraces({ resampleZoom: true });
         }
-        this.syncMathOverlays();
       });
 
-      this.canvas.on("plotly_restyle", () => this.syncMathOverlays());
+      if (this.mathTitles.length > 0) {
+        this.canvas.on("plotly_afterplot", () => this.syncMathOverlays());
+      }
 
       let raf = null;
       new ResizeObserver(() => {
         cancelAnimationFrame(raf);
         raf = requestAnimationFrame(() => {
           Plotly.Plots.resize(this.canvas);
-          this.syncMathOverlays();
         });
       }).observe(this.stageEl);
     }
 
     // Builds the plot DOM structure, renders Plotly, and initializes listeners
-    mount() {
+    async mount() {
       const traces = this.evaluateAll();
       const bodyEl = document.createElement("div");
       bodyEl.className = "dynamic-plot-body";
@@ -1128,29 +1086,42 @@
       this.canvas = document.createElement("div");
       this.canvas.className = "dynamic-plot-canvas";
 
-      this.mathLayer = document.createElement("div");
-      this.mathLayer.className = "dynamic-plot-math-layer";
-
-      this.stageEl.append(this.canvas, this.mathLayer);
+      this.stageEl.appendChild(this.canvas);
+      if (this.mathTitles.length > 0) {
+        const layer = document.createElement("div");
+        layer.className = "dynamic-plot-math-layer";
+        for (const title of this.mathTitles) {
+          const label = document.createElement("span");
+          label.className = "dynamic-plot-math-label";
+          label.style.transform = `translate(-50%, -50%) rotate(${title.rotation}deg)`;
+          title.element = MathRenderer.renderText(label, title.label);
+          layer.appendChild(title.element);
+        }
+        this.stageEl.appendChild(layer);
+      }
       this.buildControls();
       bodyEl.appendChild(this.stageEl);
       this.buildSidebar(bodyEl);
       this.wrapEl.appendChild(bodyEl);
 
-      Plotly.newPlot(this.canvas, traces, this.buildLayout(ThemeSync.getPalette()), {
-        responsive: true,
-        displaylogo: false
-      });
+      try {
+        await Plotly.newPlot(this.canvas, traces, this.buildLayout(ThemeSync.getPalette()), {
+          responsive: true,
+          displaylogo: false
+        });
+      } catch (error) {
+        bodyEl.remove();
+        throw error;
+      }
 
       this.attachEvents();
-      this.syncMathOverlays();
+      if (this.mathTitles.length > 0) this.syncMathOverlays();
     }
 
-    // Updates Plotly colors and math overlays when the document theme changes
+    // Updates Plotly colors when the document theme changes
     syncTheme() {
       if (!this.canvas?.layout) return;
       Plotly.relayout(this.canvas, ThemeSync.getThemeRelayout(this.is3d));
-      this.syncMathOverlays();
     }
   }
 
@@ -1161,7 +1132,6 @@
 
     const registry = new Map();
     const curveErrors = new Map();
-    const mathStrings = [];
     const { defs, configs, sliderSteps } = JSON.parse(document.querySelector("script.dynamic-plot-data").textContent);
 
     defs.forEach((def) => {
@@ -1169,26 +1139,16 @@
         registry.set(def.id, CurveEvaluator.prepare(def, sliderSteps));
       } catch (error) {
         curveErrors.set(def.id, `Invalid expression: ${error.message}`);
-        return;
-      }
-      if (hasMathDelimiters(def.label)) mathStrings.push(def.label);
-      for (const p of def.params || []) {
-        if (p.isSlider && hasMathDelimiters(p.label)) mathStrings.push(p.label);
       }
     });
 
-    configs.forEach((cfg) => {
-      if (hasMathDelimiters(cfg.xlabel)) mathStrings.push(cfg.xlabel);
-      if (hasMathDelimiters(cfg.ylabel)) mathStrings.push(cfg.ylabel);
-      for (const rule of cfg.shade || []) {
-        if (hasMathDelimiters(rule.label)) mathStrings.push(rule.label);
-      }
-    });
-
-    await Promise.all([
-      loadPlotly(),
-      mathStrings.length > 0 ? MathRenderer.prepare(mathStrings) : Promise.resolve()
-    ]);
+    const showError = (wrap, text) => {
+      const message = document.createElement("p");
+      message.className = "alert alert-danger m-3";
+      message.setAttribute("role", "alert");
+      message.textContent = text;
+      wrap.appendChild(message);
+    };
 
     const controllers = wraps
       .filter((w) => !w.dataset.initialized)
@@ -1196,26 +1156,39 @@
         w.dataset.initialized = "true";
         const cfg = configs[Number(w.dataset.plotIdx) - 1];
         const failedCurve = cfg.curves.find((id) => curveErrors.has(id));
-        let errorMessage;
         if (failedCurve) {
-          errorMessage = `Cannot plot curve "${failedCurve}": ${curveErrors.get(failedCurve)}`;
+          showError(w, `Cannot plot curve "${failedCurve}": ${curveErrors.get(failedCurve)}`);
         } else {
           try {
             return [new DynamicPlotController(w, PlotOptions.canvas(cfg), registry)];
           } catch (error) {
-            errorMessage = `Cannot render plot: ${error.message}`;
+            showError(w, `Cannot render plot: ${error.message}`);
           }
         }
-
-        const message = document.createElement("p");
-        message.className = "alert alert-danger m-3";
-        message.setAttribute("role", "alert");
-        message.textContent = errorMessage;
-        w.appendChild(message);
         return [];
       });
 
     if (controllers.length === 0) return;
+
+    const labels = controllers.flatMap((controller) => controller.mathLabels());
+    try {
+      await Promise.all([loadPlotly(), labels.length > 0 ? MathRenderer.prepare(labels) : Promise.resolve()]);
+    } catch (error) {
+      controllers.forEach(({ wrapEl }) => showError(wrapEl, `Cannot render plot: ${error.message}`));
+      return;
+    }
+
+    const mounted = await Promise.all(controllers.map(async (controller) => {
+      try {
+        await controller.mount();
+        return controller;
+      } catch (error) {
+        showError(controller.wrapEl, `Cannot render plot: ${error.message}`);
+        return null;
+      }
+    }));
+    const active = mounted.filter(Boolean);
+    if (active.length === 0) return;
 
     const detectDark = () =>
       document.body.classList.contains("quarto-dark") ||
@@ -1226,7 +1199,7 @@
       const isDark = detectDark();
       if (isDark === lastDark) return;
       lastDark = isDark;
-      requestAnimationFrame(() => controllers.forEach((ctrl) => ctrl.syncTheme()));
+      requestAnimationFrame(() => active.forEach((ctrl) => ctrl.syncTheme()));
     };
 
     const observer = new MutationObserver(onThemeChange);

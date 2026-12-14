@@ -84,7 +84,7 @@
   white-space: pre-wrap;
   overflow-wrap: break-word;
 }
-.tabulator-cell > [data-citation-cell] {
+.tabulator-cell > [data-table-cell] {
   white-space: normal;
 }
 
@@ -123,58 +123,4 @@
   padding: 0.2rem 1.6rem 0.2rem 0.4rem !important;
   line-height: 1.2 !important;
   cursor: pointer !important;
-}
-
-.dynamic-table-refs {
-  margin-top: 1.5rem;
-}
-
-.dynamic-table-refs > .csl-bib-body {
-  font-size: 0.9em;
-  opacity: 0.9;
-  overflow-wrap: break-word;
-}
-
-.tabulator:has([data-citation-cell]) {
-  transform: none;
-}
-
-.tabulator .dynamic-table-source-preview {
-  font: inherit;
-  text-align: inherit;
-  white-space: inherit;
-}
-
-.tippy-content:has(> .dynamic-table-source-card) {
-  padding: 0;
-}
-
-.dynamic-table-source-card {
-  overflow: hidden;
-  border-radius: inherit;
-  overflow-wrap: anywhere;
-}
-
-.dynamic-table-source-card figure {
-  margin: 0;
-}
-
-.dynamic-table-source-card img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.dynamic-table-source-card figcaption {
-  padding: 0.25rem 0.75rem 0;
-  font-size: 0.75em;
-}
-
-.dynamic-table-source-details {
-  padding: 0.5rem 0.75rem;
-}
-
-.dynamic-table-source-names {
-  max-height: 4.5em;
-  overflow-y: auto;
 }

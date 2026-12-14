@@ -2,25 +2,28 @@
 title: 'How to use LaTeX syntax'
 ---
 
-In the scientific community, it is very common to have texts, equations, and full documents already written in LaTeX. This implies that one needs to translate such content to the Quarto Markdown syntax explained in the [previous guide](/doc/Examples/example1.qmd). However, this template allows for the use of some simple LaTeX syntax (in combination with native syntax), which is converted on the fly to the correct Quarto Markdown format. Start the page with the same [YAML header](/doc/Examples/example1.qmd#sec-page-metadata) you would use for any other Quarto page. This document serves as both a guide and a test file for the translation rules. It is written using the supported LaTeX commands to explain exactly how the transformation works.
+Scientific articles and notes are often written in LaTeX. In this template, text from a LaTeX document can be used alongside Markdown in the same `.qmd` file. Start with the [YAML header](/doc/Examples/example1.qmd#sec-page-metadata) described in the previous guide, then paste the contents of the LaTeX document body below it.
 
-:::{.callout-warning}
-The compatibility is implemented as a simple text replacer and not a full LaTeX compiler. This means that any LaTeX environment or command that is not explicitly demonstrated on this page is not supported and will not be automatically replaced. For those unsupported elements, native Quarto Markdown syntax must be used.
-:::
+Pandoc reads the LaTeX it recognizes, and Quarto renders it together with the Markdown on the page. The examples below show some common uses, including how LaTeX labels become Quarto cross-references.
 
 \section{Sections and Subsections}
 
-When structuring a document using standard LaTeX sectioning, the script will translate those commands into Markdown headers. For example, typing `\section{Sections and Subsections}` generates a main section header. Similarly, using the `\subsection{This is a subsection}` command produces a secondary heading, and `\subsubsection{This is a sub-subsection}` creates a tertiary heading.
-  
+Section headings are written with `\section{...}`. A second level is created with `\subsection{...}`, and a third with `\subsubsection{...}`.
+
 \subsection{This is a subsection}
 
 \subsubsection{This is a sub-subsection}
 
-Because the script converts this directly into native Markdown, the system automatically generates a reference identifier for it based on the heading's name (lowercase, using hyphens instead of spaces). This allows you to easily link back to the translated section using standard Markdown linking, such as typing `[this section](#sections-and-subsections)` to navigate back to [this section](#sections-and-subsections).
+A heading can be linked by its identifier. For example, `[this section](#sections-and-subsections)` links to [this section](#sections-and-subsections). To give a heading a specific identifier, place a `\label{...}` after it. The heading below can be linked with `[Figures and Tables](#sec-labeled-content)`, which takes you to [Figures and Tables](#sec-labeled-content).
+
+```latex
+\section{Figures and Tables}
+\label{labeled-content}
+```
 
 \section{Mathematical Equations}
 
-The native Quarto Markdown syntax for inline and unnumbered formulas (using single and double `$` symbols) is the exact same as in LaTeX, so no translation is needed. For numbered equations produced by the `equation` environment, the script finds the block, extracts the math, and converts it into the native Quarto syntax. To ensure the script correctly translates the reference into Quarto's rigid cross-referencing system, the label must begin with either the standard LaTeX `eq:` or Quarto's `eq-` prefix:
+Inline formulas can be enclosed in single `$` symbols, and display formulas in double `$$` symbols. A LaTeX `equation` environment can also be pasted directly into the page. As in LaTeX, a `\label{...}` gives the equation a name for use in references.
 
 ```latex
 \begin{equation}
@@ -29,45 +32,95 @@ The native Quarto Markdown syntax for inline and unnumbered formulas (using sing
 \end{equation}
 ```
 
-Once processed, the equation is displayed and numbered automatically:
-
 \begin{equation}
   x=\frac{-b\pm \sqrt{b^2-4ac}}{2a} \,,
   \label{eq:secondorder_latex}
 \end{equation}
 
-Thanks to this automated translation, the equation can now be referenced anywhere using the standard LaTeX `\ref{eq:secondorder_latex}` to output just the number, or `\eqref{eq:secondorder_latex}` to automatically wrap the number in parentheses, like it has been done for Eq. \eqref{eq:secondorder_latex}.
+The equation can be referenced with `\ref{eq:secondorder_latex}` to display its number, or with `\eqref{eq:secondorder_latex}` to display the number in parentheses, as in Eq. \eqref{eq:secondorder_latex}. In Markdown, the same equation can be referenced with `@eq-secondorder_latex`.
 
-Beyond the standard `equation` environment, the translation script also supports automatic translation of `align`, `gather`, and `split` environments. For example,
+For multi-line formulas, environments such as `align` and `gather` keep their usual layout. Quarto assigns one number to the whole block and uses the first label if there are several.
 
 ```latex
 \begin{align}
   A &= B + C \label{eq:systems_latex_1} \\
-  X &= Y - Z \label{eq:systems_latex_2}
+  X &= Y - Z
 \end{align}
 ```
 
-will automatically render as an aligned block:
-
 \begin{align}
   A &= B + C \label{eq:systems_latex_1} \\
-  X &= Y - Z \label{eq:systems_latex_2}
+  X &= Y - Z
 \end{align}
 
-However, to ensure compatibility with Quarto's cross-referencing engine, these environments are translated into Quarto's inner environments (`aligned`, `gathered`, and `split`) wrapped inside a single display math block with a single label (`$$...$$ {#eq-ref}`). This means that the whole block can only have a single shared label (the first one), which can then be used for referencing, such as in Eq. \eqref{eq:systems_latex_1}.
+Both lines are referenced together by `\eqref{eq:systems_latex_1}`, which renders as \eqref{eq:systems_latex_1}. Use separate equation blocks for rows that need their own numbers.
 
 \section{Text Formatting}
 
-Standard LaTeX text formatting commands are fully supported. If text is wrapped in the `\textit{italic}` command, it will be rendered as \textit{italic}. Likewise, using the `\textbf{bold}` command ensures the text is rendered as \textbf{bold}. Behind the scenes, the script simply replaces these LaTeX tags with the single (`*`) and double (`**`) asterisks used in Markdown. Similarly, one can use the `\textcolor{red}{colored text}` command to produce \textcolor{red}{colored text}.
+LaTeX formatting and Markdown links can appear in the same paragraph. The following sentence uses nested LaTeX formatting and a Markdown link to a table.
+
+```markdown
+\textbf{The \textit{measured} value} appears in the [table](#tbl-observations).
+```
+
+\textbf{The \textit{measured} value} appears in the [table](#tbl-observations). Typing `\textcolor{red}{colored text}` produces \textcolor{red}{colored text}.
 
 \section{Links and Citations}
 
-Hyperlinks created with the standard `href` command are easily converted. When the script sees a command like `\href{https://github.com/MKReyesH/ScientificWiki}{GitHub Repository}`, it rearranges the URL and the text into the correct Markdown format, rendering a clickable link (e.g. \href{https://github.com/MKReyesH/ScientificWiki}{GitHub Repository}).
+A LaTeX hyperlink takes the URL in the first argument and the link text in the second. For example, `\href{https://github.com/MKReyesH/ScientificWiki}{GitHub Repository}` links to the \href{https://github.com/MKReyesH/ScientificWiki}{GitHub Repository}.
 
-For bibliography management, the standard citation commands continue to function perfectly. A command like `\cite{ReyesHung:2023udr}` is directly converted, producing a formatted citation like `[@ReyesHung:2023udr]` in the text (e.g. \cite{ReyesHung:2023udr}). If multiple papers are cited inside the exact same command, such as `\cite{ReyesHung:2023udr, AnotherCitation}`, the script will properly separate them and display a combined citation.
+To cite a work from the page bibliography, write `\cite{ReyesHung:2023udr}`, which renders as \cite{ReyesHung:2023udr}. Separate multiple keys with commas inside the braces.
 
-\section{Lists, Figures, Tables, Footnotes and Everything Else}
+\section{Lists and Footnotes}
 
-Inserting footnotes, lists, figures, and tables in LaTeX usually requires the use of much more complicated syntax than doing it directly in Markdown. Translating these elements using a simple script is incredibly fragile due to decoupled structures, nested elements, and the possible mixing of different environments.
+Bulleted lists can be written with `itemize` and `\item`. A list may contain another list, and a footnote can be written inline with `\footnote{...}`.
 
-Therefore, these elements (and in general, any other LaTeX syntax not explicitly mentioned on this page) are not supported for automatic translation. If the script encounters them, they will likely be broken or removed from the final webpage. If any of these elements are needed for your document, please use the much easier, native Quarto Markdown syntax, as shown in the [Quarto Markdown Guide](/doc/Examples/example1.qmd).
+```latex
+\begin{itemize}
+  \item Record the measurement.
+    \begin{itemize}
+      \item Include the unit.
+    \end{itemize}
+  \item Keep a note about the source.\footnote{This footnote was written in LaTeX.}
+\end{itemize}
+```
+
+\begin{itemize}
+  \item Record the measurement.
+    \begin{itemize}
+      \item Include the unit.
+    \end{itemize}
+  \item Keep a note about the source.\footnote{This footnote was written in LaTeX.}
+\end{itemize}
+
+\section{Figures and Tables}
+\label{labeled-content}
+
+A figure or table can be referenced by placing `\label{...}` after its caption. The label can be a plain name, such as `frog`, or include a prefix, such as `tab:observations`. The filter uses the type of the labeled object to create the Quarto reference. For example, `\ref{frog}` and `\ref{tab:observations}` link to Fig. \ref{frog} and Table \ref{tab:observations}.
+
+```latex
+\begin{figure}
+\centering
+\includegraphics[width=4cm]{../../img/Examples/frog.jpg}
+\caption{Frog.}
+\label{frog}
+\end{figure}
+```
+
+\begin{figure}
+\centering
+\includegraphics[width=4cm]{../../img/Examples/frog.jpg}
+\caption{Frog.}
+\label{frog}
+\end{figure}
+
+\begin{table}
+\centering
+\caption{Example observations.}
+\label{tab:observations}
+\begin{tabular}{lc}
+Group & Count \\
+A & 2 \\
+B & 3 \\
+\end{tabular}
+\end{table}

@@ -51,11 +51,24 @@ format:
       dark: [flatly, include/theme-dark-patch.scss]
 
 bibliography: bib/references.bib
-csl: bib/JCAP_modified.csl
+csl: bib/jcap.csl
+inspire-fetching: false
 
-filters: # To remove the feature comment its line
-  - include/theme-toggle/theme-toggle.lua
-  - include/latex-to-quarto/latex-to-quarto.lua
-  - include/dynamic-tables/dynamic-tables.lua
-  - include/dynamic-plots/dynamic-plots.lua
-  - include/dynamic-diagrams/dynamic-diagrams.lua
+source-catalog: data/sources.json
+simbad-fetching: false
+
+filters:
+  - at: pre-ast
+    path: include/latex-to-quarto/latex-to-quarto.lua
+  - at: pre-quarto
+    path: include/theme-toggle/theme-toggle.lua
+  - at: pre-quarto
+    path: include/dynamic-tables/dynamic-tables.lua
+  - at: pre-quarto
+    path: include/dynamic-plots/dynamic-plots.lua
+  - at: pre-quarto
+    path: include/dynamic-diagrams/dynamic-diagrams.lua
+  - at: post-quarto
+    path: include/inspire-fetching/inspire-fetching.lua
+  - at: post-quarto
+    path: include/simbad-fetching/simbad-fetching.lua

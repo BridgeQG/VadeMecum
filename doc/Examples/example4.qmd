@@ -184,10 +184,12 @@ shade:
 
 # Plotting Data from a File
 
-Use a `~~~ {#data .plot-file}` block to plot data from a CSV or a file with columns separated by spaces or tabs. Every field must contain a finite number, and every data row must have the same number of columns. Blank lines and lines starting with `#`, `%`, or `//` are ignored.
+Use a `~~~ {#data .plot-file}` block to plot data from a delimited text file. Every data row must have the same number of fields, and each field must contain a finite number.
 
 - `src` gives the path to the data file (required).
-- `skip` sets how many rows to skip before reading the data (a nonnegative integer, default `0`). Use `skip: 1` for a file with one header row. Blank lines and comments are ignored when counting these rows.
+- `delimiter` uses commas for `.csv` and runs of tabs for other extensions by default. For a file separated by spaces or tabs, use `delimiter: whitespace`. See [the table guide](/doc/Examples/example3.qmd#global-options) for the other delimiter options.
+- `comment` defaults to `#`. Set `comment: "%"` or `comment: "//"` if the file uses a different marker.
+- `header-row` defaults to `false`, so the plot reads every record after comments and blank lines. Use `header-row: true` if the first remaining record contains column headings.
 - `x` and `y` give the required coordinate expressions. Refer to the first column as `c0`, the second as `c1`, and so on. Add `z` for 3D data.
 
 File plots also support `vars:`, `sliders:`, `label`, `color`, `mode`, and `smooth`. Their default `mode` is `lines+markers`, and `smooth` defaults to `false`.
@@ -197,7 +199,7 @@ The next example lists both the measured data and its model under `curves` to sh
 ```markdown
 ~~~ {#damped-data .plot-file}
 src: data/Examples/example-plot-damped.csv
-skip: 1
+header-row: true
 x: c0
 y: c1
 label: Measured amplitude
@@ -221,7 +223,7 @@ ylabel: Amplitude $A(t)$ [m]
 
 ~~~ {#damped-data .plot-file}
 src: data/Examples/example-plot-damped.csv
-skip: 1
+header-row: true
 x: c0
 y: c1
 label: Measured amplitude

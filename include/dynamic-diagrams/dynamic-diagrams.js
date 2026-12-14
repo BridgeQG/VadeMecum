@@ -183,15 +183,19 @@
     if (!labeledEdges.length) return;
     const measure = document.createElement("div");
     measure.className = "dynamic-diagram-measure";
-    container.append(measure);
-    const padding = 2 * DEFAULTS.edge.labelPadding;
     for (const edge of labeledEdges) {
       const label = labelElement(edge, math);
       label.classList.add("dynamic-diagram-edge-label");
       if (label.childNodes.length === 1 && label.firstChild.localName === "math") {
         label.style.display = "grid";
       }
-      measure.replaceChildren(label);
+      measure.append(label);
+    }
+    container.append(measure);
+
+    const padding = 2 * DEFAULTS.edge.labelPadding;
+    for (const [index, edge] of labeledEdges.entries()) {
+      const label = measure.children[index];
       const { width, height } = label.getBoundingClientRect();
       edge.labelView = { label, width: Math.ceil(width) + padding, height: Math.ceil(height) + padding };
     }

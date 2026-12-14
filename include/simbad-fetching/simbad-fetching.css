@@ -1,0 +1,33 @@
+.tippy-content:has(> .simbad-source-card) {
+  padding: 0;
+}
+
+.simbad-source-card {
+  overflow: hidden;
+  border-radius: inherit;
+  overflow-wrap: anywhere;
+}
+
+.simbad-source-card figure {
+  margin: 0;
+}
+
+.simbad-source-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.simbad-source-card figcaption {
+  padding: 0.25rem 0.75rem 0;
+  font-size: 0.75em;
+}
+
+.simbad-source-details {
+  padding: 0.5rem 0.75rem;
+}
+
+.simbad-source-names {
+  max-height: 4.5em;
+  overflow-y: auto;
+}

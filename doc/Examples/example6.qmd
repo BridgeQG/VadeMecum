@@ -1,0 +1,66 @@
+---
+title: 'How to look up references and sources'
+---
+
+When you cite a paper or mention an astronomical object, Quarto can look up the details during rendering. The `inspire-fetching` filter adds missing references from INSPIRE-HEP, and the `simbad-fetching` filter adds previews for objects found in SIMBAD. On GitHub Pages, the deployment saves downloaded records for later builds. You can also use citations and source previews in [dynamic tables](/doc/Examples/example3.qmd).
+
+# INSPIRE References
+
+To look up missing references, set this option in `_quarto.yml`.
+
+```yaml
+inspire-fetching: true
+```
+
+The filter checks the page bibliography first. With fetching switched off, citations still use that bibliography.
+
+Write the paper's INSPIRE key inside a Quarto citation.
+
+```markdown
+The polarization of GRB 140206A was reported in [@Gotz:2014vza].
+```
+
+The polarization of GRB 140206A was reported in [@Gotz:2014vza]. Hover over the citation to see the reference, which also appears in the bibliography at the end of the page.
+
+# SIMBAD Sources
+
+To look up astronomical objects, set this option in `_quarto.yml`.
+
+```yaml
+simbad-fetching: true
+```
+
+The filter checks the local source catalog first if you configure one. With fetching switched off, names in that catalog still get previews. Unresolved names appear as ordinary text.
+
+Write the source name in square brackets followed by `{.simbad}`.
+
+```markdown
+[GRB 140206A]{.simbad} is a gamma-ray burst.
+```
+
+[GRB 140206A]{.simbad} is a gamma-ray burst. Hover over the name or click it to see the source details and a link to SIMBAD.
+
+## Local Source Catalog
+
+To use your own catalog, set its path in `_quarto.yml`.
+
+```yaml
+source-catalog: data/sources.json
+```
+
+Give each object an ID, a main name, a list of aliases, and a URL. You can also include details such as the object type, coordinates, distance, and redshift. For example, you could add the Crab Nebula as follows.
+
+```json
+{
+  "795871": {
+    "main_id": "M   1",
+    "names": ["Crab Nebula"],
+    "url": "https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=M%20%20%201",
+    "object_type": "Supernova remnant",
+    "ra_deg": 83.6324,
+    "dec_deg": 22.0174,
+    "distance": 2,
+    "distance_unit": "kpc"
+  }
+}
+```

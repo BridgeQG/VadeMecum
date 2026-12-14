@@ -23,7 +23,6 @@ local DEFAULTS = {
     points_curve   = 100,
     points_surface = 40,
     steps          = 25,
-    skip           = 0,
     xscale         = "linear",
     yscale         = "linear",
     zscale         = "linear",
@@ -41,7 +40,8 @@ local FUNCTION_KEYS = {
 }
 
 local FILE_KEYS = {
-    src = true, skip = true, x = true, y = true, z = true, vars = true, sliders = true,
+    src = true, delimiter = true, comment = true, ["header-row"] = true,
+    x = true, y = true, z = true, vars = true, sliders = true,
     label = true, mode = true, smooth = true, color = true
 }
 
@@ -315,48 +315,23 @@ local function parse_plot_block(lines, context)
     return kv, shade
 end
 
--- Loads a numeric matrix from a whitespace- or comma-separated data file
-local function read_numeric_matrix(src, skip, context)
-    local file = U.open_data_file(src, SCRIPT_DIR)
-    if not file then fail("Cannot open data file at '%s' in %s. Check file path.", src, context) end
-
-    local rows, skipped, expected_cols, line_num = {}, 0, nil, 0
-    for line in file:lines() do
-        line_num = line_num + 1
-        local trimmed = U.trim(line:gsub("\r$", ""))
-        if trimmed ~= "" and not trimmed:match("^#") and not trimmed:match("^%%") and not trimmed:match("^//") then
-            if skipped < skip then
-                skipped = skipped + 1
-            else
-                local is_csv = trimmed:find(",", 1, true)
-                local fields = is_csv and (trimmed .. ","):gmatch("(.-),") or trimmed:gmatch("%S+")
-                local row = {}
-                for tok in fields do
-                    local clean = U.trim(tok)
-                    local num = tonumber(clean)
-                    if not num or math.abs(num) == math.huge then
-                        file:close()
-                        if clean == "" then
-                            fail("Missing numeric value at line %d, column %d of '%s' in %s", line_num, #row + 1, src, context)
-                        end
-                        fail("Invalid numeric value '%s' at line %d, column %d of '%s' in %s (use 'skip: N' to skip header rows)",
-                            clean, line_num, #row + 1, src, context)
-                    end
-                    table.insert(row, num)
+-- Converts delimited records into a matrix of finite numbers.
+local function read_numeric_matrix(options, context)
+    local src = U.strip_quotes(options.src)
+    local records, file <close> = U.open_data_records(options, SCRIPT_DIR, TAG, false)
+    local rows = {}
+    for fields, line, is_header in records do
+        if not is_header then
+            for col, value in ipairs(fields) do
+                local number = tonumber(value)
+                if not number or math.abs(number) == math.huge then
+                    fail("Expected a finite number at %s:%d, column %d in %s (got '%s')", src, line, col, context, value)
                 end
-                if #row > 0 then
-                    if expected_cols == nil then expected_cols = #row
-                    elseif #row ~= expected_cols then
-                        file:close()
-                        fail("Inconsistent column count at line %d of '%s' in %s (expected %d, got %d)", line_num, src, context, expected_cols, #row)
-                    end
-                    table.insert(rows, row)
-                end
+                fields[col] = number
             end
+            rows[#rows + 1] = fields
         end
     end
-    file:close()
-
     if #rows == 0 then fail("No numeric data rows found in '%s' for %s", src, context) end
     return rows
 end
@@ -397,8 +372,7 @@ local function register_curve_def(el, kind)
             fail("Both 'x' and 'y' must be defined (as domain ranges or coordinate expressions) in %s", context)
         end
     else
-        local skip = parse_int(kv.skip, "skip", 0, context) or DEFAULTS.skip
-        rows = read_numeric_matrix(U.strip_quotes(kv.src), skip, context)
+        rows = read_numeric_matrix(kv, context)
     end
 
     local params = {}
